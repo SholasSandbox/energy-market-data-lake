@@ -1,0 +1,25 @@
+{
+  "checked_date": "2026-12-22",
+  "authorization": "Owner supplied the local secret directory for migration readiness checks.",
+  "credential_found": true,
+  "credential_value_logged": false,
+  "credential_copied_to_repository": false,
+  "file_protection": "Changed existing key file permissions from 0644 to 0600; owner read/write only.",
+  "metadata_request": {
+    "method": "GET",
+    "endpoint": "https://api.mistral.ai/v1/models/ministral-8b-2512",
+    "http_status": 200,
+    "model_id": "ministral-8b-2512",
+    "completion_chat": true
+  },
+  "verification_scope": "Authentication and model metadata access only; no proof of paid inference entitlement, credits, current subscription, privacy or retention settings.",
+  "browser_preflight": "Computer-use browser host unavailable; account billing/privacy UI could not be inspected.",
+  "paid_inference_attempts": 0,
+  "provider_settings_changed": false,
+  "billing_changes": false,
+  "aws_mutations": false,
+  "monthly_spend_ceiling_gbp": "5.00",
+  "first_call_reservation_usd": "0.00204",
+  "next_gate": "Owner confirms actual API billing within ceiling, privacy/global synthetic-data processing posture and separately authorizes first synthetic call under the existing live-readiness plan.",
+  "tracker_mapping": "Baseline model-retirement maintenance; Lakehouse reliability and Domain 3 migration/cost controls. P3 pending."
+}

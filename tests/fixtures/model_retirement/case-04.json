@@ -1,0 +1,121 @@
+{
+  "bundle": {
+    "bundle_version": "ai_input_bundle_v1",
+    "generated_at": "2026-11-01T07:00:00Z",
+    "purpose": "Historical synthetic retirement screen.",
+    "expected_output_schema": "schemas/ai_insight_v1.schema.json",
+    "instructions": [
+      "Use only supplied evidence."
+    ],
+    "energy_input": {
+      "schema_version": "energy_input_v1",
+      "generated_at": "2026-11-01T07:00:00Z",
+      "records": [
+        {
+          "source": "elexon",
+          "dataset": "synthetic",
+          "region": "gb",
+          "timestamp_utc": "2026-11-01T07:00:00Z",
+          "date": "2026-11-01",
+          "settlement_period": 14,
+          "demand_mw": 42000,
+          "system_buy_price_gbp_mwh": 85.25,
+          "source_reference": "https://example.org/synthetic/energy/4"
+        }
+      ]
+    },
+    "news_summary": {
+      "schema_version": "news_summary_v1",
+      "generated_at": "2026-11-01T07:00:00Z",
+      "articles": [
+        {
+          "source": "rss",
+          "publisher": "Synthetic bulletin",
+          "title": "Synthetic grid bulletin 4",
+          "url": "https://example.org/synthetic/news/4",
+          "published_at": "2026-11-01T07:00:00Z",
+          "summary": "Synthetic test evidence; no actual market event.",
+          "topics": [
+            "grid"
+          ],
+          "regions": [
+            "gb"
+          ],
+          "entities": [],
+          "source_reference": "https://example.org/synthetic/news/4"
+        }
+      ]
+    }
+  },
+  "expected_output": {
+    "schema_version": "ai_insight_v1",
+    "generated_at": "2026-11-01T07:00:00Z",
+    "insights": [
+      {
+        "id": "synthetic-4",
+        "title": "Synthetic demand and price",
+        "summary": "Synthetic demand is 42000 MW; system buy price is 85.25 GBP/MWh.",
+        "region": "gb",
+        "risk_level": "watch",
+        "confidence": 0.5,
+        "time_window": {
+          "start": "2026-11-01T07:00:00Z",
+          "end": "2026-11-01T07:00:00Z"
+        },
+        "energy_references": [
+          {
+            "source": "elexon",
+            "metric": "demand_mw",
+            "reference": "https://example.org/synthetic/energy/4"
+          },
+          {
+            "source": "elexon",
+            "metric": "system_buy_price_gbp_mwh",
+            "reference": "https://example.org/synthetic/energy/4"
+          }
+        ],
+        "news_references": [
+          {
+            "publisher": "Synthetic bulletin",
+            "title": "Synthetic grid bulletin 4",
+            "url": "https://example.org/synthetic/news/4"
+          }
+        ],
+        "validation_notes": [
+          "Synthetic offline oracle, not model evidence."
+        ]
+      }
+    ]
+  },
+  "expected_energy_references": [
+    {
+      "source": "elexon",
+      "metric": "demand_mw",
+      "reference": "https://example.org/synthetic/energy/4"
+    },
+    {
+      "source": "elexon",
+      "metric": "system_buy_price_gbp_mwh",
+      "reference": "https://example.org/synthetic/energy/4"
+    }
+  ],
+  "expected_news_references": [
+    {
+      "publisher": "Synthetic bulletin",
+      "title": "Synthetic grid bulletin 4",
+      "url": "https://example.org/synthetic/news/4"
+    }
+  ],
+  "numeric_checks": [
+    {
+      "metric": "demand_mw",
+      "value": 42000,
+      "unit": "MW"
+    },
+    {
+      "metric": "system_buy_price_gbp_mwh",
+      "value": 85.25,
+      "unit": "GBP/MWh"
+    }
+  ]
+}

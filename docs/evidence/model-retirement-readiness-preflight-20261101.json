@@ -1,0 +1,96 @@
+{
+  "recorded_at_utc": "2026-11-01T12:36:43.468905+00:00",
+  "scope": "baseline_retirement_readiness_only",
+  "workload_identity_verified": true,
+  "region": "eu-west-2",
+  "nova_metadata": {
+    "model_id": "amazon.nova-micro-v1:0",
+    "lifecycle": "ACTIVE",
+    "inference_types": [
+      "ON_DEMAND"
+    ],
+    "agreement": "AVAILABLE",
+    "authorization": "AUTHORIZED",
+    "entitlement": "AVAILABLE",
+    "region_availability": "AVAILABLE"
+  },
+  "nova_count_probe": {
+    "fixture": "case-01.json",
+    "request_sha256": "f526cf7405c83e2d8b18e216ab7f6dc1df364cf8f194c9a0d5971980cfcec497",
+    "request_bytes": 5767,
+    "calls": 1,
+    "operation": "CountTokens",
+    "inference": false,
+    "error_code": "ValidationException",
+    "reason": "The provided model doesn't support counting tokens."
+  },
+  "nova_price_source": {
+    "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/eu-west-2/index.json",
+    "publication_date": "2026-10-30T16:04:56Z",
+    "source_sha256": "c092be3decee88f325da4357f0ae72c7061b1113cbcdb1b474c64abbbb9492c5",
+    "selected_products": [
+      {
+        "sku": "K5BAS8SYK2HKB7EN",
+        "servicecode": "AmazonBedrock",
+        "location": "EU (London)",
+        "locationType": "AWS Region",
+        "usagetype": "EUW2-NovaMicro-input-tokens",
+        "operation": "",
+        "feature": "On-demand Inference",
+        "inferenceType": "Input tokens",
+        "model": "Nova Micro",
+        "regionCode": "eu-west-2",
+        "servicename": "Amazon Bedrock",
+        "effective_date": "2026-10-01T00:00:00Z",
+        "rateCode": "K5BAS8SYK2HKB7EN.JRTCKXETXF.6YS6EN2CT7",
+        "description": "$0.000049 per 1K tokens for EUW2-NovaMicro-input-tokens in EU (London)",
+        "beginRange": "0",
+        "endRange": "Inf",
+        "unit": "1K tokens",
+        "pricePerUnit": {
+          "USD": "0.0000490000"
+        },
+        "appliesTo": []
+      },
+      {
+        "sku": "ZHDPSCVEDSFBUJ58",
+        "servicecode": "AmazonBedrock",
+        "location": "EU (London)",
+        "locationType": "AWS Region",
+        "usagetype": "EUW2-NovaMicro-output-tokens",
+        "operation": "",
+        "feature": "On-demand Inference",
+        "inferenceType": "Output tokens",
+        "model": "Nova Micro",
+        "regionCode": "eu-west-2",
+        "servicename": "Amazon Bedrock",
+        "effective_date": "2026-10-01T00:00:00Z",
+        "rateCode": "ZHDPSCVEDSFBUJ58.JRTCKXETXF.6YS6EN2CT7",
+        "description": "$0.000196 per 1K tokens for EUW2-NovaMicro-output-tokens in EU (London)",
+        "beginRange": "0",
+        "endRange": "Inf",
+        "unit": "1K tokens",
+        "pricePerUnit": {
+          "USD": "0.0001960000"
+        },
+        "appliesTo": []
+      }
+    ]
+  },
+  "proposed_context_reservations_not_approved": {
+    "nova_input_bound": 131072,
+    "mistral_input_bound": 262144,
+    "output_bound": 1600,
+    "nova_usd_per_attempt": "0.006736128",
+    "nova_usd_for_20_attempts": "0.134722560",
+    "nova_usd_for_48_attempts": "0.323334144",
+    "dual_usd_for_40_attempts": "0.925954560"
+  },
+  "limitations": [
+    "Nova CountTokens unsupported; no verified 12000 input cap",
+    "Mistral schema/framing billing unverified",
+    "No paid inference or credential discovery",
+    "No AWS mutation; metadata does not prove runtime inference",
+    "P3 continuation pending"
+  ]
+}

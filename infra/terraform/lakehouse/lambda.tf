@@ -99,13 +99,14 @@ resource "aws_lambda_function" "ai_orchestration" {
         ATHENA_OUTPUT_LOCATION = local.athena_output_location
         ATHENA_WORKGROUP       = var.athena_workgroup_name
         DASHBOARD_BUCKET       = local.dashboard_bucket_name
-        DASHBOARD_DATA_KEY     = var.ai_orchestration_dashboard_data_key
+        DASHBOARD_DATA_KEY     = var.ai_orchestration_weekly_refresh_enabled ? "dashboard/weekly-ai-input.json" : var.ai_orchestration_dashboard_data_key
         DATA_BUCKET            = local.data_bucket_name
         NEWS_FEEDS             = join(",", var.ai_orchestration_feeds)
         NEWS_LIMIT_PER_FEED    = tostring(var.ai_orchestration_news_limit_per_feed)
         NEWS_MAX_ARTICLES      = tostring(var.ai_orchestration_news_max_articles)
       },
       var.ai_orchestration_managed_ai_enabled ? {
+        AI_ORCHESTRATION_BACKEND        = var.ai_orchestration_backend
         BEDROCK_CONNECT_TIMEOUT_SECONDS = tostring(var.ai_orchestration_bedrock_connect_timeout_seconds)
         BEDROCK_MAX_ATTEMPTS            = tostring(var.ai_orchestration_bedrock_max_attempts)
         BEDROCK_MAX_TOKENS              = tostring(var.ai_orchestration_bedrock_max_tokens)
@@ -114,10 +115,39 @@ resource "aws_lambda_function" "ai_orchestration" {
         BEDROCK_READ_TIMEOUT_SECONDS    = tostring(var.ai_orchestration_bedrock_read_timeout_seconds)
         BEDROCK_TEMPERATURE             = tostring(var.ai_orchestration_bedrock_temperature)
       } : {},
+      var.ai_orchestration_managed_ai_enabled && var.ai_orchestration_backend == "mistral_eu" ? {
+        MISTRAL_MODEL_ID       = "mistral-small-2603"
+        WEEKLY_REFRESH_ENABLED = var.ai_orchestration_weekly_refresh_enabled ? "true" : "false"
+        MISTRAL_SECRET_ARN     = var.ai_orchestration_mistral_secret_arn
+      } : {},
     )
   }
 
   lifecycle {
+    precondition {
+      condition = !var.ai_orchestration_weekly_refresh_enabled || (
+        var.ai_orchestration_backend == "mistral_eu" && var.ai_orchestration_lambda_timeout_seconds >= 600
+      )
+      error_message = "Weekly refresh requires Small4 EU backend and 600-second Lambda timeout for bounded ingest, ETL and export."
+    }
+    precondition {
+      condition = var.ai_orchestration_backend != "mistral_eu" || (
+        var.ai_orchestration_managed_ai_enabled && var.aws_region == "eu-west-2" &&
+        startswith(var.ai_orchestration_mistral_secret_arn, "arn:aws:secretsmanager:eu-west-2:${data.aws_caller_identity.current.account_id}:secret:") &&
+        var.ai_orchestration_lambda_timeout_seconds >= 90
+      )
+      error_message = "EU Small4 requires managed mode, London, an existing scoped secret ARN and at least 90 seconds Lambda timeout."
+    }
+    precondition {
+      condition = var.ai_orchestration_backend != "bedrock_converse" || (
+        var.aws_region == "eu-west-2" &&
+        var.ai_orchestration_bedrock_model_id == "amazon.nova-micro-v1:0" &&
+        var.ai_orchestration_bedrock_provider == "amazon" &&
+        var.ai_orchestration_bedrock_max_attempts == 1 &&
+        var.ai_orchestration_bedrock_read_timeout_seconds <= 60
+      )
+      error_message = "Converse migration requires London Nova Micro, amazon provider, one SDK attempt and read timeout at most 60 seconds."
+    }
     precondition {
       condition     = !var.ai_orchestration_managed_ai_enabled || var.ai_orchestration_bedrock_read_timeout_seconds <= var.ai_orchestration_lambda_timeout_seconds - 30
       error_message = "The Bedrock read timeout must leave at least 30 seconds for Lambda failed-record persistence."
@@ -128,5 +158,7 @@ resource "aws_lambda_function" "ai_orchestration" {
     aws_cloudwatch_log_group.ai_orchestration_lambda,
     aws_iam_role_policy_attachment.ai_orchestration_lambda_basic_execution,
     aws_iam_role_policy.ai_orchestration_lambda_bedrock,
+    aws_iam_role_policy.ai_orchestration_mistral_secret,
+    aws_iam_role_policy.ai_orchestration_weekly_refresh,
   ]
 }

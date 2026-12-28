@@ -1,12 +1,42 @@
 # Energy Market Data Lakehouse Handover
 
-**Prepared:** 2026-09-05<br>
+**Updated:** 2026-12-28<br>
 **Controlling plan:** `docs/planning/sap-c02-readiness-tracker.md`<br>
-**Transition:** SAP-C02 passed on 2026-08-29; focus remains on the 2026-09-14 AWS Solutions Architect final interview<br>
-**AWS changes:** One explicitly authorized in-place update to `energy-market-news-ai-orchestration` added bounded Bedrock client timeouts and attempts; no resources were added or destroyed<br>
-**Publication status:** SAP-C02 closure, the interview architecture package, the managed-AI timeout fix, and the P1/P2-through-WP8 evidence-contract package are published to `origin/main`
+**Transition:** Weekly Small4 migration closed with expenditure reconciliation pending.<br>
+**Production:** Scheduled refresh verified and publication repair accepted on both hosts.
 
-## Objective
+## 28 December 2026 — weekly Small4 technical migration closed
+
+The Monday 07:30 UTC workflow completed all seven stages. The weekly
+electricity data covers the 27 December settlement day. A publication-only
+repair reused the validated insight and the archived half-hourly profile.
+Both public endpoints and the browser view passed acceptance. The original
+run artifacts were preserved. There was no repeat inference or refresh.
+
+Technical closure and publication were expressly authorised as a one-off
+exception to the spend-before-commit sequence. **Expenditure remains open.**
+The five-run estimates of GBP 1.34 and GBP 1.63 are scenarios. Billing data
+did not yet cover logged Lambda and Glue use. Reconcile posted charges,
+conversion and fees before making a GBP 5/month compliance claim. Keep
+evaluation reservations separate. No change to rollback permissions or P3.
+
+- Evidence for the [scheduled run](docs/evidence/weekly-small4-observation-20261228.json),
+  [live acceptance](docs/evidence/weekly-small4-publication-release-20261228.json)
+  and [spend review](docs/evidence/weekly-small4-spend-review-20261228.json)
+  supports SAP-C02 domains 2 and 3, reliability and cost governance.
+- [Weekly operations](docs/runbooks/weekly-small4-operations.md) describes
+  recovery, tests and configuration. The public source uses deployment
+  configuration for account and bucket bindings. The accepted production
+  ZIP predates this portability change and retains the fixed bindings.
+  No cloud deployment was part of repository publication.
+- Verification covered the existing unit suite, weekly refresh, publication,
+  Small4 runtime, daylight-saving profiles, trends, legacy handlers, schema
+  checks, Terraform validation and the dashboard build.
+- Next, review later billing evidence and observe the private price version
+  on a natural raw-price refresh. Only then review a separate retirement
+  plan for the retained rollback permissions. Neither action permits removal.
+
+## Historical September objective
 
 Complete the bounded architecture-first package for the AWS Solutions
 Architect interview: preserve the verified managed-AI baseline, define the

@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-22",
+  "status": "deployed_and_end_to_end_verified",
+  "workflow": "energy-market-ai-insight-orchestration",
+  "model": "mistral-small-2603",
+  "endpoint": "https://api.eu.mistral.ai/v1/chat/completions",
+  "reasoning_effort": "none",
+  "max_output_tokens": 4096,
+  "lambda": {
+    "function": "energy-market-news-ai-orchestration",
+    "runtime": "python3.11",
+    "architecture": [
+      "x86_64"
+    ],
+    "timeout": 600,
+    "memory_mb": 512,
+    "state": "Active",
+    "update_status": "Successful",
+    "code_sha256_base64": "Sj81hIMaoB/kRTeqcahcS2He6BO5NeUvrjJxFcoUPfQ="
+  },
+  "authorization": {
+    "scope": "Weekly Small4 migration approved separately from ongoing cost review."
+  },
+  "aws_changes": [
+    "Scoped SecretsManager secret created in London, no secret values logged/committed",
+    "Two additive role policies for exact secret and existing weekly ingest/Glue/catalog/Athena resources plus lake GetBucketLocation",
+    "Existing Lambda updated with EU adapter,weekly refresh,source coverage and aggregate guards; timeout600",
+    "Existing state machine prepends bounded refresh,uses private weekly input,removes paid-merge automatic retries",
+    "Existing daily AI trigger replaced with Monday07:30UTC weekly trigger",
+    "Existing disabled ingestion schedule remains disabled",
+    "Private versioned/encrypted candidate and rollback archive stored in lake",
+    "Public snapshot published through existing S3/CloudFront route; S3 remains CloudFront-only"
+  ],
+  "schedule": {
+    "expression": "cron(30 7 ? * MON *)",
+    "state": "ENABLED",
+    "timezone": "UTC",
+    "next_expected": "2026-12-28T07:30:00Z",
+    "first_scheduled_execution": "not yet observed; manual complete-chain verification passed"
+  },
+  "source": {
+    "date": "2026-12-21",
+    "private_input_key": "dashboard/weekly-ai-input.json",
+    "daily_mean_system_buy_price_gbp_mwh": 145.67944789051685,
+    "price_periods": 48,
+    "expected_periods": 48,
+    "curated_demand_periods": 27,
+    "demand_mw": null,
+    "limitation": "Demand incomplete. Price-only input uses complete raw prices, not partial demand/price join; no full-day demand peak claimed."
+  },
+  "canaries": {
+    "initial_private": {
+      "run_id": "ai-insight-20261222T163136Z-ec140cba",
+      "status": "manual aggregation-label failure; no publication",
+      "usage_cost_usd": "0.00075768"
+    },
+    "corrected_private": {
+      "run_id": "ai-insight-20261222T163302Z-cd24560a",
+      "status": "passed numeric,reference,time and daily-mean semantics review",
+      "usage_cost_usd": "0.000750255"
+    },
+    "initial_full_chain": {
+      "execution_name": "mistral-small4-weekly-cutover-20261222",
+      "status": "failed before model call at Athena output-bucket verification",
+      "fix": "Added scoped s3:GetBucketLocation; conservative reservation retained",
+      "paid_model_calls": 0
+    },
+    "full_rerun": {
+      "execution_arn": "arn:aws:states:eu-west-2:[workload-account]:execution:energy-market-ai-insight-orchestration:mistral-small4-weekly-cutover-20261222-iamfix",
+      "status": "SUCCEEDED",
+      "run_id": "ai-insight-20261222T163824Z-61ec8d18",
+      "model_input_tokens": 2383,
+      "model_output_tokens": 513,
+      "usage_cost_usd": "0.000731775"
+    },
+    "metadata_republication": "Separate run ID reuses reviewed insight; adds public coverage/confidence labels without model call"
+  },
+  "spend": {
+    "paid_model_calls_this_completion_step": 3,
+    "known_model_usage_cost_usd": "0.002239710",
+    "retained_all_evaluations_usd": ".51464112",
+    "evaluation_ceiling_usd": ".55",
+    "recurring_monthly_ceiling_gbp_including_fees": "5",
+    "planning_recurring_monthly_gbp": "about1.63 under stated assumptions, not invoice guarantee",
+    "glue_runs": [
+      {
+        "id": "jr_46373d0784b2baf65ceab267007c8ef0c90e45f746fd9a99492e6141a3094729",
+        "state": "SUCCEEDED",
+        "execution_seconds": 107,
+        "timeout_minutes": 5
+      },
+      {
+        "id": "jr_635bccaf4e12d5e7f14c11ffbc1a75d3fa73a225938d75bc2267646b5277da97",
+        "state": "SUCCEEDED",
+        "execution_seconds": 96,
+        "timeout_minutes": 5
+      },
+      {
+        "id": "jr_3e5723277b0ce14f7eb5e789837202c1a00f1cbadf0d95dbe4d831afa28a5ffa",
+        "state": "SUCCEEDED",
+        "execution_seconds": 117,
+        "timeout_minutes": 5
+      }
+    ]
+  },
+  "public_verification": {
+    "url": "https://d28yo76if4k3l1.cloudfront.net/dashboard_snapshot_v1.json",
+    "http_status": 200,
+    "schema": "dashboard_snapshot_v1 validated",
+    "source_date": "2026-12-21",
+    "price_card": "145.68 GBP/MWh",
+    "demand_card": "n/a",
+    "quality_status": "watch;48/48 price,27/48 demand and uncalibrated-confidence limitation visible",
+    "direct_s3": "403 expected; existing CloudFront-only access policy preserved",
+    "legacy_dashboard_json": "Unchanged historical market/UI file; AI now uses dedicated refreshed input and snapshot"
+  },
+  "validation": [
+    "9 weekly sequence/data-coverage/DST/timeout/public-metadata checks passed",
+    "13 runtime/handler/provider-control checks passed",
+    "Phase8 handler and Phase17 legacy checks passed",
+    "Full Linux LambdaPython3.11 x86_64 ZIP/native deps/process tests passed",
+    "AWS state-machine definition validationOK",
+    "Terraform fmt/validate and git diff checks passed",
+    "Real private current-data canary passed",
+    "Real complete refresh-to-publication workflowSUCCEEDED",
+    "Live model/backend/schedule/source-date/CloudFront snapshot verified"
+  ],
+  "recovery": {
+    "archive_prefix": "s3://energy-market-lake-[workload-account]-20260405/operations/model-migration/20261222-small4/",
+    "archive_versions": [
+      {
+        "key": "operations/model-migration/20261222-small4/candidate.zip"
+      },
+      {
+        "key": "operations/model-migration/20261222-small4/rollback-public-snapshot.json"
+      },
+      {
+        "key": "operations/model-migration/20261222-small4/live-lambda-configuration.json"
+      },
+      {
+        "key": "operations/model-migration/20261222-small4/production-variable-overlay.json"
+      }
+    ],
+    "original_code_sha256_base64": "xGEB34kGMlK9nn/weSHg5gvfuelsKMHsAHcdCeaHDMw=",
+    "local_private_directory": "[private-artifact]",
+    "production_variable_overlay": "infra/terraform/lakehouse/weekly-small4.production.tfvars.json",
+    "terraform_apply": "Not run broadly; scoped AWS SDK changes only; current root has unrelated dirty changes"
+  },
+  "next": "Observe first scheduled weekly run and actual spend; investigate incomplete demand separately; review old Bedrock permission after rollback observation period",
+  "tracker_mapping": "Existing baseline model-retirement migration,weekly source freshness,resilience,least-privilege IAM and cost governance. P3 not advanced.",
+  "git": "Uncommitted; no commit,push,reset or unrelated cleanup performed"
+}

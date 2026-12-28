@@ -177,7 +177,7 @@ variable "ai_orchestration_sns_email" {
 }
 
 variable "ai_orchestration_managed_ai_enabled" {
-  description = "When true, route the AI orchestration workflow through the managed Bedrock AI merge step. Keep false until an explicit deployment boundary."
+  description = "When true, route the AI orchestration workflow through the managed AI merge step. Keep false until an explicit deployment boundary."
   type        = bool
   default     = false
 }
@@ -200,8 +200,18 @@ variable "ai_orchestration_bedrock_provider" {
   default     = "mistral"
 
   validation {
-    condition     = contains(["anthropic", "mistral"], var.ai_orchestration_bedrock_provider)
-    error_message = "ai_orchestration_bedrock_provider must be anthropic or mistral."
+    condition     = contains(["anthropic", "mistral", "amazon"], var.ai_orchestration_bedrock_provider)
+    error_message = "ai_orchestration_bedrock_provider must be anthropic, mistral or amazon."
+  }
+}
+
+variable "ai_orchestration_backend" {
+  description = "Explicit managed backend. Converse is restricted to London Nova Micro; legacy InvokeModel remains the default until approved cutover."
+  type        = string
+  default     = "bedrock_invoke"
+  validation {
+    condition     = contains(["bedrock_invoke", "bedrock_converse", "mistral_eu"], var.ai_orchestration_backend)
+    error_message = "ai_orchestration_backend must be bedrock_invoke, bedrock_converse or mistral_eu."
   }
 }
 
@@ -471,4 +481,20 @@ variable "tags" {
     condition     = try(var.tags.Workload, "energy-market-data-lake") == "energy-market-data-lake"
     error_message = "The lakehouse Terraform root requires Workload=energy-market-data-lake for supported resources."
   }
+}
+
+variable "ai_orchestration_mistral_secret_arn" {
+  description = "Existing EU Small4 API key secret ARN only; never supply secret values through Terraform."
+  type        = string
+  default     = ""
+  validation {
+    condition     = var.ai_orchestration_mistral_secret_arn == "" || can(regex("^arn:aws:secretsmanager:eu-west-2:[0-9]{12}:secret:energy-market/mistral-small4-eu-[A-Za-z0-9]{6}$", var.ai_orchestration_mistral_secret_arn))
+    error_message = "Use the exact London/account scoped energy-market/mistral-small4-eu secret ARN."
+  }
+}
+
+variable "ai_orchestration_weekly_refresh_enabled" {
+  description = "Complete weekly GB refresh before AI, using existing ingest/ETL/catalog resources."
+  type        = bool
+  default     = false
 }

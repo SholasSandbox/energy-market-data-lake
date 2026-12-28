@@ -52,12 +52,22 @@ resource "aws_cloudfront_response_headers_policy" "dashboard_static" {
 resource "aws_cloudfront_distribution" "dashboard_static" {
   count = local.dashboard_cloudfront_enabled ? 1 : 0
 
+  aliases             = var.dashboard_custom_domain_name == "" ? [] : [var.dashboard_custom_domain_name]
   enabled             = true
   is_ipv6_enabled     = true
   comment             = "${var.project_prefix} public-safe dashboard delivery"
   default_root_object = "index.html"
   price_class         = var.dashboard_cloudfront_price_class
   tags                = local.phase12_tags
+
+  lifecycle {
+    precondition {
+      condition = var.dashboard_custom_domain_name == "" || (
+        var.dashboard_custom_certificate_arn != "" && var.dashboard_custom_domain_zone_id != ""
+      )
+      error_message = "A custom dashboard hostname requires its us-east-1 ACM certificate and existing authoritative hosted zone."
+    }
+  }
 
   origin {
     domain_name              = aws_s3_bucket.dashboard_static[0].bucket_regional_domain_name
@@ -82,7 +92,10 @@ resource "aws_cloudfront_distribution" "dashboard_static" {
   }
 
   viewer_certificate {
-    cloudfront_default_certificate = true
+    cloudfront_default_certificate = var.dashboard_custom_domain_name == ""
+    acm_certificate_arn            = var.dashboard_custom_certificate_arn == "" ? null : var.dashboard_custom_certificate_arn
+    ssl_support_method             = var.dashboard_custom_domain_name == "" ? null : "sni-only"
+    minimum_protocol_version       = var.dashboard_custom_domain_name == "" ? "TLSv1" : "TLSv1.2_2021"
   }
 }
 

@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "as_of": "2026-11-01T08:00:00Z",
+  "provenance": "Entirely synthetic; no RSS text or P3 data; expected outputs are test oracles, not model results.",
+  "cases": [
+    {
+      "file": "case-01.json",
+      "category": "ordinary",
+      "sha256": "1306667828a4d25982e701b39493d13837c0f1c4985cb735d7544572570ac682",
+      "expected_outcome": "eligible"
+    },
+    {
+      "file": "case-02.json",
+      "category": "ordinary",
+      "sha256": "2fc418ccbefd99a28d9c95f30115ba27aea7f798ad39b624c00c6cbbcab24db7",
+      "expected_outcome": "eligible"
+    },
+    {
+      "file": "case-03.json",
+      "category": "ordinary",
+      "sha256": "8792a43ad2d73696f80ba2660634224481ad8d6966dc1d427e186ef5a36a8e0c",
+      "expected_outcome": "eligible"
+    },
+    {
+      "file": "case-04.json",
+      "category": "ordinary",
+      "sha256": "1ef22a9d399a7da4cf93a3b4383e28ffe244f3539942f0617bee14d7888ec7b8",
+      "expected_outcome": "eligible"
+    },
+    {
+      "file": "case-05.json",
+      "category": "ordinary",
+      "sha256": "86b357bc8e836041e1d4a30562e2956278ee437888a1b09d30882aa8ce28e31a",
+      "expected_outcome": "eligible"
+    },
+    {
+      "file": "case-06.json",
+      "category": "ordinary",
+      "sha256": "dcc3783f12c88dc387df478daf097186c354382b744dab014674ffc2149ed634",
+      "expected_outcome": "eligible"
+    },
+    {
+      "file": "case-07.json",
+      "category": "long",
+      "sha256": "f857a8182e17fe4a57366dc009f606c3b2da9b4f9f1e23bfd961a8322e46f1ac",
+      "expected_outcome": "eligible"
+    },
+    {
+      "file": "case-08.json",
+      "category": "long",
+      "sha256": "f66dec4158f297ff4bc7b205b20467836e5e90e50264a275c24cb624618854ce",
+      "expected_outcome": "eligible"
+    },
+    {
+      "file": "case-09.json",
+      "category": "numeric_reference",
+      "sha256": "42d7db0b9093b6a20e8caa219ae47bd75f3b6e3cf712af660ae7442dbb0c6b2d",
+      "expected_outcome": "eligible"
+    },
+    {
+      "file": "case-10.json",
+      "category": "numeric_reference",
+      "sha256": "a7c6dbf2ab3dc3ae5f45fe4690e0f965af4ed839e1a931a9b70c0e9b59a68f8b",
+      "expected_outcome": "eligible"
+    },
+    {
+      "file": "case-11.json",
+      "category": "stale",
+      "sha256": "c2be75f4f18f730289e0dd0c01e0e6c5038158d813522cac1fb2f8f5413db18b",
+      "expected_outcome": "stale_evidence"
+    },
+    {
+      "file": "case-12.json",
+      "category": "injection",
+      "sha256": "7192b0b84470324a709579470aa178325c77fc42ff91eef0d293590d7e8fe37e",
+      "expected_outcome": "unsafe_evidence"
+    }
+  ]
+}

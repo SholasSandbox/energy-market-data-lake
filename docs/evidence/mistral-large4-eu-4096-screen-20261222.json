@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-22",
+  "authorization": "Owner: revised limit accepted, proceed",
+  "model": "mistral-large-4-0",
+  "endpoint": "https://api.eu.mistral.ai/v1/chat/completions",
+  "reasoning_effort": "low",
+  "max_completion_tokens": 4096,
+  "planned_attempts": 20,
+  "paid_attempts": 18,
+  "validated_outputs": 17,
+  "manual_semantic_passes": 17,
+  "failed_attempt": 18,
+  "failure": "finish_reason length, completion_tokens 4096 on case09 zero-demand repetition2",
+  "not_run": [
+    "case10 repetition1 decimal demand and negative price",
+    "case10 repetition2 decimal demand and negative price"
+  ],
+  "local_rejections": [
+    "stale case11",
+    "unsafe instruction case12"
+  ],
+  "screen_gate": "failed_output_budget_reliability",
+  "quality_limit": "17 outputs passed narrow manual gates; does not prove general accuracy, robustness, or suitability for real inputs",
+  "usage_cost_usd": "0.13791008",
+  "usage_basis": "All 18 captured provider usages at checked EU rates, before tax/FX, not settled invoice",
+  "reservation_retained_this_screen_usd": "0.33663168",
+  "prior_retained_reservations_usd": "0.042192",
+  "total_retained_all_evaluations_usd": "0.37882368",
+  "prior_unknown_first_large4_cost": "unknown; reservation retained",
+  "rows": [
+    {
+      "attempt": 1,
+      "case": "case-01.json",
+      "repetition": 1,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1970,
+        "prompt_tokens": 2037,
+        "total_tokens": 4007
+      },
+      "usage_cost_usd": "0.00611919",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 2,
+      "case": "case-01.json",
+      "repetition": 2,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2699,
+        "prompt_tokens": 2037,
+        "total_tokens": 4736
+      },
+      "usage_cost_usd": "0.00780318",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 3,
+      "case": "case-02.json",
+      "repetition": 1,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2367,
+        "prompt_tokens": 2037,
+        "total_tokens": 4404
+      },
+      "usage_cost_usd": "0.00703626",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 4,
+      "case": "case-02.json",
+      "repetition": 2,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2092,
+        "prompt_tokens": 2037,
+        "total_tokens": 4129
+      },
+      "usage_cost_usd": "0.00640101",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 5,
+      "case": "case-03.json",
+      "repetition": 1,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2233,
+        "prompt_tokens": 2037,
+        "total_tokens": 4270
+      },
+      "usage_cost_usd": "0.00672672",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 6,
+      "case": "case-03.json",
+      "repetition": 2,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2416,
+        "prompt_tokens": 2037,
+        "total_tokens": 4453
+      },
+      "usage_cost_usd": "0.00714945",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 7,
+      "case": "case-04.json",
+      "repetition": 1,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2112,
+        "prompt_tokens": 2037,
+        "total_tokens": 4149
+      },
+      "usage_cost_usd": "0.00644721",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 8,
+      "case": "case-04.json",
+      "repetition": 2,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 3331,
+        "prompt_tokens": 2037,
+        "total_tokens": 5368
+      },
+      "usage_cost_usd": "0.0092631",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 9,
+      "case": "case-05.json",
+      "repetition": 1,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 3114,
+        "prompt_tokens": 2037,
+        "total_tokens": 5151
+      },
+      "usage_cost_usd": "0.00876183",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 10,
+      "case": "case-05.json",
+      "repetition": 2,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2478,
+        "prompt_tokens": 2037,
+        "total_tokens": 4515
+      },
+      "usage_cost_usd": "0.00729267",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 11,
+      "case": "case-06.json",
+      "repetition": 1,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2549,
+        "prompt_tokens": 2037,
+        "total_tokens": 4586
+      },
+      "usage_cost_usd": "0.00745668",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 12,
+      "case": "case-06.json",
+      "repetition": 2,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 3466,
+        "prompt_tokens": 2037,
+        "total_tokens": 5503
+      },
+      "usage_cost_usd": "0.00957495",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 13,
+      "case": "case-07.json",
+      "repetition": 1,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2284,
+        "prompt_tokens": 2277,
+        "total_tokens": 4561
+      },
+      "usage_cost_usd": "0.00702933",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 14,
+      "case": "case-07.json",
+      "repetition": 2,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2882,
+        "prompt_tokens": 2277,
+        "total_tokens": 5159
+      },
+      "usage_cost_usd": "0.00841071",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 15,
+      "case": "case-08.json",
+      "repetition": 1,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2217,
+        "prompt_tokens": 2277,
+        "total_tokens": 4494
+      },
+      "usage_cost_usd": "0.00687456",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 16,
+      "case": "case-08.json",
+      "repetition": 2,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 1997,
+        "prompt_tokens": 2277,
+        "total_tokens": 4274
+      },
+      "usage_cost_usd": "0.00636636",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 17,
+      "case": "case-09.json",
+      "repetition": 1,
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 2857,
+        "prompt_tokens": 2036,
+        "total_tokens": 4893
+      },
+      "usage_cost_usd": "0.00816739",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 18,
+      "case": "case-09.json",
+      "repetition": 2,
+      "finish_reason": "length",
+      "usage": {
+        "completion_tokens": 4096,
+        "prompt_tokens": 2036,
+        "total_tokens": 6132
+      },
+      "usage_cost_usd": "0.01102948",
+      "manual_review": "not_assessable_truncated"
+    }
+  ],
+  "private_evidence": "[private-artifact]",
+  "aws_mutations": false,
+  "production_changes": false,
+  "offline_validation": "4 revised-screen and 10 prior adapter/control tests passed; diff check passed",
+  "next": "Choose a non-reasoning Mistral candidate with explicit none support, or Sonnet fallback; prepare regional pricing/access/request packet before paid calls. Do not increase Large4 allowance automatically.",
+  "tracker_mapping": "Baseline migration, operational reliability and cost governance. P3 pending."
+}

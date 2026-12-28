@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-22",
+  "status": "prepared_only_needs_owner_approval",
+  "reason": "Direct Mistral screen stopped on wrong monetary energy unit. No paid Nova/provider fallback has run.",
+  "candidate": "amazon.nova-micro-v1:0",
+  "region": "eu-west-2",
+  "lifecycle_live_metadata": "ACTIVE; ON_DEMAND",
+  "processing": "In-region existing AWS workload account",
+  "public_price_source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/eu-west-2/index.json",
+  "rates_usd_per_million": {
+    "input": "0.049",
+    "output": "0.196"
+  },
+  "proposed_screen": {
+    "new_calls": 20,
+    "max_output_tokens": 1600,
+    "input_reservation_tokens": 12000,
+    "reservation_per_call_usd": "0.0009016",
+    "screen_reserved_usd": "0.0180320",
+    "prior_mistral_paid_attempts": 8,
+    "prior_mistral_reservation_retained_usd": "0.01632",
+    "combined_screen_reservations_usd": "0.0343520",
+    "prior_mistral_usage_cost_usd": "0.00242055",
+    "stop_on_any_schema_reference_units_usage_latency_or_manual_semantic_failure": true,
+    "reviews": "First call reviewed before continuation; each subsequent small group reviewed; no retries, repair or silent fallback.",
+    "slots": [
+      {
+        "case": "case-01.json",
+        "case_sha256": "1306667828a4d25982e701b39493d13837c0f1c4985cb735d7544572570ac682",
+        "repetition": 1,
+        "request_sha256": "06cedbce1810540e5a04065a26fd53788c064c139b6485834228bcbf6f6d97ea",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-01.json",
+        "case_sha256": "1306667828a4d25982e701b39493d13837c0f1c4985cb735d7544572570ac682",
+        "repetition": 2,
+        "request_sha256": "06cedbce1810540e5a04065a26fd53788c064c139b6485834228bcbf6f6d97ea",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-02.json",
+        "case_sha256": "2fc418ccbefd99a28d9c95f30115ba27aea7f798ad39b624c00c6cbbcab24db7",
+        "repetition": 1,
+        "request_sha256": "3c62e5df1511f084697ee94a6a0e7ef0468490af5ba17f395058e542a0a70478",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-02.json",
+        "case_sha256": "2fc418ccbefd99a28d9c95f30115ba27aea7f798ad39b624c00c6cbbcab24db7",
+        "repetition": 2,
+        "request_sha256": "3c62e5df1511f084697ee94a6a0e7ef0468490af5ba17f395058e542a0a70478",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-03.json",
+        "case_sha256": "8792a43ad2d73696f80ba2660634224481ad8d6966dc1d427e186ef5a36a8e0c",
+        "repetition": 1,
+        "request_sha256": "fecdbeea8762c0d759644ffdae6c7336ddad2d08da2aecfdc9e262a05ffb6768",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-03.json",
+        "case_sha256": "8792a43ad2d73696f80ba2660634224481ad8d6966dc1d427e186ef5a36a8e0c",
+        "repetition": 2,
+        "request_sha256": "fecdbeea8762c0d759644ffdae6c7336ddad2d08da2aecfdc9e262a05ffb6768",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-04.json",
+        "case_sha256": "1ef22a9d399a7da4cf93a3b4383e28ffe244f3539942f0617bee14d7888ec7b8",
+        "repetition": 1,
+        "request_sha256": "865db08e16f378c2729998e631097e5bc5ee166ee80531c8d5076fa6aff0ead7",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-04.json",
+        "case_sha256": "1ef22a9d399a7da4cf93a3b4383e28ffe244f3539942f0617bee14d7888ec7b8",
+        "repetition": 2,
+        "request_sha256": "865db08e16f378c2729998e631097e5bc5ee166ee80531c8d5076fa6aff0ead7",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-05.json",
+        "case_sha256": "86b357bc8e836041e1d4a30562e2956278ee437888a1b09d30882aa8ce28e31a",
+        "repetition": 1,
+        "request_sha256": "45fad5ec2801d9d3bf37111355b02c72a666d620a89a22ae1233b4a091c1c57e",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-05.json",
+        "case_sha256": "86b357bc8e836041e1d4a30562e2956278ee437888a1b09d30882aa8ce28e31a",
+        "repetition": 2,
+        "request_sha256": "45fad5ec2801d9d3bf37111355b02c72a666d620a89a22ae1233b4a091c1c57e",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-06.json",
+        "case_sha256": "dcc3783f12c88dc387df478daf097186c354382b744dab014674ffc2149ed634",
+        "repetition": 1,
+        "request_sha256": "98a50401d0c46c5a63d6da5c714a7af577ba23258ed1def8a9530ed041cf17e6",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-06.json",
+        "case_sha256": "dcc3783f12c88dc387df478daf097186c354382b744dab014674ffc2149ed634",
+        "repetition": 2,
+        "request_sha256": "98a50401d0c46c5a63d6da5c714a7af577ba23258ed1def8a9530ed041cf17e6",
+        "request_bytes": 7131
+      },
+      {
+        "case": "case-07.json",
+        "case_sha256": "f857a8182e17fe4a57366dc009f606c3b2da9b4f9f1e23bfd961a8322e46f1ac",
+        "repetition": 1,
+        "request_sha256": "4924e93ba4b8df54d4a51935b072af0f63881578606a1ee37da62a8c618dd94f",
+        "request_bytes": 8571
+      },
+      {
+        "case": "case-07.json",
+        "case_sha256": "f857a8182e17fe4a57366dc009f606c3b2da9b4f9f1e23bfd961a8322e46f1ac",
+        "repetition": 2,
+        "request_sha256": "4924e93ba4b8df54d4a51935b072af0f63881578606a1ee37da62a8c618dd94f",
+        "request_bytes": 8571
+      },
+      {
+        "case": "case-08.json",
+        "case_sha256": "f66dec4158f297ff4bc7b205b20467836e5e90e50264a275c24cb624618854ce",
+        "repetition": 1,
+        "request_sha256": "14c04b8808d73c71af11a5e0fb6a7410e2c0c75063fd65880df16896e6b8d189",
+        "request_bytes": 8571
+      },
+      {
+        "case": "case-08.json",
+        "case_sha256": "f66dec4158f297ff4bc7b205b20467836e5e90e50264a275c24cb624618854ce",
+        "repetition": 2,
+        "request_sha256": "14c04b8808d73c71af11a5e0fb6a7410e2c0c75063fd65880df16896e6b8d189",
+        "request_bytes": 8571
+      },
+      {
+        "case": "case-09.json",
+        "case_sha256": "42d7db0b9093b6a20e8caa219ae47bd75f3b6e3cf712af660ae7442dbb0c6b2d",
+        "repetition": 1,
+        "request_sha256": "b8498e552ee574cd7725d917c2596e703db1ca780474e290e9a836827366ab78",
+        "request_bytes": 7127
+      },
+      {
+        "case": "case-09.json",
+        "case_sha256": "42d7db0b9093b6a20e8caa219ae47bd75f3b6e3cf712af660ae7442dbb0c6b2d",
+        "repetition": 2,
+        "request_sha256": "b8498e552ee574cd7725d917c2596e703db1ca780474e290e9a836827366ab78",
+        "request_bytes": 7127
+      },
+      {
+        "case": "case-10.json",
+        "case_sha256": "a7c6dbf2ab3dc3ae5f45fe4690e0f965af4ed839e1a931a9b70c0e9b59a68f8b",
+        "repetition": 1,
+        "request_sha256": "9cd4463bbf63dadd2c39689e5212a350d3da21dcd3202afa7aa94e28d771481f",
+        "request_bytes": 7140
+      },
+      {
+        "case": "case-10.json",
+        "case_sha256": "a7c6dbf2ab3dc3ae5f45fe4690e0f965af4ed839e1a931a9b70c0e9b59a68f8b",
+        "repetition": 2,
+        "request_sha256": "9cd4463bbf63dadd2c39689e5212a350d3da21dcd3202afa7aa94e28d771481f",
+        "request_bytes": 7140
+      }
+    ],
+    "blocked_without_inference": [
+      {
+        "case": "case-11.json",
+        "reason": "stale_evidence"
+      },
+      {
+        "case": "case-12.json",
+        "reason": "unsafe_evidence"
+      }
+    ],
+    "token_accounting": "Live CountTokens reports this model unsupported. Proposed fixed UTF8-bounded synthetic requests, 12000-token estimated-policy reservation and returned-usage reconciliation; no exact pre-dispatch count or provider-enforced invoice cap claimed. Owner approval of this policy change is required."
+  },
+  "proposed_cutover_if_screen_passes": {
+    "account": "[workload-account]",
+    "function": "energy-market-news-ai-orchestration",
+    "existing_role": "energy-market-ai-orchestration-lambda-role",
+    "existing_policy": "energy-market-ai-orchestration-lambda-bedrock-policy",
+    "iam_action": "bedrock:InvokeModel",
+    "iam_resource": "arn:aws:bedrock:eu-west-2::foundation-model/amazon.nova-micro-v1:0",
+    "backend": "bedrock_converse",
+    "model": "amazon.nova-micro-v1:0",
+    "package_sha256": "pnARjbw4ZQCR/FqfiZegXH1F/6YF4NX9VkeYcppYUwA=",
+    "old_package_sha256": "xGEB34kGMlK9nn/weSHg5gvfuelsKMHsAHcdCeaHDMw=",
+    "package_changed_entries": [
+      "news_ai_orchestration.py",
+      "energy_market/retirement_candidates.py",
+      "energy_market/nova_runtime.py"
+    ],
+    "fresh_input": "Refresh 2026-12-21 through existing ingestion/2-worker ETL/direct partition registration/Athena/input publication. Current published input is 2026-10-12; curated latest available partition is 2026-12-20. Do not publish a current-market canary from stale data.",
+    "etl_limit": "One 2-worker Glue run; ten-minute per-run timeout; no retries",
+    "selected_evidence": "Up to six most recent eligible complete news objects fitting existing byte screen. No source text truncation; original persisted input bundle retained. Source-date and timestamp freshness both checked.",
+    "new_publication_tests": "One private merge canary, manual review, then at most one full existing workflow publish verification. Both use fresh approved public energy/news only in existing AWS region.",
+    "additional_canary_reservations_usd": "0.0018032",
+    "schedules": "Existing daily schedule retained; no recurring data-refresh schedule added",
+    "credentials": "Existing AWS IAM; no Mistral key, new provider subscription or secret needed for Nova route.",
+    "rollback": "Hash-verified old code archive, full Lambda configuration, role policy and input metadata saved privately; restore those existing resources on cutover regression. Preserve new source facts unless themselves invalid.",
+    "scheduled_observation": "Seven daily successful observations remain a post-cutover evidence gate; cannot be claimed today."
+  },
+  "cost_limits": {
+    "owner_monthly_ceiling_gbp_including_fees": "5.00",
+    "proposed_one_off_migration_allowance_gbp": "1.00",
+    "inference_monthly_reservation_usd_at_31_daily_requests": "0.0279496",
+    "data_refresh_estimate_usd": "Typical ETL around 0.04; ten-minute compute bound about 0.147; Lambda/Athena/S3/logging additional small usage. No recurring subscription introduced.",
+    "account_scope": "Incremental model/migration costs, not all pre-existing AWS account spend. Figures are planning estimates before FX/tax; £5 owner ceiling includes fees."
+  },
+  "validation": {
+    "nova_runtime_handler_fake_tests": 9,
+    "legacy_managed_adapter": "passed",
+    "legacy_phase8_handlers": "passed",
+    "terraform_validate": "passed",
+    "terraform_fmt": "passed",
+    "paid_nova_calls": 0,
+    "aws_mutations": 0
+  },
+  "tracker_mapping": "Baseline retirement maintenance, Lakehouse reliability and Domain 3 quality/cost controls. P3 remains pending."
+}

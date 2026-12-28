@@ -50,3 +50,6 @@ docs/exam-prep/aws-skill-builder-sap-c02-assessment-full-answer-set-20260809.xls
 .idea/
 .vscode/*
 !.vscode/settings.json
+
+# Live deployment overlay stays local. Only the example is public.
+/infra/terraform/lakehouse/weekly-small4.production.tfvars.json

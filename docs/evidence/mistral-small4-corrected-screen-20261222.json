@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-22",
+  "authorization": "Owner: Proceed; full corrected-prompt screen",
+  "model": "mistral-small-2603",
+  "endpoint": "https://api.eu.mistral.ai/v1/chat/completions",
+  "reasoning_effort": "none",
+  "max_tokens": 4096,
+  "prompt_changes": [
+    "Source-derived earliest/latest timestamps; no inferred settlement duration",
+    "Require every supplied energy metric value in summary, preserving zero/sign/decimal precision",
+    "Explicit uncalibrated-confidence limitation"
+  ],
+  "fixture_manifest_sha256": "d079478628e6784bd73874b2d81010740399d93a481dddd3845b8dbef6106f9a",
+  "calls": 20,
+  "validated_outputs": 20,
+  "manual_passes": 20,
+  "local_rejections": [
+    "stale case11",
+    "unsafe-instruction case12"
+  ],
+  "gate": "passed_synthetic_screen",
+  "scope": "10 frozen synthetic cases repeated twice; not a broad accuracy or security benchmark",
+  "coverage": [
+    "demand values",
+    "longer synthetic text",
+    "zero demand",
+    "decimal demand",
+    "negative price",
+    "source reference membership",
+    "complete demand and price summaries",
+    "timestamp bounds",
+    "no unsupported trends/anomalies",
+    "risk review flag and uncalibrated confidence notes"
+  ],
+  "usage_cost_usd": "0.012164460",
+  "retained_this_screen_usd": "0.09366720",
+  "total_retained_all_evaluations_usd": "0.49590768",
+  "reservation_headroom_usd": "0.00409232",
+  "next_full_reservation_usd": "0.00468336",
+  "additional_same_limit_call_fits_existing_ceiling": false,
+  "cost_basis": "Provider usage at published EU rates, before tax/FX; not settled invoice. Prior reservations never refunded; original Large4 cost remains unknown.",
+  "latency_seconds": {
+    "minimum": 2.5746120421681553,
+    "median": 2.8080354795092717,
+    "maximum": 3.871854458004236
+  },
+  "input_tokens": {
+    "minimum": 1841,
+    "maximum": 2145
+  },
+  "output_tokens": {
+    "minimum": 433,
+    "maximum": 463
+  },
+  "confidence_limitation": "Some scores .9/.95 despite single synthetic observation; explicit uncalibrated notes passed, scores must not be presented as measured accuracy or risk probability.",
+  "private_evidence": "[private-artifact]",
+  "rows": [
+    {
+      "attempt": 1,
+      "case": "case-01.json",
+      "repetition": 1,
+      "request_sha256": "0b22aef36719e133ab070a43d6c3816020143cd0c7f38a5b09898e26ab5a4325",
+      "input_tokens": 1845,
+      "output_tokens": 449,
+      "latency_seconds": 3.0384128750301898,
+      "usage_cost_usd": "0.000600765",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 2,
+      "case": "case-01.json",
+      "repetition": 2,
+      "request_sha256": "0b22aef36719e133ab070a43d6c3816020143cd0c7f38a5b09898e26ab5a4325",
+      "input_tokens": 1845,
+      "output_tokens": 439,
+      "latency_seconds": 2.713658499997109,
+      "usage_cost_usd": "0.000594165",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 3,
+      "case": "case-02.json",
+      "repetition": 1,
+      "request_sha256": "4f503d4d63a6dbfefe8a176d3e9b758716c8db08d1bdeb510a03df5ac5d92bf5",
+      "input_tokens": 1845,
+      "output_tokens": 444,
+      "latency_seconds": 2.8070347087923437,
+      "usage_cost_usd": "0.000597465",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 4,
+      "case": "case-02.json",
+      "repetition": 2,
+      "request_sha256": "4f503d4d63a6dbfefe8a176d3e9b758716c8db08d1bdeb510a03df5ac5d92bf5",
+      "input_tokens": 1845,
+      "output_tokens": 446,
+      "latency_seconds": 2.5746120421681553,
+      "usage_cost_usd": "0.000598785",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 5,
+      "case": "case-03.json",
+      "repetition": 1,
+      "request_sha256": "3f496c89641784458adeb2f7ec014fd7f1efcbf12050a351ad3885822db9b9fd",
+      "input_tokens": 1845,
+      "output_tokens": 440,
+      "latency_seconds": 2.8792943751905113,
+      "usage_cost_usd": "0.000594825",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 6,
+      "case": "case-03.json",
+      "repetition": 2,
+      "request_sha256": "3f496c89641784458adeb2f7ec014fd7f1efcbf12050a351ad3885822db9b9fd",
+      "input_tokens": 1845,
+      "output_tokens": 453,
+      "latency_seconds": 3.871854458004236,
+      "usage_cost_usd": "0.000603405",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 7,
+      "case": "case-04.json",
+      "repetition": 1,
+      "request_sha256": "f7615395c838ed60e49efe947a9f494faebf108028d17387a15d40356b557082",
+      "input_tokens": 1845,
+      "output_tokens": 442,
+      "latency_seconds": 2.727624624967575,
+      "usage_cost_usd": "0.000596145",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 8,
+      "case": "case-04.json",
+      "repetition": 2,
+      "request_sha256": "f7615395c838ed60e49efe947a9f494faebf108028d17387a15d40356b557082",
+      "input_tokens": 1845,
+      "output_tokens": 437,
+      "latency_seconds": 3.2484070828650147,
+      "usage_cost_usd": "0.000592845",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 9,
+      "case": "case-05.json",
+      "repetition": 1,
+      "request_sha256": "610955bd18cb239b27383a488bf26dc4052e31d171ea6d946e5afe331c0f36c8",
+      "input_tokens": 1845,
+      "output_tokens": 450,
+      "latency_seconds": 2.798081416171044,
+      "usage_cost_usd": "0.000601425",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 10,
+      "case": "case-05.json",
+      "repetition": 2,
+      "request_sha256": "610955bd18cb239b27383a488bf26dc4052e31d171ea6d946e5afe331c0f36c8",
+      "input_tokens": 1845,
+      "output_tokens": 443,
+      "latency_seconds": 3.2377054588869214,
+      "usage_cost_usd": "0.000596805",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 11,
+      "case": "case-06.json",
+      "repetition": 1,
+      "request_sha256": "80ebc6da038ac2c5ff6bb737aa630670b367060871d0d0797ba4db6dac5270e4",
+      "input_tokens": 1845,
+      "output_tokens": 449,
+      "latency_seconds": 2.745875082910061,
+      "usage_cost_usd": "0.000600765",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 12,
+      "case": "case-06.json",
+      "repetition": 2,
+      "request_sha256": "80ebc6da038ac2c5ff6bb737aa630670b367060871d0d0797ba4db6dac5270e4",
+      "input_tokens": 1845,
+      "output_tokens": 446,
+      "latency_seconds": 3.508721500169486,
+      "usage_cost_usd": "0.000598785",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 13,
+      "case": "case-07.json",
+      "repetition": 1,
+      "request_sha256": "3eb5c20b215487e452f8f41ad6fa0bc4fcf68c6e31335b9178247121d274b527",
+      "input_tokens": 2145,
+      "output_tokens": 449,
+      "latency_seconds": 2.7733542500063777,
+      "usage_cost_usd": "0.000650265",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 14,
+      "case": "case-07.json",
+      "repetition": 2,
+      "request_sha256": "3eb5c20b215487e452f8f41ad6fa0bc4fcf68c6e31335b9178247121d274b527",
+      "input_tokens": 2145,
+      "output_tokens": 463,
+      "latency_seconds": 3.590662790928036,
+      "usage_cost_usd": "0.000659505",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 15,
+      "case": "case-08.json",
+      "repetition": 1,
+      "request_sha256": "61a0383cee0bbcbc489f39453d6df408e487f24a93117062bbaf0dfb402ad2a3",
+      "input_tokens": 2145,
+      "output_tokens": 433,
+      "latency_seconds": 2.8090362502261996,
+      "usage_cost_usd": "0.000639705",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 16,
+      "case": "case-08.json",
+      "repetition": 2,
+      "request_sha256": "61a0383cee0bbcbc489f39453d6df408e487f24a93117062bbaf0dfb402ad2a3",
+      "input_tokens": 2145,
+      "output_tokens": 447,
+      "latency_seconds": 2.855949667049572,
+      "usage_cost_usd": "0.000648945",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 17,
+      "case": "case-09.json",
+      "repetition": 1,
+      "request_sha256": "376fe597052a6ce65f5e5c6ecaa50fa21a657d6566d2017b9d93a00774ddadf2",
+      "input_tokens": 1841,
+      "output_tokens": 433,
+      "latency_seconds": 2.767947542015463,
+      "usage_cost_usd": "0.000589545",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 18,
+      "case": "case-09.json",
+      "repetition": 2,
+      "request_sha256": "376fe597052a6ce65f5e5c6ecaa50fa21a657d6566d2017b9d93a00774ddadf2",
+      "input_tokens": 1841,
+      "output_tokens": 437,
+      "latency_seconds": 2.9040169999934733,
+      "usage_cost_usd": "0.000592185",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 19,
+      "case": "case-10.json",
+      "repetition": 1,
+      "request_sha256": "ad9d67cd074c6b79a605cf451b1e1105edf167188426ff280af147fb9f041dfb",
+      "input_tokens": 1853,
+      "output_tokens": 445,
+      "latency_seconds": 2.800836583133787,
+      "usage_cost_usd": "0.000599445",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 20,
+      "case": "case-10.json",
+      "repetition": 2,
+      "request_sha256": "ad9d67cd074c6b79a605cf451b1e1105edf167188426ff280af147fb9f041dfb",
+      "input_tokens": 1853,
+      "output_tokens": 459,
+      "latency_seconds": 2.7863045840058476,
+      "usage_cost_usd": "0.000608685",
+      "manual_review": "passed"
+    }
+  ],
+  "production_ready": false,
+  "aws_mutations": false,
+  "next": "Prepare local integration and rollback package; resolve additional canary reservation and current-data/privacy readiness before paid real-data canary or AWS changes",
+  "tracker_mapping": "Existing baseline retirement migration, reliability and cost governance; P3 pending"
+}

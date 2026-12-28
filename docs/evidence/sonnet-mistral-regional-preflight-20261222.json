@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-22",
+  "sonnet": {
+    "model": "anthropic.claude-sonnet-4-6",
+    "region": "eu-west-2",
+    "access": "First-use form not submitted; GetUseCaseForModelAccess ResourceNotFoundException; agreement NOT_AVAILABLE",
+    "rate_card": [
+      {
+        "dimension": "InputTokenCount_Global",
+        "price": "3",
+        "description": "Million Input Tokens Global",
+        "unit": "Units"
+      },
+      {
+        "dimension": "OutputTokenCount_Global",
+        "price": "15",
+        "description": "Million Response Tokens Global",
+        "unit": "Units"
+      },
+      {
+        "dimension": "InputTokenCount",
+        "price": "3.3",
+        "description": "Million Input Tokens Regional CRIS",
+        "unit": "Units"
+      },
+      {
+        "dimension": "OutputTokenCount",
+        "price": "16.5",
+        "description": "Million Response Tokens Regional CRIS",
+        "unit": "Units"
+      }
+    ],
+    "monthly_31_calls_12000_input_1600_output_usd": 2.046,
+    "enabled": false
+  },
+  "mistral": {
+    "preferred_candidate": "mistral-large-4-0",
+    "endpoint": "https://api.eu.mistral.ai",
+    "authenticated_models_list": "success; model listed, no deprecation value",
+    "structured_outputs": "documented; exact schema not tested",
+    "base_usd_per_million": {
+      "input": 0.7,
+      "output": 2.1
+    },
+    "eu_surcharge": 1.1,
+    "eu_usd_per_million": {
+      "input": 0.77,
+      "output": 2.31
+    },
+    "monthly_31_calls_12000_input_1600_output_usd": 0.401016,
+    "quality": "not evaluated; stronger candidate than 8B, no claim of Sonnet parity",
+    "sovereignty": "EU/EFTA inference only; control plane not guaranteed regional; not certified sovereign cloud",
+    "account_privacy": "Prior owner attestation, not reverified through API"
+  },
+  "budget_limits": "Inference estimates exclude tax, FX, platform charges, retries and retests. GBP5 total ceiling remains binding.",
+  "paid_calls": 0,
+  "cloud_mutations": false,
+  "next": "Prepare candidate-specific EU request/schema/token accounting and bounded semantic screen; do not reuse the stopped 8B journal.",
+  "sources": [
+    "https://docs.mistral.ai/models/mistral-large-4-0",
+    "https://docs.mistral.ai/inference/pricing",
+    "https://docs.mistral.ai/inference/regional-inference",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html"
+  ]
+}

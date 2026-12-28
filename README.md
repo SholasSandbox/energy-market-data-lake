@@ -12,6 +12,21 @@ snapshot, and a live-proven AWS Step Functions orchestration path.
 
 Region: **eu-west-2 (London)**
 
+## Weekly electricity and news
+
+[Production dashboard](https://energy.mixidility.com/) · [Operations](docs/runbooks/weekly-small4-operations.md) · [Release checks](docs/evidence/weekly-small4-publication-release-20261228.json)
+
+The 28 December 2026 scheduled run verified the Monday 07:30 UTC workflow.
+It processes the previous complete Great Britain settlement day, refreshes the
+news selection and invokes Mistral Small 4 in the EU. Each electricity citation
+links to that run’s half-hourly prices and initial transmission system demand
+(ITSDO). The dashboard distinguishes daily peak demand from the trend chart’s
+daily mean. News articles retain their own publication dates.
+
+The technical migration is complete. [Expenditure reconciliation](docs/evidence/weekly-small4-spend-review-20261228.json)
+remains open pending billing data. Bedrock permissions remain available for
+rollback. The static GitHub Pages build does not include the weekly AWS feeds.
+
 ## Programme Governance
 
 `docs/planning/sap-c02-readiness-tracker.md` controls near-term scope,
@@ -232,8 +247,7 @@ override tracker deferrals.
 
 ### Managed AI Current State And Remaining Extensions
 
-- Amazon Bedrock `InvokeModel` through the Lambda adapter is the verified
-  managed inference boundary. Scheduled Step Functions runs, schema and
+- Amazon Bedrock `InvokeModel` was the previous managed inference boundary. Scheduled Step Functions runs, schema and
   sanitization gates, failed-path handling, SNS notification, public-safe
   publication, and the AWS Budget guardrail have evidence through Phase 17AU.
 - The managed Lambda now bounds the Bedrock client to a 5-second connect
@@ -321,11 +335,11 @@ Energy dashboard input + RSS Feeds
         |
         v
 Private AWS Processing Boundary
-  Managed AI EventBridge schedule (verified 2026-09-01)
-  cron(30 7 * * ? *) -> Step Functions
+  Weekly EventBridge schedule (verified 2026-12-28)
+  cron(30 7 ? * MON *) -> Step Functions
         |
         v
-  Lambda orchestration + Bedrock managed inference
+  GB refresh + Lambda orchestration + EU Mistral Small 4
         |
         v
   validate + write run-scoped S3 artifacts
@@ -343,8 +357,7 @@ Private AWS Processing Boundary
 
 The public dashboard must never read directly from raw, curated, audit, or failed lake data.
 
-The documented managed AI operating baseline uses scheduled Step Functions
-execution. [September 1, 2026 evidence](docs/evidence/ai-orchestration-managed-timeout-fix-20260901.md)
+The December weekly schedule supersedes the earlier daily schedule. [September 1, 2026 evidence](docs/evidence/ai-orchestration-managed-timeout-fix-20260901.md)
 verified the AI EventBridge schedule enabled at `cron(30 7 * * ? *)` (daily at
 07:30 UTC) and successful scheduled executions, including that day's run.
 This dated verification does not independently confirm today's live AWS state.
@@ -813,8 +826,8 @@ The numbered constraints below preserve the decisions that governed the Phase
    validation and failure checks.
 4. Keep Phase 8 manual orchestration proof reproducible and schedule-disabled.
 5. Keep the CloudFront-hosted dashboard demo path reproducible, including the
-   restored live AI snapshot path and sample fallback.
-6. Keep managed AI refresh behind the Bedrock adapter contract and schema
+   weekly snapshot and explicit unavailable state.
+6. Keep managed AI refresh behind the selected provider adapter and schema
    validation gates.
 7. Treat Phase 17D as evidence that validation gates protect the dashboard even
    when live model output is malformed.

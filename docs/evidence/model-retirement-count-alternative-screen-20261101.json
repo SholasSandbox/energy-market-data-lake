@@ -1,0 +1,198 @@
+{
+  "recorded_at_utc": "2026-11-01T12:45:37.787067+00:00",
+  "purpose": "owner-requested low-cost CountTokens alternative screen; baseline maintenance only",
+  "region": "eu-west-2",
+  "workload_identity_verified": true,
+  "policy": "retain exact pre-dispatch 12000-input/1600-output caps; no full-context exception accepted",
+  "probe_classification": "complete public-safe synthetic case-01 prompt; no inference",
+  "count_probes": [
+    {
+      "model_id": "amazon.nova-lite-v1:0",
+      "operation": "bedrock-runtime:CountTokens",
+      "request_sha256": "8db44eae1406bcd4b97ee59d94113eece2f6cc7d88cad21fb272cc2d6bf3a061",
+      "outcome": "unsupported_model",
+      "error_code": "ValidationException",
+      "reason": "The provided model doesn't support counting tokens."
+    },
+    {
+      "model_id": "google.gemma-3-4b-it",
+      "operation": "bedrock-runtime:CountTokens",
+      "request_sha256": "d800444b668e41e48d54a30f918db7e208b5033c0e5f185b97ec27e451a5be7e",
+      "outcome": "unsupported_model",
+      "error_code": "ValidationException",
+      "reason": "The provided model doesn't support counting tokens."
+    },
+    {
+      "model_id": "anthropic.claude-haiku-4-5-20251001-v1:0",
+      "operation": "bedrock-runtime:CountTokens",
+      "request_sha256": "9db8be3b3abaed70938c1ca28aeaa0226ec2723719e3b3b67413c8c2499fe46c",
+      "outcome": "success",
+      "input_tokens": 1495
+    },
+    {
+      "model_id": "anthropic.claude-haiku-5-5",
+      "operation": "bedrock-runtime:CountTokens",
+      "request_sha256": "6160b3a9d06f475905fdb0fd93178ab4cacfd0ae448d48fff83f817e32977c0c",
+      "outcome": "unsupported_model",
+      "error_code": "ValidationException",
+      "reason": "The provided model doesn't support counting tokens."
+    },
+    {
+      "model_id": "nvidia.nemotron-nano-9b-v2",
+      "operation": "bedrock-runtime:CountTokens",
+      "request_sha256": "774632501aaf400c1d1a235c02bb0e181f00a1c330566c9dc363879a62d6065f",
+      "outcome": "unsupported_model",
+      "error_code": "ValidationException",
+      "reason": "The provided model doesn't support counting tokens."
+    },
+    {
+      "model_id": "qwen.qwen3-32b-v1:0",
+      "operation": "bedrock-runtime:CountTokens",
+      "request_sha256": "4cf0815e8e1cdb045a0ecdcd438ccc2cb476f1d445b1f8ebbc4365bc54a7c8d8",
+      "outcome": "unsupported_model",
+      "error_code": "ValidationException",
+      "reason": "The provided model doesn't support counting tokens."
+    }
+  ],
+  "haiku45": {
+    "model_id": "anthropic.claude-haiku-4-5-20251001-v1:0",
+    "lifecycle": "ACTIVE",
+    "inference_types": [
+      "INFERENCE_PROFILE"
+    ],
+    "availability": {
+      "agreement": "NOT_AVAILABLE",
+      "authorization": "AUTHORIZED",
+      "entitlement": "AVAILABLE",
+      "region": "AVAILABLE"
+    },
+    "profile_id": "eu.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "profile_type": "SYSTEM_DEFINED",
+    "profile_status": "ACTIVE",
+    "destination_regions": [
+      "eu-north-1",
+      "eu-west-3",
+      "eu-south-1",
+      "eu-west-2",
+      "eu-south-2",
+      "eu-west-1",
+      "eu-central-1"
+    ],
+    "reservation_usd_per_maximum_attempt": "0.022",
+    "reservation_usd_twenty_attempts": "0.440",
+    "paired_twenty_direct_mistral_usd": "0.48080",
+    "promotion": "not_selected; quality unmeasured"
+  },
+  "haiku55_mantle_probe": {
+    "operation": "mantle_count_only",
+    "inference": false,
+    "model": "anthropic.claude-haiku-5-5",
+    "region": "eu-west-2",
+    "request_sha256": "173fb6cd7f786b7dcfef7fdeb9bf7026bd9f441a274ff5b91845415b7d5e2113",
+    "http_status": 404,
+    "error_type": "not_found_error"
+  },
+  "anthropic_price_source": {
+    "page_url": "https://aws.amazon.com/bedrock/pricing/",
+    "data_url": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/bedrockfoundationmodels/USD/current/bedrockfoundationmodels.json",
+    "manifest": {
+      "serviceId": "bedrockfoundationmodels",
+      "accessType": "publish",
+      "esIndex": "plc-bedrockfoundationmodels-usd-20261012084008",
+      "hawkFilePublicationDate": "2026-10-12T08:40:08Z",
+      "ETLIngestionTriggerDate": "2026-10-12T08:40:08Z",
+      "currencyCode": "USD",
+      "source": "bedrockfoundationmodels",
+      "isMapped": "true"
+    },
+    "download_sha256": "948e4452c81448c19747085ec332ea1316fd3344f274934ac560a40465a06a18",
+    "selected_rows": [
+      {
+        "model": "Claude Haiku 5.5",
+        "table": "Global Cross-region Inference",
+        "input": {
+          "rateCode": "SUH7WS424EH7HEBN.4799GE89SK.6YS6EN2CT7",
+          "price": "0.1000000000",
+          "RegionlessRateCode": "ypAS0oaTBw6Y2_PIwl-J8piJw22NJFzJbGkHLoHa4p0"
+        },
+        "output": {
+          "rateCode": "B3HN4HGXNTUHH2MC.4799GE89SK.6YS6EN2CT7",
+          "price": "0.5000000000",
+          "RegionlessRateCode": "sK7dO7DzZWrueMcka4cotzToAt2QzDErJzlB_CuU8R8"
+        }
+      },
+      {
+        "model": "Claude Haiku 4.5",
+        "table": "Global Cross-region Inference",
+        "input": {
+          "rateCode": "5EAM5S8379C2FSN3.4799GE89SK.6YS6EN2CT7",
+          "price": "1.0000000000",
+          "RegionlessRateCode": "BdcU6KbXNgy2R8cYTZ4Y9p2x-I9-iKeh0cuRPH7onRY"
+        },
+        "output": {
+          "rateCode": "HE8QB3USQD8Q2EXX.4799GE89SK.6YS6EN2CT7",
+          "price": "5.0000000000",
+          "RegionlessRateCode": "as3DvM-bNXDHI7Bo3B6cFFbMvBoTxfNLvnc3LqkKbq4"
+        }
+      },
+      {
+        "model": "Claude Haiku 5.5",
+        "table": "Geo and In-region Cross-region Inference",
+        "input": {
+          "rateCode": "5EZX22P73JWTT3NR.4799GE89SK.6YS6EN2CT7",
+          "price": "0.1100000000",
+          "RegionlessRateCode": "nInqEzmmgrbJeO9gpq7zNSf35R1Bwxer9RdITrTy0e8"
+        },
+        "output": {
+          "rateCode": "D7YFZ26R67DYN5TC.4799GE89SK.6YS6EN2CT7",
+          "price": "0.5500000000",
+          "RegionlessRateCode": "y5EpM2Ptdzv5cGRzpM0OuWUqNXov6GWRoeJM5aUvNwU"
+        }
+      },
+      {
+        "model": "Claude 4.5 Haiku",
+        "table": "Geo and In-region Cross-region Inference",
+        "input": {
+          "rateCode": "3DAZGWDD8H58QE9M.4799GE89SK.6YS6EN2CT7",
+          "price": "1.1000000000",
+          "RegionlessRateCode": "APY9uM3JGxEtL5H9EDm5AwcPdLxfrWr-RFMq0UellFs"
+        },
+        "output": {
+          "rateCode": "F69X3KGR7TGC32SH.4799GE89SK.6YS6EN2CT7",
+          "price": "5.5000000000",
+          "RegionlessRateCode": "O6zZHzgP5kfAsKpsBRIEEOBkSjbbqAoskrV4twdrBE4"
+        }
+      },
+      {
+        "model": "Claude 3 Haiku",
+        "table": "Geo and In-region Cross-region Inference",
+        "input": {
+          "rateCode": "AFXGXZJ8MDRHGXFZ.4799GE89SK.6YS6EN2CT7",
+          "price": "0.2500000000",
+          "RegionlessRateCode": "VyNbHgvueu9t3GqHDuhu4CdfmTf9Ud2oS1-wBjZod6M"
+        },
+        "output": {
+          "rateCode": "EJQJ7ZJXGPGYU9PU.4799GE89SK.6YS6EN2CT7",
+          "price": "1.2500000000",
+          "RegionlessRateCode": "B5I_6erlMxJmwe3h14gcmdWWSgMYkQXzBRpVm_JIliI"
+        }
+      }
+    ]
+  },
+  "other_exclusions": [
+    {
+      "model_id": "anthropic.claude-3-haiku-20240307-v1:0",
+      "live_result": "ResourceNotFoundException: model version reached end of life"
+    }
+  ],
+  "limits": [
+    "bounded screen, not exhaustive proof of global cheapest model",
+    "Haiku4.5 capability equivalence for this task remains unmeasured",
+    "Haiku5.5 runtime CountTokens unsupported; London Mantle count returned HTTP404; other-region Mantle access untested",
+    "Provider agreement NOT_AVAILABLE requires resolution without automatic subscription",
+    "Cross-region profile conflicts with current London-only migration plan; owner exception needed before adoption",
+    "A successful count does not prove inference permissions or model quality",
+    "No paid inference, agreement acceptance, model enablement, credentials creation, deployment or AWS mutation",
+    "P3 remains pending explicit continuation"
+  ]
+}

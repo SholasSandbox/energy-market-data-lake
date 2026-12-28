@@ -1,0 +1,24 @@
+{
+  "checked_date": "2026-11-03",
+  "scope": "read_only_existing_account_access",
+  "status": "blocked_sign_in_and_existing_key_location_required",
+  "process_mistral_credentials_present": false,
+  "repository_files_observed": {
+    ".env.local": {
+      "mistral_variable_names": []
+    }
+  },
+  "credential_scan_scope": "Named Mistral process variables and assignment names in five repository environment files only; no home-wide search, keychain access, sourcing or secret values emitted.",
+  "connected_mistral_tool_available": false,
+  "browser": "Existing Chrome Mistral preflight tab",
+  "browser_observation": "Mistral login page shows Login or signup below and email / identity-provider sign-in controls. No authenticated console visible.",
+  "authenticated_model_metadata_request_performed": false,
+  "billing_balance_limits_model_entitlement": "unverified",
+  "api_privacy_retention_settings": "unverified",
+  "paid_inference_attempts": 0,
+  "credentials_created": false,
+  "provider_settings_changed": false,
+  "aws_calls_or_changes": false,
+  "next_action": "Owner signs in to existing Mistral preflight tab and identifies existing key by environment-variable name or secure-store location only; never plaintext in chat.",
+  "tracker_mapping": "Lakehouse baseline maintenance; SAP-C02 Domain 3 continuous improvement and migration/cost governance. P3 remains pending explicit continuation."
+}

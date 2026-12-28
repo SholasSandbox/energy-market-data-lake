@@ -1,0 +1,38 @@
+{
+  "checked_at_utc": "2026-12-22T16:56:13.842595+00:00",
+  "status": "scheduled_observation_pending",
+  "account": "[workload-account]",
+  "region": "eu-west-2",
+  "first_expected_scheduled_run_utc": "2026-12-28T07:30:00Z",
+  "rule": {
+    "name": "energy-market-ai-orchestration-schedule",
+    "state": "ENABLED",
+    "schedule": "cron(30 7 ? * MON *)"
+  },
+  "latest_manual_verification": {
+    "execution_name": "demand-itsdo-coverage-fix-20261222",
+    "status": "SUCCEEDED",
+    "not_scheduled_evidence": true
+  },
+  "mistral": {
+    "migration_completion_known_usage_estimate_usd": "0.002239710",
+    "demand_repair_known_usage_estimate_usd": "0.001772925",
+    "combined_completion_steps_usage_estimate_usd": "0.004012635",
+    "evaluation_retained_reservations_usd": "0.52400784",
+    "evaluation_ceiling_usd": "0.55",
+    "limitation": "Returned-token estimates for these completion steps only, not total account usage, invoice, tax, GBP payment fees or monthly actual spend. Provider billing not independently retrieved in this check."
+  },
+  "commit": {
+    "authorized": true,
+    "state": "pending_scheduled_observation_then_spend_review",
+    "staged_changes_present": false,
+    "push_authorized": false
+  },
+  "tracker_mapping": "Existing Lakehouse baseline reliability, migration and cost-governance evidence; P3 unchanged",
+  "followup": {
+    "first_check": "2026-12-28T09:00:00+00:00",
+    "bounded_daily_checks": 5,
+    "needs": "Local repository and authenticated AWS access; provider billing evidence when accessible",
+    "on_missing_access": "Report blocker; never claim completion or commit without evidence"
+  }
+}

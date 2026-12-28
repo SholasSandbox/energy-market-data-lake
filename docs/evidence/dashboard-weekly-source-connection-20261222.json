@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-22",
+  "tracker_mapping": "Existing Lakehouse publication reliability maintenance; no dashboard feature expansion or P3 advance",
+  "problem": "UI loaded historical October dashboard-data.json and May sample snapshot although December weekly snapshot was current",
+  "change": [
+    "Use same-origin dashboard_snapshot_v1.json; no sample fallback",
+    "Show weekly source date, publication and coverage separately from historical portfolio metadata",
+    "Place current weekly snapshot first; label historical ATL completeness and source date",
+    "Show unavailable state if weekly snapshot cannot load",
+    "Local Vite proxies only the weekly snapshot route to existing HTTPS CloudFront endpoint"
+  ],
+  "deployed_files": [
+    "index.html",
+    "assets/index-CF2FK7Mx.js",
+    "assets/index-DP9yyVIZ.css"
+  ],
+  "unchanged": [
+    "dashboard-data.json",
+    "dashboard_snapshot_v1.json",
+    "dashboard_snapshot_v1.sample.json",
+    "Lambda",
+    "IAM",
+    "weekly schedule"
+  ],
+  "deployment": {
+    "/assets/index-CF2FK7Mx.js": {},
+    "/assets/index-DP9yyVIZ.css": {},
+    "index.html": {},
+    "invalidation_id": "I5UFBDLYYQQ4YDYEIW0ATQ1Y0N"
+  },
+  "validation": [
+    "TypeScript and Vite production build passed",
+    "Component server rendering with actual weekly JSON passed: date,48/48,42895,order,historical dates",
+    "Unavailable-snapshot component rendering passed",
+    "Hosted HTML and JS exact byte match to reviewed build; HTTP200",
+    "CloudFront invalidation Completed"
+  ],
+  "limitation": "Browser host unavailable; no visual browser verification claimed",
+  "git": "App.tsx and vite.config.ts were clean before this change; now uncommitted. Pre-existing dashboard-data.json edits preserved. No commit/push.",
+  "next": "Scheduled observation 28December, spend review, then scoped commit; include only these two dashboard source files plus related evidence, not unrelated dashboard data",
+  "checked_at_utc": "2026-12-22T17:09:14.312334+00:00"
+}

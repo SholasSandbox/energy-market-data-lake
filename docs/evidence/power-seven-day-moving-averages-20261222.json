@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-22",
+  "status": "deployed_verified",
+  "tracker_mapping": "Existing Lakehouse source-data interpretation and publication maintenance, continuous improvement/cost governance; P3 unchanged",
+  "definitions": {
+    "price": "Daily arithmetic mean of all complete GB system buy settlement prices, GBP/MWh",
+    "demand": "Daily mean ITSDO demand, MW; not daily peak or traded volume",
+    "moving_average": "Trailing seven consecutive complete daily means, including the labelled day; equal weight per calendar day. Gaps are not interpolated.",
+    "equal_calendar_day_weight": true,
+    "source_history_refreshed": "Weekly; no daily schedule enabled"
+  },
+  "history": {
+    "start": "2026-12-08",
+    "end": "2026-12-21",
+    "days": 14,
+    "complete_daily_prices": 14,
+    "complete_daily_demand": 14,
+    "valid_seven_day_points_each": 8,
+    "leading_days_without_seven_day_window": 6,
+    "latest": {
+      "date": "2026-12-21",
+      "expected_periods": 48,
+      "price_periods": 48,
+      "demand_periods": 48,
+      "price_gbp_mwh": 145.92944789051685,
+      "demand_mw": 35623.520833333336,
+      "price_gbp_mwh_ma7": 141.120826664645,
+      "demand_mw_ma7": 33305.62797619048
+    }
+  },
+  "publication": {
+    "key": "power_trends_v1.json",
+    "immutable_key": "snapshots/run_id=ai-insight-20261222T175334Z-8a2e7165/power_trends_v1.json",
+    "run_id": "ai-insight-20261222T175334Z-8a2e7165",
+    "action": "PublishDashboardSnapshot only, existing insight reused",
+    "new_model_calls": 0,
+    "new_glue_runs": 0,
+    "source_fetch": "One14day ITSDO public endpoint request; cached system price objects reused, missing complete days fetched through existing per-day endpoint",
+    "bounds": "HTTP response cap2MiB,8second per request; do not start new price fetch after75seconds. S3 SDK timeouts are separate; not a global hard runtime deadline.",
+    "source_gaps": "Daily metric null; affected seven-day windows null; independent demand/price coverage; no interpolation"
+  },
+  "package": {
+    "old_hash": "0YhjKzNXVtkHbaDrjsyZRku9ylei5tXBuw3J10bJimA=",
+    "new_hash": "SLDZPVfXDAiJs9jTdVwNG84JX/2U9WqkwsfiYlFMzhs=",
+    "changed_files": [
+      "energy_market/weekly_refresh.py",
+      "news_ai_orchestration.py"
+    ]
+  },
+  "ui_deployment": {
+    "invalidation_id": "IB8U30E3DNVBUXJ728JHXXFXHC"
+  },
+  "archive": {
+    "candidate.zip": {
+      "key": "operations/model-migration/20261222-power-ma7/candidate.zip"
+    },
+    "rollback.zip": {
+      "key": "operations/model-migration/20261222-power-ma7/rollback.zip"
+    },
+    "rollback-config.json": {
+      "key": "operations/model-migration/20261222-power-ma7/rollback-config.json"
+    },
+    "package.json": {
+      "key": "operations/model-migration/20261222-power-ma7/package.json"
+    },
+    "publication-event.json": {
+      "key": "operations/model-migration/20261222-power-ma7/publication-event.json"
+    },
+    "publication-result.json": {
+      "key": "operations/model-migration/20261222-power-ma7/publication-result.json"
+    },
+    "ui-deployment.json": {
+      "key": "operations/model-migration/20261222-power-ma7/ui-deployment.json"
+    },
+    "backfill.json": {
+      "key": "operations/model-migration/20261222-power-ma7/backfill.json"
+    }
+  },
+  "checks": {
+    "cloudfront_status": "Completed",
+    "https": 200,
+    "14_complete_daily_price_and_demand_means": true,
+    "eight_ma7_points_each": true,
+    "latest_ma7_recalculation": "passed",
+    "html_js_css_exact_build_match": true
+  },
+  "validation": [
+    "5backend MA tests: first6days,exact7,missing/consecutive calendar days,independent metrics,DSTequalday weighting",
+    "6profile tests",
+    "12weekly tests",
+    "Phase8handler checks",
+    "Full official Linux3.11 x86_64 ZIP/native/process validation",
+    "TypeScript/Vite build",
+    "Actual and synthetic frontend render/average validation: correct units,wrong mean/source rejection,lead-in gaps",
+    "git diff --check"
+  ],
+  "browser_limitation": "Browser host unavailable; no visual browser verification claimed",
+  "cost": "No AI/Glue calls,new services or recurring daily ingestion; adds bounded Elexon history reads and small S3 objects. Existing GBP5/month ceiling and USD0.52400784 evaluation reservations unchanged. Not an invoice guarantee.",
+  "git": "Uncommitted; preserve unrelated changes; no push",
+  "next": "28December scheduled observation including trend history/MA correctness and domain; actual spend review; then scoped commit",
+  "checked_at_utc": "2026-12-22T17:54:46.218157+00:00"
+}

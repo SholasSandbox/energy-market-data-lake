@@ -1,0 +1,114 @@
+{
+  "checked_at_utc": "2026-12-28T21:02:28.150768+00:00",
+  "status": "local_repair_verified_production_unchanged",
+  "tracker": "Lakehouse weekly reliability, citation grounding, migration and cost governance. SAP-C02 domains 2 and 3. P3 unchanged.",
+  "observation": "docs/evidence/weekly-small4-observation-20261228.json",
+  "run_id": "ai-insight-20261228T073335Z-f905a2d8",
+  "local_replay": {
+    "method": "Saved observation files only. No provider call. Historical insight validated against offline selection at the saved generation time. Network connections blocked during replay.",
+    "schema_pass": [
+      "energy_input_v1",
+      "news_summary_v1",
+      "ai_input_bundle_v1",
+      "ai_insight_v1",
+      "dashboard_snapshot_v1"
+    ],
+    "publication_time_note": "Candidate generated_at is the local build time. Original insight, public articles, power card values and confidence unchanged.",
+    "candidate_metadata": {
+      "region": "gb",
+      "latest_date": "2026-12-27",
+      "data_freshness": "Weekly electricity source date 2026-12-27; prices 48/48 periods; demand 48/48 periods",
+      "status": "watch"
+    },
+    "summary_cards": [
+      {
+        "label": "Power Price",
+        "value": "26.49 GBP/MWh",
+        "trend": "Daily mean from 48/48 source periods",
+        "status": "watch"
+      },
+      {
+        "label": "Peak transmission demand (ITSDO)",
+        "value": "35,303.00 MW",
+        "trend": "Daily peak initial transmission demand from 48/48 periods",
+        "status": "ok"
+      },
+      {
+        "label": "Curated energy news",
+        "value": "18",
+        "trend": "12 displayed · 1 selected for model input",
+        "status": "ok"
+      }
+    ],
+    "sources": [
+      {
+        "label": "Elexon | 2026-12-27 | Daily peak transmission demand (ITSDO, MW)",
+        "url": "/snapshots/run_id=ai-insight-20261228T073335Z-f905a2d8/power_profile_v1.json"
+      },
+      {
+        "label": "Elexon | 2026-12-27 | Daily mean system buy price (GBP/MWh)",
+        "url": "/snapshots/run_id=ai-insight-20261228T073335Z-f905a2d8/power_profile_v1.json"
+      },
+      {
+        "label": "Energy Voice | Published 2026-12-28",
+        "url": "https://www.energyvoice.com/oilandgas/608077/north-sea-platforms-best-worst-for-workers/"
+      }
+    ],
+    "curated_publication_date_range": [
+      "2026-12-22T11:00:00Z",
+      "2026-12-28T07:30:00Z"
+    ],
+    "news_counts": {
+      "source_articles": 18,
+      "fresh_articles": 18,
+      "model_articles": 1,
+      "oversized_articles_skipped": 17,
+      "displayed": 12
+    },
+    "electricity": {
+      "source_date": "2026-12-27",
+      "daily_mean_buy_price_gbp_mwh": 26.49142997822862,
+      "daily_peak_itsdo_mw": 35303,
+      "daily_mean_itsdo_mw": 29156.020833333332,
+      "expected_periods": 48,
+      "raw_price_periods": 48,
+      "itsdo_periods": 48,
+      "curated_atl_periods": 27
+    },
+    "profile": "Rebuilt all points from the captured raw day. Both citation targets match the original run profile on both hosts.",
+    "trends": "14 complete days, all metrics and moving averages compared with archived output. Exact dates, coverage and gaps. Relative tolerance 1e-12 and absolute 1e-9 for floats after observing summation differences.",
+    "price_pin": "Old provenance remains path-only. History corroborates the exact raw version. Future fallback records the source GET VersionId privately. A complete Athena partition has no single price object. Live pinning awaits a natural qualifying run.",
+    "safety": "Schema allowlist, private reference scan, news URL and membership checks, validated run path, escaped component rendering. No private inputs or version identifiers in candidate.",
+    "tests": {
+      "weekly_refresh": 13,
+      "weekly_publication": 7,
+      "mistral_small_runtime": 15,
+      "power_profile": 6,
+      "power_trends": 5,
+      "legacy_pass": [
+        "phase8_handlers",
+        "phase8_runtime",
+        "phase17a_managed_ai_adapter",
+        "phase17r_dashboard_source_links",
+        "phase17ac_source_label_sanitization"
+      ],
+      "package": "Host smoke and network-disabled Linux x86_64 Python 3.11 full ZIP passed with fake provider. Separate packaged publisher replay on macOS with memory-only S3 and simulated history reproduced snapshot apart from generation time.",
+      "frontend": "Both TypeScript configs and isolated Vite build passed. Overview and detail component rendering passed. Synthetic 46/48/50 and real 48 profiles, synthetic and real trends, gaps, wrong day and changed average checks passed. No live or pixel audit of repaired UI.",
+      "git_diff_check": "pass"
+    }
+  },
+  "gates": {
+    "publication": "pending separate approval, deployment and two-host/browser acceptance",
+    "expenditure": "pending attributed AWS postings, provider billing and tax, FX and fees against GBP 5/month",
+    "retained_evaluation_reservations_usd": "0.52400784",
+    "scheduled_model_estimate_usd": "0.000861795",
+    "new_model_calls": 0,
+    "new_workflow_runs": 0,
+    "aws_writes": 0,
+    "commit": "blocked",
+    "push": false,
+    "bedrock_permissions_changed": false,
+    "p3_advanced": false
+  },
+  "release_plan": "docs/runbooks/weekly-small4-operations.md (28 December publication repair)"
+}

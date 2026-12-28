@@ -1,0 +1,30 @@
+{
+  "source_date": "2026-12-21",
+  "tracker_mapping": "Lakehouse source-data interpretation and repair of aggregate-only dashboard; bounded to existing Elexon feeds",
+  "status": "source_feasibility_verified_volume_definition_pending",
+  "settlement_periods": 48,
+  "price_type": "System buy/sell imbalance prices; not day-ahead or exchange executed trade prices",
+  "lowest_system_buy_price": {
+    "gbp_mwh": 60.0,
+    "period": 6,
+    "start_utc": "2026-12-21T02:30:00Z"
+  },
+  "highest_system_buy_price": {
+    "gbp_mwh": 266.0,
+    "period": 28,
+    "start_utc": "2026-12-21T13:30:00Z"
+  },
+  "volume_fields_present": {
+    "netImbalanceVolume": 48,
+    "totalAcceptedOfferVolume": 48,
+    "totalAcceptedBidVolume": 48
+  },
+  "constraints": [
+    "ITSDO is demand MW, not traded MWh",
+    "Accepted balancing bids/offers and net imbalance are not total exchange traded volume",
+    "Do not call imbalance prices execution prices or infer a volume-weighted traded price",
+    "Need owner volume definition before joining or choosing volume axis"
+  ],
+  "source_reference": "s3://energy-market-lake-[workload-account]-20260405/raw/source=elexon/dataset=system_prices/date=2026-12-21/payload.json",
+  "next": "Resolve volume definition, then a source-labelled intraday price/volume view; scheduled observation/spend/commit gate unchanged"
+}

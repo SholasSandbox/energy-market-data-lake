@@ -1,0 +1,86 @@
+{
+  "checked_date": "2026-11-01",
+  "mode": "read_only_provider_access_privacy_preflight",
+  "status": "public_review_complete_account_verification_pending",
+  "paid_inference_attempts": 0,
+  "aws_calls_or_changes": false,
+  "credentials_created_or_values_recorded": false,
+  "provider_settings_or_agreements_changed": false,
+  "model": {
+    "id": "ministral-8b-2512",
+    "public_status": "GA",
+    "public_features": [
+      "chat_completions",
+      "structured_outputs"
+    ],
+    "standard_global_usd_per_million_input": "0.15",
+    "standard_global_usd_per_million_output": "0.15",
+    "account_entitlement": "unverified",
+    "source": "https://docs.mistral.ai/models/ministral-3-8b-25-12"
+  },
+  "local_access": {
+    "environment_presence": {
+      "MISTRAL_API_KEY": false,
+      "MISTRAL_KEY": false,
+      "MISTRAL_API_TOKEN": false,
+      "MISTRAL_WORKSPACE_ID": false,
+      "MISTRAL_ORGANIZATION_ID": false
+    },
+    "repo_config_files_checked": [
+      ".env",
+      ".env.local",
+      ".env.development",
+      ".env.production",
+      ".envrc"
+    ],
+    "existing_files": [
+      ".env.local"
+    ],
+    "mistral_variable_names_in_existing_files": [],
+    "scope_note": "Presence and variable names only; files were not sourced. No home-wide credential search or keychain access.",
+    "relevant_connected_provider_tool_found": false,
+    "browser_console_result": "sign_in_required",
+    "authenticated_api_metadata_request_performed": false,
+    "billing_plan_balance_rate_limits": "unverified"
+  },
+  "privacy": {
+    "api_training_preference": "unverified",
+    "training_control": "Admin Privacy > Anonymous improvement data; API and Vibe training controls are separate.",
+    "zdr_enabled_for_account": "unverified",
+    "zdr_public_scope": "Available on paid plans after provider approval; stateless chat completions supported, Labs excluded. Separate from training opt-out.",
+    "public_retention_statement": "Privacy policy states rolling 30-day API abuse-monitoring retention unless ZDR is active, with endpoint-specific exceptions.",
+    "retention_applicability_note": "Public policy excludes business personal-data processing from its scope. Actual account plan, applicable terms and any negotiated retention are unverified; this is not an account-specific retention guarantee.",
+    "configured_endpoint": "https://api.mistral.ai/v1/chat/completions",
+    "configured_geography": "global_no_specific_inference_location_commitment",
+    "owner_acceptance_of_global_processing_and_account_privacy": "pending",
+    "regional_option": "EU/EFTA inference endpoint available at 1.1x standard price; model availability must be checked there. Control-plane metadata is not fully regionalized. No endpoint change made.",
+    "sources": [
+      "https://help.mistral.ai/en/articles/455207-can-i-opt-out-of-my-input-or-output-data-being-used-for-training",
+      "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention",
+      "https://legal.mistral.ai/terms/privacy-policy/",
+      "https://legal.mistral.ai/terms/commercial-terms-of-service/",
+      "https://docs.mistral.ai/inference/regional-inference"
+    ]
+  },
+  "proposed_data_boundary": {
+    "fixture_manifest_sha256": "d079478628e6784bd73874b2d81010740399d93a481dddd3845b8dbef6106f9a",
+    "canonical_schema_sha256": "d219d949cee6d1a29c905d570497f26dcf73fdf3b4673e71a43c91b0f8420b9a",
+    "case_count": 12,
+    "eligible_case_count": 10,
+    "all_case_hashes_match": true,
+    "observed_bundle_url_hosts": [
+      "example.org"
+    ],
+    "content": "Synthetic energy/news bundles plus repository prompt and complete canonical schema. No actual RSS, P3 evidence/holdout or private locators per fixture provenance and bounded review.",
+    "submitted_to_provider": false,
+    "authority": "tests/fixtures/model_retirement/README.md"
+  },
+  "next_checks": [
+    "Owner signs in and identifies an existing API key by environment-variable name or secure-store location, never plaintext in chat.",
+    "Read API privacy/training and ZDR state for the actual organization; do not infer from Vibe settings or alter toggles.",
+    "Verify billing readiness and read-only model metadata using the existing key at the agreed endpoint; do not infer inference readiness from public listing alone.",
+    "Owner accepts the documented synthetic-data processing boundary and actual privacy/geography posture, or requests a bounded change.",
+    "Finish the credential-enabled runner and private durable output capture locally, then obtain separate first-call authorization and reconcile returned usage and semantics before further dispatch."
+  ],
+  "tracker_mapping": "Existing-baseline maintenance; Domain 3 continuous improvement; migration and cost governance. P3 remains pending explicit continuation."
+}

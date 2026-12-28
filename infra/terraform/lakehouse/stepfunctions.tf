@@ -52,8 +52,21 @@ resource "aws_sfn_state_machine" "ai_orchestration" {
 
   definition = jsonencode({
     Comment = local.ai_orchestration_workflow_comment
-    StartAt = "InitializeRun"
-    States = {
+    StartAt = var.ai_orchestration_weekly_refresh_enabled ? "RefreshWeeklyEnergyInput" : "InitializeRun"
+    States = merge(var.ai_orchestration_weekly_refresh_enabled ? {
+      RefreshWeeklyEnergyInput = {
+        Type           = "Task"
+        Resource       = "arn:aws:states:::lambda:invoke"
+        TimeoutSeconds = 540
+        Parameters = {
+          FunctionName = aws_lambda_function.ai_orchestration[0].arn
+          Payload      = { action = "RefreshWeeklyEnergyInput" }
+        }
+        ResultPath = null
+        Catch      = local.ai_orchestration_lambda_catch
+        Next       = "InitializeRun"
+      }
+      } : {}, {
       InitializeRun = {
         Type     = "Task"
         Resource = "arn:aws:states:::lambda:invoke"
@@ -63,7 +76,7 @@ resource "aws_sfn_state_machine" "ai_orchestration" {
             action             = "InitializeRun"
             lake_bucket        = local.data_bucket_name
             dashboard_bucket   = local.dashboard_bucket_name
-            dashboard_data_key = var.ai_orchestration_dashboard_data_key
+            dashboard_data_key = var.ai_orchestration_weekly_refresh_enabled ? "dashboard/weekly-ai-input.json" : var.ai_orchestration_dashboard_data_key
           }
         }
         OutputPath = "$.Payload"
@@ -128,7 +141,7 @@ resource "aws_sfn_state_machine" "ai_orchestration" {
         Catch      = local.ai_orchestration_lambda_catch
         Next       = local.ai_orchestration_merge_action
       }
-      (local.ai_orchestration_merge_action) = {
+      (local.ai_orchestration_merge_action) = merge({
         Type     = "Task"
         Resource = "arn:aws:states:::lambda:invoke"
         Parameters = {
@@ -143,10 +156,9 @@ resource "aws_sfn_state_machine" "ai_orchestration" {
           }
         }
         OutputPath = "$.Payload"
-        Retry      = local.ai_orchestration_lambda_retry
         Catch      = local.ai_orchestration_lambda_catch
         Next       = "PublishDashboardSnapshot"
-      }
+      }, var.ai_orchestration_backend == "mistral_eu" ? {} : { Retry = local.ai_orchestration_lambda_retry })
       PublishDashboardSnapshot = {
         Type     = "Task"
         Resource = "arn:aws:states:::lambda:invoke"
@@ -181,7 +193,7 @@ resource "aws_sfn_state_machine" "ai_orchestration" {
         Error = "AIInsightOrchestrationFailed"
         Cause = "A Phase 8 orchestration step failed. Inspect failed/ records and Step Functions execution history."
       }
-    }
+    })
   })
 }
 
@@ -190,7 +202,7 @@ resource "aws_cloudwatch_event_rule" "ai_orchestration_schedule" {
 
   name                = "${var.project_prefix}-ai-orchestration-schedule"
   description         = "Scheduled deterministic AI insight orchestration trigger."
-  schedule_expression = var.ai_orchestration_schedule_expression
+  schedule_expression = var.ai_orchestration_weekly_refresh_enabled ? "cron(30 7 ? * MON *)" : var.ai_orchestration_schedule_expression
   state               = var.ai_orchestration_schedule_enabled ? "ENABLED" : "DISABLED"
   tags                = local.phase8_tags
 }

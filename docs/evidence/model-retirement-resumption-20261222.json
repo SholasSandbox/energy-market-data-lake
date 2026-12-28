@@ -1,0 +1,73 @@
+{
+  "checked_date": "2026-12-22",
+  "scope": "model_retirement_resume_read_only_preflight_and_local_runner",
+  "aws": {
+    "account": "[workload-account]",
+    "region": "eu-west-2",
+    "configured_model": "mistral.ministral-3-8b-instruct",
+    "mode": "managed",
+    "package_sha256": "xGEB34kGMlK9nn/weSHg5gvfuelsKMHsAHcdCeaHDMw=",
+    "regional_get_foundation_model_status": "ACTIVE",
+    "catalog_notice_conflict": "Owner-supplied Health notice in existing plan names EOL 2027-04-25; current catalog ACTIVE does not close that notice."
+  },
+  "credentials": {
+    "named_mistral_process_variables": [],
+    "env_local_mistral_assignment_names": [],
+    "values_logged": false,
+    "key_creation_or_retrieval": false
+  },
+  "candidate": {
+    "model": "ministral-8b-2512",
+    "public_status": "GA",
+    "source": "https://docs.mistral.ai/models/ministral-3-8b-25-12",
+    "prices_usd_per_million": {
+      "input": "0.15",
+      "output": "0.15"
+    },
+    "pricing_source": "https://docs.mistral.ai/inference/pricing?currency=usd"
+  },
+  "first_call_proposal": {
+    "calls_authorized_by_execution": 1,
+    "case_sha256": "1306667828a4d25982e701b39493d13837c0f1c4985cb735d7544572570ac682",
+    "data": "case-01 only; historical synthetic evidence; no P3 or RSS content",
+    "endpoint": "https://api.mistral.ai/v1/chat/completions",
+    "estimate": {
+      "input_tokens": 1351,
+      "method": "official_local_chat_tokenizer_estimate",
+      "model": "ministral-8b-2512",
+      "request_sha256": "35c21b7056c769b67c23b45c3295adfd83d95f073262b9b771e67db6859c03e0",
+      "tokenizer_sha256": "600bb27946565481ecf51ba8aee252e49b9a68507866080ac9c30185bb312843"
+    },
+    "fixture_manifest_sha256": "d079478628e6784bd73874b2d81010740399d93a481dddd3845b8dbef6106f9a",
+    "input_reservation_tokens": 12000,
+    "input_usd_per_million": "0.15",
+    "manual_review": "required_before_continuation",
+    "max_output_tokens": 1600,
+    "model": "ministral-8b-2512",
+    "output_usd_per_million": "0.15",
+    "price_checked_date": "2026-12-22",
+    "request_sha256": "35c21b7056c769b67c23b45c3295adfd83d95f073262b9b771e67db6859c03e0",
+    "reserved_usd": "0.00204",
+    "schema_sha256": "d219d949cee6d1a29c905d570497f26dcf73fdf3b4673e71a43c91b0f8420b9a"
+  },
+  "validation": {
+    "first_call_tests": 10,
+    "existing_evaluation_tests": 7,
+    "existing_recovery_tests": 10,
+    "existing_readiness_tests": 8,
+    "estimated_evaluation_tests": 6,
+    "managed_adapter_check": "passed",
+    "phase8_handler_check": "passed",
+    "actual_provider_output_quality": "unverified"
+  },
+  "paid_inference_attempts": 0,
+  "aws_mutations": false,
+  "github_mutations": false,
+  "pending": [
+    "Identify credential access; repository currently has no stored key",
+    "Verify account billing, exact-model access, actual API privacy/retention settings and global-processing acceptance",
+    "Separate paid first-call authorization, followed by manual output and usage review",
+    "Remaining evaluation and production integration/deployment after their separate gates"
+  ],
+  "tracker_mapping": "Existing baseline retirement maintenance; Lakehouse reliability; SAP-C02 Domain 3; P3 continuation remains pending."
+}

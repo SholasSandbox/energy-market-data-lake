@@ -1,0 +1,117 @@
+{
+  "date": "2026-12-22",
+  "status": "deployed_verified_data_and_components",
+  "tracker_mapping": "Existing Lakehouse market-data interpretation and publication reliability; Domain3 continuous improvement, Domain4 migration continuity/cost; no P3 advance",
+  "owner_decision": "Demand alongside half-hourly electricity prices; MW, not traded MWh",
+  "source_date": "2026-12-21",
+  "commodity": "electricity",
+  "price_definition": "Elexon system buy/sell imbalance prices; not day-ahead or executed trade prices",
+  "demand_definition": "Initial transmission system demand (ITSDO), MW; not traded volume",
+  "periods": 48,
+  "demand_periods": 48,
+  "low_buy_price": {
+    "settlement_period": 6,
+    "start_utc": "2026-12-21T02:30:00Z",
+    "local_time": "02:30 GMT",
+    "buy_price_gbp_mwh": 60.0,
+    "sell_price_gbp_mwh": 60.0,
+    "demand_mw": 27599.0
+  },
+  "high_buy_price": {
+    "settlement_period": 28,
+    "start_utc": "2026-12-21T13:30:00Z",
+    "local_time": "13:30 GMT",
+    "buy_price_gbp_mwh": 266.0,
+    "sell_price_gbp_mwh": 266.0,
+    "demand_mw": 41101.0
+  },
+  "peak_demand": {
+    "settlement_period": 34,
+    "start_utc": "2026-12-21T16:30:00Z",
+    "local_time": "16:30 GMT",
+    "buy_price_gbp_mwh": 119.5,
+    "sell_price_gbp_mwh": 119.5,
+    "demand_mw": 42895.0
+  },
+  "frontend": [
+    "First overview panel: GB electricity half-hourly prices with demand bars",
+    "Left axis GBP/MWh; right MW; timestamps Europe/London",
+    "Buy/sell line styles and coincident-price note; low/high/peak times",
+    "Hover/tap interval readout and keyboard range slider",
+    "No fabricated price/demand trends or traded volumes",
+    "Gas remains separate in existing Gas Market Context section"
+  ],
+  "publication": {
+    "profile_key": "power_profile_v1.json",
+    "immutable_profile_key": "snapshots/run_id=ai-insight-20261222T173816Z-91f31ff6/power_profile_v1.json",
+    "action": "PublishDashboardSnapshot only; existing validated energy/news/insight reused",
+    "run_id": "ai-insight-20261222T173816Z-91f31ff6",
+    "new_model_calls": 0,
+    "new_glue_runs": 0,
+    "initial_attempt": "Malformed publication run ID rejected before publication; corrected to required8hex suffix. No inference on either attempt.",
+    "weekly_automation": "Existing publisher now emits versioned public profile from same-day raw system prices/ITSDO; validates complete timestamps/coverage and price mean against canonical input",
+    "incomplete_demand": "Null, not interpolated or substituted",
+    "source_revision_guard": "Changed prices/peak after input stop publication for review"
+  },
+  "package": {
+    "old_hash": "gnt+svUsHZfUIFOo25g0FUfp5JXpkvhpbOHO8q55f8Q=",
+    "new_hash": "0YhjKzNXVtkHbaDrjsyZRku9ylei5tXBuw3J10bJimA=",
+    "changed_files": [
+      "energy_market/weekly_refresh.py",
+      "news_ai_orchestration.py"
+    ],
+    "profile_points": 48,
+    "profile_demand_periods": 48
+  },
+  "ui_deployment": {
+    "invalidation_id": "IADZIT1LPENISM741GXI98AHXE"
+  },
+  "archive": {
+    "candidate.zip": {
+      "key": "operations/model-migration/20261222-power-day/candidate.zip"
+    },
+    "rollback.zip": {
+      "key": "operations/model-migration/20261222-power-day/rollback.zip"
+    },
+    "rollback-config.json": {
+      "key": "operations/model-migration/20261222-power-day/rollback-config.json"
+    },
+    "package.json": {
+      "key": "operations/model-migration/20261222-power-day/package.json"
+    },
+    "publication-event-valid.json": {
+      "key": "operations/model-migration/20261222-power-day/publication-event-valid.json"
+    },
+    "publication-result-valid.json": {
+      "key": "operations/model-migration/20261222-power-day/publication-result-valid.json"
+    },
+    "ui-deployment.json": {
+      "key": "operations/model-migration/20261222-power-day/ui-deployment.json"
+    }
+  },
+  "public_checks": [
+    "CloudFront invalidation Completed",
+    "Hosted HTML/JS/CSS HTTP200 exactly match reviewed build",
+    "Public profile verified 48 prices and48ITSDO values, source date, electricity type and extrema"
+  ],
+  "validation": [
+    "6 offline profile tests: normal, DST46/50, missing/duplicate, misaligned, invalid values, partial/wrong demand",
+    "12 weekly refresh tests",
+    "Phase8 handler self-check",
+    "Official Lambda Linux3.11 x86_64 ZIP/native/deadline check",
+    "TypeScript/Vite build",
+    "Power chart server render against actual profile, selected intervals, axes, demand bars and unavailable demand",
+    "git diff --check"
+  ],
+  "browser_limitation": "Browser host unavailable; interaction wiring/component output checked but no visual browser confirmation",
+  "unchanged": [
+    "IAM",
+    "secret",
+    "weekly schedule",
+    "evaluation reservation total USD0.52400784",
+    "P3"
+  ],
+  "git": "Uncommitted, pending owner-ordered scheduled observation/spend review then scoped commit. Unrelated changes preserved.",
+  "next": "28December scheduled-run observation now includes profile consistency and chart source; spend review, then related commit",
+  "checked_at_utc": "2026-12-22T17:39:35.676187+00:00"
+}

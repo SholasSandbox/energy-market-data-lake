@@ -1,0 +1,16 @@
+{
+  "ai_orchestration_enabled": true,
+  "ai_orchestration_managed_ai_enabled": true,
+  "ai_orchestration_backend": "mistral_eu",
+  "ai_orchestration_weekly_refresh_enabled": true,
+  "ai_orchestration_mistral_secret_arn": "<supply-ai-orchestration-mistral-secret-arn>",
+  "ai_orchestration_lambda_timeout_seconds": 600,
+  "ai_orchestration_lambda_package_path": ".terraform/build/mistral_small4_weekly.zip",
+  "ai_orchestration_schedule_enabled": true,
+  "dashboard_custom_domain_name": "energy.mixidility.com",
+  "dashboard_custom_certificate_arn": "<supply-dashboard-custom-certificate-arn>",
+  "dashboard_custom_domain_zone_id": "<supply-dashboard-custom-domain-zone-id>",
+  "create_dashboard_bucket": true,
+  "dashboard_cloudfront_enabled": true,
+  "dashboard_bucket_name": "<supply-dashboard-bucket-name>"
+}

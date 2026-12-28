@@ -435,6 +435,10 @@ def is_public_source_url(value: object) -> bool:
         return True
     if parsed.scheme or candidate.startswith("//"):
         return False
+    if candidate.startswith("/snapshots/run_id=") and candidate.endswith("/power_profile_v1.json"):
+        from energy_market.ai_orchestration import RUN_ID_PATTERN
+        run_id = candidate.removeprefix("/snapshots/run_id=").removesuffix("/power_profile_v1.json")
+        return RUN_ID_PATTERN.fullmatch(run_id) is not None
     return candidate in {
         "dashboard-data.json",
         "dashboard_snapshot_v1.json",
@@ -581,22 +585,22 @@ def build_snapshot(energy_input: dict, news_summary: dict, ai_insight_input: dic
                 {
                     "label": "Power evidence contract",
                     "status": "ok",
-                    "detail": "Publisher metric input came from local demo power-focused energy_input_v1 evidence.",
+                    "detail": "Power metrics come from the dated energy_input_v1 record.",
                 },
                 {
                     "label": "Energy news contract",
                     "status": "ok",
-                    "detail": "Publisher input came from local demo curated news_summary_v1 evidence.",
+                    "detail": "Articles come from curated news_summary_v1 feeds with individual publication dates.",
                 },
                 {
                     "label": "AI insight contract",
                     "status": "ok",
-                    "detail": "Publisher insight came from local demo validated ai_insight_v1 evidence.",
+                    "detail": "The published analysis comes from the validated ai_insight_v1 report.",
                 },
                 {
                     "label": "Public fields",
                     "status": "ok",
-                    "detail": "Local demo snapshot includes only dashboard-safe fields.",
+                    "detail": "The public snapshot omits private input paths and raw news feeds.",
                 },
             ],
         },

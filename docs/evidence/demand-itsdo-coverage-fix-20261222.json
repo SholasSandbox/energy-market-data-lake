@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-22",
+  "status": "deployed_and_verified",
+  "tracker_mapping": "Existing Lakehouse reliability baseline; migration, resilience and cost governance; P3 unchanged",
+  "source_date": "2026-12-21",
+  "demand": {
+    "dataset": "ITSDO",
+    "definition": "daily peak initial transmission system demand",
+    "periods": 48,
+    "expected": 48,
+    "peak_mw": 42895,
+    "atl_curated_periods_unchanged": 27,
+    "atl_raw_periods": 28,
+    "no_interpolation": true
+  },
+  "price": {
+    "daily_mean_gbp_mwh": 145.92944789051685,
+    "periods": 48,
+    "note": "Fresh live refresh revised the earlier price feed; model matches current input."
+  },
+  "source_reference": "s3://energy-market-lake-[workload-account]-20260405/curated/source=weekly_refresh/dataset=validated_energy/date=2026-12-21/run_id=014d434a252a478a92bbee00db3ecf55/payload.json",
+  "lambda_sha256": "gnt+svUsHZfUIFOo25g0FUfp5JXpkvhpbOHO8q55f8Q=",
+  "rollback_sha256": "Sj81hIMaoB/kRTeqcahcS2He6BO5NeUvrjJxFcoUPfQ=",
+  "private_canary": {
+    "gate": "passed",
+    "run_id": "ai-insight-20261222T164939Z-6c535962",
+    "checks": [
+      "ITSDO daily peak42895 MW correct",
+      "daily mean price145.67944789051685 GBP/MWh correct",
+      "explicit transmission-demand definition,not ATL or INDO",
+      "validated aggregate report cites underlying raw sources",
+      "source date,time bounds,reference membership and confidence caveats correct"
+    ],
+    "usage_cost_usd": "0.000890175"
+  },
+  "full_chain": {
+    "execution_arn": "arn:aws:states:eu-west-2:[workload-account]:execution:energy-market-ai-insight-orchestration:demand-itsdo-coverage-fix-20261222",
+    "status": "SUCCEEDED",
+    "run_id": "ai-insight-20261222T165208Z-d397fb8a",
+    "input_tokens": 2582,
+    "output_tokens": 692,
+    "estimated_model_usage_usd": "0.00088275"
+  },
+  "retained_reservations_usd": ".52400784",
+  "evaluation_ceiling_usd": ".55",
+  "recurring_ceiling_gbp_including_fees": 5,
+  "public_snapshot": {
+    "url": "https://d28yo76if4k3l1.cloudfront.net/dashboard_snapshot_v1.json",
+    "http_status": 200,
+    "schema_validation": "passed",
+    "generated_at": "2026-12-22T16:52:18Z",
+    "single_path_cache_invalidation": true
+  },
+  "validation": [
+    "12 weekly refresh tests passed",
+    "15 runtime tests passed",
+    "Phase8 handler checks passed",
+    "Lambda Linux3.11 x86_64 full package validation passed",
+    "manual source-value/reference/definition/time review passed",
+    "public snapshot schema and source values passed"
+  ],
+  "schedule": {
+    "state": "ENABLED",
+    "expression": "cron(30 7 ? * MON *)",
+    "next_observation": "2026-12-28T07:30:00Z",
+    "daily_ingestion": "DISABLED"
+  },
+  "archive": {
+    "candidate.zip": {
+      "key": "operations/model-migration/20261222-demand-fix/candidate.zip"
+    },
+    "rollback.zip": {
+      "key": "operations/model-migration/20261222-demand-fix/rollback.zip"
+    },
+    "rollback-config.private.json": {
+      "key": "operations/model-migration/20261222-demand-fix/rollback-config.private.json"
+    },
+    "rollback-weekly-input.private.json": {
+      "key": "operations/model-migration/20261222-demand-fix/rollback-weekly-input.private.json"
+    },
+    "private-canary-review.json": {
+      "key": "operations/model-migration/20261222-demand-fix/private-canary-review.json"
+    },
+    "full-chain-reservation.json": {
+      "key": "operations/model-migration/20261222-demand-fix/full-chain-reservation.json"
+    }
+  },
+  "git": "Uncommitted; unrelated changes preserved; no commit or push",
+  "next_step": "Observe first scheduled weekly run and actual workload spend; P3 not advanced"
+}

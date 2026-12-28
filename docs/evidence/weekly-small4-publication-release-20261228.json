@@ -1,0 +1,104 @@
+{
+  "status": "production_publication_accepted_spend_pending",
+  "recorded_at_utc": "2026-12-28T21:07:45.574486+00:00",
+  "region": "eu-west-2",
+  "run_id": "ai-insight-20261228T073335Z-f905a2d8",
+  "authorisation": "Explicit owner approval for scoped release, verification and rollback if necessary.",
+  "tracker": "SAP-C02 domains 2 and 3. Existing Lakehouse reliability, migration and cost controls. No P3 advancement.",
+  "repair_baseline": "docs/evidence/weekly-small4-publication-repair-20261228.json",
+  "original_observation": "docs/evidence/weekly-small4-observation-20261228.json",
+  "production": {
+    "lambda_code_sha256": "+P7hm52h8z0HHyobnTu8djctvEmfyCBtH5Irq9/0mzo=",
+    "artifacts": {
+      "assets/index-BvMONg8O.js": "c845ebb5167feadbf23af25fb06fd092048e2c41b1e3b9d468cd8075b963a5aa",
+      "index.html": "cfd20e1f8d3378580c60871f520b41a4990a2fddc56edb1f2adfae7ec6cc3f38",
+      "snapshots/repairs/ai-insight-20261228T073335Z-f905a2d8/publication-20261228/dashboard_snapshot_v1.json": "53343e0cf5e14aba700677fad954bba98967eafb4ee117fc3389d88769b51c06",
+      "dashboard_snapshot_v1.json": "53343e0cf5e14aba700677fad954bba98967eafb4ee117fc3389d88769b51c06"
+    },
+    "method": "Revision-guarded code update. Conditional S3 writes. Snapshot regenerated offline from validated private artifacts, new repair key and latest only. No Lambda or state machine invocation for recovery.",
+    "original_run_preserved": true,
+    "invalidation": "Completed"
+  },
+  "acceptance": {
+    "hosts": {
+      "energy.mixidility.com": {
+        "http_200_and_hash_match": [
+          "/",
+          "index.html",
+          "assets/index-BvMONg8O.js",
+          "assets/index-F92hjBd4.css",
+          "dashboard_snapshot_v1.json",
+          "power_profile_v1.json",
+          "power_trends_v1.json"
+        ],
+        "schema_and_safety": "pass",
+        "citation_target": "/snapshots/run_id=ai-insight-20261228T073335Z-f905a2d8/power_profile_v1.json",
+        "mean_buy_gbp_mwh": 26.49142997822862,
+        "peak_itsdo_mw": 35303.0,
+        "periods": 48
+      },
+      "d28yo76if4k3l1.cloudfront.net": {
+        "http_200_and_hash_match": [
+          "/",
+          "index.html",
+          "assets/index-BvMONg8O.js",
+          "assets/index-F92hjBd4.css",
+          "dashboard_snapshot_v1.json",
+          "power_profile_v1.json",
+          "power_trends_v1.json"
+        ],
+        "schema_and_safety": "pass",
+        "citation_target": "/snapshots/run_id=ai-insight-20261228T073335Z-f905a2d8/power_profile_v1.json",
+        "mean_buy_gbp_mwh": 26.49142997822862,
+        "peak_itsdo_mw": 35303.0,
+        "periods": 48
+      }
+    },
+    "verified_at": "2026-12-28T21:06:53.523711+00:00"
+  },
+  "chrome": {
+    "hosts": [
+      "energy.mixidility.com",
+      "d28yo76if4k3l1.cloudfront.net"
+    ],
+    "method": "Checked rendered overview, expanded insight details, links and text on both hosts, plus document width at current viewport. No pixel audit.",
+    "news_counts": {
+      "curated": 18,
+      "displayed": 12,
+      "selected_for_model": 1
+    },
+    "electricity_date": "2026-12-27",
+    "news_publication_range": [
+      "2026-12-22",
+      "2026-12-28"
+    ],
+    "cited_article_date": "2026-12-28",
+    "local_demo_text_present": false,
+    "coverage": "48/48 prices and ITSDO",
+    "historical_portfolio_separate_on_preferred_host": true,
+    "two_correct_electricity_targets_per_host": true,
+    "confidence_warning_present": true,
+    "horizontal_document_overflow": false
+  },
+  "boundaries": {
+    "additional_paid_inference": 0,
+    "additional_execution": 0,
+    "glue_or_athena_run": false,
+    "schedule_or_permissions_changed": false,
+    "terraform_apply": false,
+    "push_or_commit": false,
+    "pinning": "Code deployed. The existing price report remains path-only. Verify a pinned version on the next naturally qualifying raw-price refresh.",
+    "limitations": "Production dashboard accepted. Future scheduled execution of new handler has not been observed. No new billing assertion."
+  },
+  "cost": {
+    "planning_allowance_usd_including_one_rollback": "0.04",
+    "rollback_used": false,
+    "paths_invalidated": 3,
+    "posted_release_cost": null,
+    "spend_gate": "pending attributed AWS charges and Mistral usage, tax, FX and fees against GBP 5/month",
+    "evaluation_reservations_usd": "0.52400784",
+    "scheduled_inference_estimate_usd_count_once": "0.000861795",
+    "new_cost_explorer_queries": 0
+  },
+  "next": "Technical migration closed by explicit exception. Actual spend reconciliation remains open."
+}

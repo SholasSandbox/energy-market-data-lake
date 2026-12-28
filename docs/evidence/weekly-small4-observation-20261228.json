@@ -1,0 +1,294 @@
+{
+  "checked_at_utc": "2026-12-28T20:35:26.288752+00:00",
+  "status": "scheduled_execution_succeeded_publication_reference_and_spend_gates_pending",
+  "local_repair_follow_up": "docs/evidence/weekly-small4-publication-repair-20261228.json (offline only, original production findings unchanged)",
+  "tracker_mapping": "Existing Energy Data Lakehouse baseline reliability, migration and cost governance; SAP-C02 domains 2 and 3; P3 unchanged.",
+  "execution": {
+    "arn": "arn:aws:states:eu-west-2:[workload-account]:execution:energy-market-ai-insight-orchestration:bf722a3b-0498-4a6e-061a-4ebf628735d4_9f226acb-628e-a919-9a5f-e1029e08264a",
+    "status": "SUCCEEDED",
+    "start_utc": "2026-12-28T07:30:47.257000+00:00",
+    "stop_utc": "2026-12-28T07:33:50.532000+00:00",
+    "duration_seconds": 183.275,
+    "run_id": "ai-insight-20261228T073335Z-f905a2d8",
+    "eventbridge": {
+      "rule": "energy-market-ai-orchestration-schedule",
+      "schedule": "cron(30 7 ? * MON *)",
+      "enabled": true,
+      "daily_ingestion_disabled": true,
+      "target_role": "energy-market-ai-orchestration-events-role",
+      "metric_results": [
+        {
+          "Id": "triggered",
+          "Label": "TriggeredRules",
+          "Timestamps": [
+            "2026-12-28T07:30:00+00:00"
+          ],
+          "Values": [
+            1.0
+          ],
+          "StatusCode": "Complete"
+        },
+        {
+          "Id": "invocations",
+          "Label": "Invocations",
+          "Timestamps": [
+            "2026-12-28T07:30:00+00:00"
+          ],
+          "Values": [
+            1.0
+          ],
+          "StatusCode": "Complete"
+        },
+        {
+          "Id": "failed",
+          "Label": "FailedInvocations",
+          "Timestamps": [],
+          "Values": [],
+          "StatusCode": "Complete"
+        }
+      ],
+      "failed_invocations_note": "No datapoints, not an explicit zero."
+    },
+    "stages": [
+      {
+        "name": "RefreshWeeklyEnergyInput",
+        "entered_utc": "2026-12-28T07:30:47.279000+00:00",
+        "exited_utc": "2026-12-28T07:33:35.828000+00:00",
+        "duration_seconds": 168.549
+      },
+      {
+        "name": "InitializeRun",
+        "entered_utc": "2026-12-28T07:33:35.828000+00:00",
+        "exited_utc": "2026-12-28T07:33:35.938000+00:00",
+        "duration_seconds": 0.11
+      },
+      {
+        "name": "ExportEnergyInput",
+        "entered_utc": "2026-12-28T07:33:35.938000+00:00",
+        "exited_utc": "2026-12-28T07:33:36.198000+00:00",
+        "duration_seconds": 0.26
+      },
+      {
+        "name": "IngestNewsSummary",
+        "entered_utc": "2026-12-28T07:33:36.198000+00:00",
+        "exited_utc": "2026-12-28T07:33:38.112000+00:00",
+        "duration_seconds": 1.914
+      },
+      {
+        "name": "CreateAiInputBundle",
+        "entered_utc": "2026-12-28T07:33:38.112000+00:00",
+        "exited_utc": "2026-12-28T07:33:38.393000+00:00",
+        "duration_seconds": 0.281
+      },
+      {
+        "name": "MergeAiInsightManaged",
+        "entered_utc": "2026-12-28T07:33:38.393000+00:00",
+        "exited_utc": "2026-12-28T07:33:47.977000+00:00",
+        "duration_seconds": 9.584
+      },
+      {
+        "name": "PublishDashboardSnapshot",
+        "entered_utc": "2026-12-28T07:33:47.977000+00:00",
+        "exited_utc": "2026-12-28T07:33:50.502000+00:00",
+        "duration_seconds": 2.525
+      }
+    ],
+    "refresh": {
+      "status": "weekly_input_refreshed",
+      "date": "2026-12-27",
+      "settlement_rows": 48,
+      "dashboard_data_key": "dashboard/weekly-ai-input.json",
+      "query_id": "75696984-bc5d-49d2-90cd-93bfa8b2fe59",
+      "coverage": {
+        "source_date": "2026-12-27",
+        "price_periods": 48,
+        "expected_periods": 48,
+        "curated_demand_periods": 27,
+        "limitation": "Daily peak initial transmission system demand (ITSDO) and daily mean system buy price. ITSDO is not ATL actual total load or INDO national demand; ATL history is unchanged.",
+        "demand_periods": 48,
+        "demand_dataset": "ITSDO"
+      },
+      "glue_run_id": "jr_fa56e76525d334ca139462f703f5305ca53b0080479e6d08642f7cce8e21d106",
+      "non_gb_warning_count": 5
+    },
+    "glue": {
+      "Id": "jr_fa56e76525d334ca139462f703f5305ca53b0080479e6d08642f7cce8e21d106",
+      "JobName": "energy-market-etl-raw-to-parquet",
+      "State": "SUCCEEDED",
+      "StartedOn": "2026-12-28T07:31:06.230000+00:00",
+      "CompletedOn": "2026-12-28T07:33:30.878000+00:00",
+      "ExecutionTime": 130,
+      "DPUSeconds": 261.0,
+      "WorkerType": "G.1X",
+      "NumberOfWorkers": 2,
+      "Timeout": 5,
+      "Attempt": 0
+    },
+    "athena": {
+      "Id": "75696984-bc5d-49d2-90cd-93bfa8b2fe59",
+      "Status": {
+        "State": "SUCCEEDED",
+        "SubmissionDateTime": "2026-12-28T07:33:33.348000+00:00",
+        "CompletionDateTime": "2026-12-28T07:33:34.400000+00:00"
+      },
+      "Statistics": {
+        "EngineExecutionTimeInMillis": 927,
+        "DataScannedInBytes": 552,
+        "TotalExecutionTimeInMillis": 1052,
+        "QueryQueueTimeInMillis": 59,
+        "ServicePreProcessingTimeInMillis": 46,
+        "QueryPlanningTimeInMillis": 203,
+        "ServiceProcessingTimeInMillis": 20,
+        "ResultReuseInformation": {
+          "ReusedPreviousResult": false
+        }
+      },
+      "WorkGroup": "energy-market-workgroup",
+      "Query": "SELECT COUNT(*) AS n, COUNT(DISTINCT settlement_period) AS periods, MIN(settlement_period) AS first_period, MAX(settlement_period) AS last_period, MAX(demand_mw) AS peak_demand_mw, AVG(system_buy_price) AS buy_price, COUNT(demand_mw) AS demand_count, COUNT(system_buy_price) AS price_count FROM \"energy_market_lake\".\"curated_dataset_electricity_e4e5001aa3d13e5189281de35cbc1cb9\" WHERE source='elexon' AND region='gb' AND date='2026-12-27'"
+    },
+    "athena_result": [
+      [
+        "n",
+        "periods",
+        "first_period",
+        "last_period",
+        "peak_demand_mw",
+        "buy_price",
+        "demand_count",
+        "price_count"
+      ],
+      [
+        "27",
+        "27",
+        "1",
+        "45",
+        "36108.0",
+        "32.45956328818487",
+        "27",
+        "27"
+      ]
+    ],
+    "partition_date": "2026-12-27",
+    "catalog_verified": true,
+    "lambda_code_sha256_base64": "SLDZPVfXDAiJs9jTdVwNG84JX/2U9WqkwsfiYlFMzhs=",
+    "ingestion_billed_ms": 16960,
+    "orchestration_billed_ms": [
+      168306,
+      9,
+      146,
+      1768,
+      188,
+      9502,
+      2421
+    ]
+  },
+  "data_quality": {
+    "source_date": "2026-12-27",
+    "expected_periods": 48,
+    "raw_price_periods": 48,
+    "itsdo_periods": 48,
+    "curated_atl_periods": 27,
+    "non_gb_warning_count": 5,
+    "non_gb_warning_detail": "Only count retained in refresh result; not a GB data completeness claim. No warning details in bounded ingestion log window.",
+    "daily_peak_itsdo_mw": 35303,
+    "daily_mean_buy_price_gbp_mwh": 26.49142997822862,
+    "daily_mean_itsdo_mw": 29156.020833333332,
+    "price_version_limitation": "Provenance report price reference is path-only; observed version timestamp within execution, corroborated by immutable run power-history version manifest and independently recomputed values. Pin price version directly in future canonical provenance.",
+    "reference_membership": "Private AI energy and news references match bundle; news article count 18, selected 1; no unsupported trend claim.",
+    "dst_local_checks": {
+      "2026-03-29": 46,
+      "2026-10-25": 50,
+      "2026-12-27": 48
+    },
+    "dst_limitation": "Actual run 48; 46/50 verified offline only.",
+    "trends": {
+      "start": "2026-12-14",
+      "end": "2026-12-27",
+      "days_complete_price_and_demand": 14,
+      "null_lead_in": 6,
+      "valid_ma_points_each": 8,
+      "last_price_ma7": 96.6868921767742,
+      "last_demand_ma7": 30988.11904761905,
+      "replayed_from_private_history_and_14_exact_s3_price_versions": true,
+      "floating_tolerance": "rel_tol=1e-12, abs_tol=1e-9; rounding differences only"
+    },
+    "news_generated_at": "2026-12-28T07:33:37Z",
+    "news_published_at_range": [
+      "2026-12-22T11:00:00Z",
+      "2026-12-28T07:30:00Z"
+    ],
+    "selected_news_published_at": "2026-12-28T07:00:52Z"
+  },
+  "publication": {
+    "hosts": [
+      "energy.mixidility.com",
+      "d28yo76if4k3l1.cloudfront.net"
+    ],
+    "all_three_public_files_http_200_and_byte_equal_to_immutable_run_copies": true,
+    "sha256": {
+      "dashboard_snapshot_v1": "7c7cc8d2df77f92ec4592a7d534b9f00a77fe960eb23e24902b3d285e044b88e",
+      "power_profile_v1": "738aa95c737282990b659a5654c5ba5ee6432853f38ada29c78ef41302ab2cce",
+      "power_trends_v1": "2c07e196908d5465b2ce87ede23f91b03cb1f54894d24d0671adc22e36bb0d8c"
+    },
+    "schema_validation": "energy_input, news_summary, ai_input_bundle, ai_insight, dashboard_snapshot pass Draft202012+format check",
+    "live_asset": "/assets/index-Bs0_7Vmc.js",
+    "endpoint_strings_verified": true,
+    "blockers": [
+      "Both public energy references labelled 2026-12-27 resolve to dashboard-data.json, whose metadata.latestDate is 2026-10-12. Reference correctness fails despite current numeric output.",
+      "Four public data-quality details still describe live inputs/public fields as local demo; misleading source labelling."
+    ],
+    "source_code_root_cause": "energy_market/news_ai.py PUBLIC_DASHBOARD_SOURCE_URL fallback and hard-coded local demo quality details; no application fix attempted.",
+    "browser_ui_verified": "Existing authenticated Chrome tab live accessibility tree: actual 27 Dec weekly metrics, 48 aligned chart periods, selected SP1, 14–27 Dec trends and final averages, explicitly historical 12 Oct portfolio, stale citation anchors and local-demo quality labels. No screenshot/layout pixel audit.",
+    "additional_label_issue": "Overview Energy News 18 labelled Published articles with source date 27 Dec, while 12 public articles displayed and curated news dates span 22–28 Dec; 18 is curated count, only one selected for model. Distinguish counts and separate power source date from news dates.",
+    "pixel_layout_audit_performed": false
+  },
+  "cost": {
+    "model": {
+      "id": "mistral-small-2603",
+      "input_tokens": 2567,
+      "output_tokens": 664,
+      "published_regional_rates_usd_per_million": {
+        "input": "0.165",
+        "output": "0.66"
+      },
+      "returned_usage_estimate_usd": "0.000861795",
+      "prior_completion_known_estimate_usd": "0.004012635",
+      "combined_known_estimate_including_scheduled_usd": "0.004874430",
+      "retained_evaluation_reservations_usd": "0.52400784",
+      "evaluation_ceiling_usd": "0.55",
+      "retained_evaluation_headroom_usd": "0.02599216",
+      "conservative_combined_with_recurring_call_usd": "0.524869635",
+      "combined_headroom_usd": "0.025130365",
+      "note": "Scheduled call is recurring not an evaluation reservation. Combined comparison is conservative arithmetic, not invoice; preserve all historic unknown reservations."
+    },
+    "observed_glue_estimate_usd": "0.0319",
+    "observed_glue_dpu_seconds": 261,
+    "five_run_model_estimate_usd": "0.004308975",
+    "five_run_glue_observed_projection_usd": "0.1595",
+    "five_run_existing_conservative_envelope_usd": "1.29010847",
+    "five_run_existing_conservative_envelope_gbp_approx": "1.63",
+    "limitations": "Prior conservative envelope is a planning estimate; no actual GBP monthly compliance. CE lag, S3/Logs/Lambda shared attribution, tax/FX/card fees, Mistral credit balance vs posted ledger. No extra inference or manual execution."
+  },
+  "validation": {
+    "offline_unittest_counts": {
+      "weekly_refresh": 12,
+      "mistral_small_runtime": 15,
+      "power_profile": 6,
+      "power_trends": 5
+    },
+    "legacy_self_checks_passed": [
+      "phase8_handlers",
+      "phase8_runtime",
+      "phase17a_managed_ai_adapter",
+      "phase17r_dashboard_source_links"
+    ],
+    "terraform_fmt_and_validate": "PASS",
+    "typescript_no_emit": "PASS",
+    "actual_profile_render": "PASS",
+    "actual_trends_existing_checker": "FAIL: hard-coded 2026-12-21 date; unmodified checker not reusable for current date",
+    "actual_trends_date_parameterized_equivalent": "PASS: actual 2026-12-27, bad date/average rejection, 8 points, gaps",
+    "package_hash_matches_live": true,
+    "git_diff_check": "PASS",
+    "no_paid_checks": true
+  }
+}

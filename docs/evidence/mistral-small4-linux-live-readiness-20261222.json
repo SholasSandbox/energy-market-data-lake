@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-22",
+  "scope": "Linux validation followed by read-only live-readiness checks",
+  "candidate_sha256_base64": "zFbbgJWrmzvOMYDxuI+9Z4EHO5pnDVyFizdgYYrmdnQ=",
+  "linux_validation": {
+    "status": "passed",
+    "image": "public.ecr.aws/lambda/python:3.11",
+    "digest": "sha256:0140f355eecd3de698dac44b989644e37ac1eb0638859eb1183f77763f6b2157",
+    "platform": "linux/amd64; Python3.11 x86_64",
+    "resources": "512MiB,1 CPU,pids32,read-only root,tmpfs128MiB,no shared-memory IPC,network none,capabilities dropped",
+    "credentials": "No AWS/Mistral credentials or home directories mounted; fake secret/provider only",
+    "checks": [
+      "Full ZIP extracted with bundled Linux native rpds imported",
+      "Ten unique request hashes match successful20-output synthetic screen",
+      "Private managed handler merge",
+      "Workflow override quarantine",
+      "Real multiprocessing success",
+      "Truncated provider response rejected through subprocess boundary",
+      "Slow subprocess terminated at configured test deadline"
+    ],
+    "initial_local_harness_issue": "First attempt extracted native library to a noexec tmpfs; rerun with exec-enabled temporary extraction mount passed. Candidate bytes unchanged.",
+    "limits": "Official base-image/container validation, not an actual deployed Lambda/network/provider canary"
+  },
+  "live_gates": {
+    "baseline_drift": "none; Active/Successful Python3.11 x86_64 code hash unchanged",
+    "secret": "not_ready; matching scoped secret list empty; no value retrieved",
+    "data": "not_ready; live published source date2026-10-12, latest registered GB partition2026-12-20",
+    "freshness_schedule": "not_ready; AI daily07:30UTC enabled, daily ingestion02:00UTC disabled; ingestion target only Lambda and does not itself establish ETL/export freshness",
+    "lake_recovery": "bucket versioning Enabled",
+    "glue": "2 G.1X workers,MaxRetries0,configured Timeout2880 minutes; any proposed refresh must supply a bounded per-run timeout",
+    "privacy": "Prior owner synthetic-data/training-disabled attestation retained; current console setting unverified because account browser host unavailable; production real-data processing scope pending",
+    "evaluation_budget": "not_ready; retainedUSD0.49590768,headroom0.00409232,next full reservation0.00468336",
+    "deployment_authorization": "not requested for this validation/readiness slice; no cloud modifications performed"
+  },
+  "pricing": {
+    "mistral_eu_per_million_input_usd": ".165",
+    "mistral_eu_per_million_output_usd": ".66",
+    "daily31_full_inference_reservations_usd": ".14518416",
+    "london_secret_monthly_usd": ".40",
+    "london_secret_request_usd": ".000005",
+    "daily31_secret_reads_usd": ".000155",
+    "daily31_model_plus_secret_subtotal_usd": ".54533916",
+    "monthly1_model_plus_secret_subtotal_usd": ".40468836",
+    "exclusions": "Tax,FX/payment fees,existing Lambda/workflow/S3/logs and source ingestion/ETL/Athena; subtotal is not fullGBP5 monthly proof",
+    "secret_rates_source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/current/eu-west-2/index.json",
+    "weekly5_model_plus_secret_subtotal_usd": ".42344180",
+    "weekly5_glue_2dpu_5minute_timeout_usd": ".36666667",
+    "weekly_planning_total_with_other_service_allowance_usd": "1.29010847",
+    "weekly_stress_converted_gbp_with_assumed_tax_fee_buffers": "about1.63; assumesUSD1=GBP1,20%tax,5%fee buffer; not a verified exchange rate or invoice cap"
+  },
+  "proposed_canary_budget": {
+    "status": "not approved",
+    "revised_evaluation_ceiling_usd": ".55",
+    "one_private_and_one_public_call_total_retained_usd": ".50527440",
+    "monthly_ceiling_gbp_including_fees": "5 remains unchanged"
+  },
+  "aws_mutations": false,
+  "paid_inference_calls": 0,
+  "local_actions": [
+    "Started installed Docker Desktop",
+    "Pulled official AWS Lambda Python3.11 Linux image",
+    "Ran disposable network-disabled containers; removed on exit"
+  ],
+  "next": "Implement and test the complete weekly refresh dependency chain locally; then present concrete live diff/rollback with secret,privacy,refresh and canary-budget approvals.",
+  "tracker_mapping": "Existing baseline retirement migration; runtime portability,resilience,IAM,cost/data governance; P3 pending",
+  "sources": [
+    "https://docs.mistral.ai/inference/pricing",
+    "https://docs.mistral.ai/inference/regional-inference",
+    "https://aws.amazon.com/secrets-manager/pricing/",
+    "https://aws.amazon.com/glue/pricing/"
+  ],
+  "operating_preference": {
+    "source": "Owner reply: Weekly refresh and AI insight, within GBP5/month",
+    "cadence": "weekly data refresh followed by AI insight",
+    "state": "accepted preference; no schedule changes",
+    "proposed_default": "Monday07:30UTC processing prior complete Sunday; not activated"
+  }
+}

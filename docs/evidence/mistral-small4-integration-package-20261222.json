@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-22",
+  "scope": "local Small4 EU integration/rollback package; no paid inference or cloud mutations",
+  "baseline_code_sha256_base64": "xGEB34kGMlK9nn/weSHg5gvfuelsKMHsAHcdCeaHDMw=",
+  "candidate_sha256_base64": "zFbbgJWrmzvOMYDxuI+9Z4EHO5pnDVyFizdgYYrmdnQ=",
+  "changed_or_added_files": [
+    "energy_market/mistral_api.py",
+    "energy_market/mistral_small_runtime.py",
+    "energy_market/retirement_candidates.py",
+    "energy_market/retirement_deadline.py",
+    "news_ai_orchestration.py"
+  ],
+  "unchanged_baseline_files": 210,
+  "private_package_directory": "[private-artifact]",
+  "rollback_zip": "[private-artifact]",
+  "live_configuration": "Active/Successful,python3.11,120 seconds; code hash matches rollback",
+  "secret_metadata_check": "No matching energy-market/mistral secret returned; no secret value retrieved",
+  "source_input_live_metadata": {
+    "latestDate": "2026-10-12",
+    "asOf": "2026-10-12 23:27:30 UTC",
+    "settlement_rows": "29/48"
+  },
+  "local_implementation": [
+    "Explicit mistral_eu handler route with pinned Small4 model and workflow override rejection",
+    "Canonical strict schema and exact evaluated request bytes for ten fixtures",
+    "Source-date/energy/news freshness; complete newest articles selected within full-body byte screen",
+    "Secret reference-only scoped London/account ARN; one GetSecretValue SDK attempt; JSON api_key in memory",
+    "Pinned EU HTTPS,no redirects/retries,60-second subprocess boundary",
+    "Schema/reference/price-unit/exact source-time-window validation and existing failure quarantine",
+    "Private merge artifact and metadata; existing public publication remains separate",
+    "Conditional Terraform GetSecretValue policy on exact ARN, existing-secret reference only; default backend unchanged"
+  ],
+  "validation": {
+    "runtime_and_handler_tests": 11,
+    "packaged_application_code": "10 exact request hashes, private merge and override quarantine pass with host dependencies",
+    "legacy": "Phase8 handler and Phase17 managed adapter checks passed",
+    "terraform": "fmt and validate passed",
+    "full_linux_zip": "not run; Linux rpds extension cannot load on macOS; Docker daemon unavailable; baseline native dependency bytes unchanged"
+  },
+  "known_limitations": [
+    "Full Linux Python3.11 package/supervisor validation pending",
+    "Current real input remains stale; no source refresh performed",
+    "No secret exists yet; no key stored in AWS",
+    "Provider training/privacy and real-data EU permission not verified for live deployment",
+    "Supporting AWS costs and fee-inclusive monthlyGBP5 budget not finalized",
+    "Evaluation reservationsUSD0.49590768 leave insufficient headroom for another fullUSD0.00468336 canary",
+    "No production idempotency or generalized semantic/numeric verifier added; source/window and narrow unit guards do not prove all factual correctness"
+  ],
+  "live_workflow": "Managed merge has Lambda service error retries and immediately follows success with PublishDashboardSnapshot; direct private merge canary required",
+  "aws_mutations": false,
+  "paid_calls_this_step": 0,
+  "production_ready": false,
+  "next": "Linux runtime/package validation, reviewed current-data/secret/privacy/cost readiness and explicit canary budget/live-change scope before deployment",
+  "tracker_mapping": "Existing baseline model-retirement migration, IAM least privilege, data freshness, reliability and cost governance; P3 pending"
+}

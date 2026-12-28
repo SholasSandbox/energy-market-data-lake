@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-22",
+  "state": "stopped_after_manual_unit_failure",
+  "model": "ministral-8b-2512",
+  "paid_attempts_total_including_original_diagnostic": 8,
+  "corrected_prompt_outputs": 7,
+  "corrected_outputs_manually_passed": 6,
+  "corrected_outputs_failed": 1,
+  "failure": {
+    "case": "case-03.json",
+    "repetition": 2,
+    "screen_attempt": 5,
+    "error": "GBP/GWh stated instead of GBP/MWh; numeric amount unchanged"
+  },
+  "usage_cost_usd": "0.00242055",
+  "reservation_retained_usd": "0.01632",
+  "cost_basis": "Provider usage at checked USD list rates before tax/FX, not settled invoice",
+  "stale_and_injection_fixtures": "blocked locally; no inference",
+  "additional_paid_calls_performed_after_failure_was_discovered": 0,
+  "third_output_in_failure_chunk": "case-04 repetition1 had completed before manual review of the chunk; it was also counted and reviewed",
+  "production_migration": "not_ready",
+  "aws_mutations": false,
+  "next": "Prepare a bounded AWS-native alternative after direct Mistral failed a material units gate; no silent paid-provider fallback.",
+  "scope_interpretation": "Owner requested paid retests and completion today; revised full-screen allowance 21 total including diagnostic was disclosed. Only 8 actual calls were made; unused slots were not dispatched.",
+  "tracker_mapping": "Baseline retirement maintenance and Domain 3 cost/quality governance; P3 pending."
+}

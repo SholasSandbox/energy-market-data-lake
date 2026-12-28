@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { PowerDayChart } from "./PowerDayChart";
+import { PowerTrends } from "./PowerTrends";
 import { sampleDashboardData } from "./mockData";
 import type {
   AlertItem,
@@ -353,7 +355,7 @@ function App() {
   useEffect(() => {
     let cancelled = false;
     const dashboardDataUrl = `${import.meta.env.BASE_URL}dashboard-data.json`;
-    const dashboardSnapshotUrl = `${import.meta.env.BASE_URL}dashboard_snapshot_v1.sample.json`;
+    const dashboardSnapshotUrl = `${import.meta.env.BASE_URL}dashboard_snapshot_v1.json`;
 
     async function loadData() {
       try {
@@ -385,7 +387,7 @@ function App() {
         const payload = (await response.json()) as DashboardSnapshot;
         if (!cancelled) {
           setSnapshot(payload);
-          setSnapshotSourceLabel("AI snapshot");
+          setSnapshotSourceLabel("Published weekly snapshot");
         }
       } catch {
         if (!cancelled) {
@@ -475,6 +477,7 @@ function App() {
       <div className="app-frame">
         <Header
           data={data}
+          snapshot={snapshot}
           sourceLabel={sourceLabel}
           activeNav={activeNav}
           filters={filters}
@@ -513,6 +516,7 @@ function App() {
 
 function Header({
   data,
+  snapshot,
   sourceLabel,
   activeNav,
   filters,
@@ -523,6 +527,7 @@ function Header({
   onExportSnapshot,
 }: {
   data: DashboardData;
+  snapshot: DashboardSnapshot | null;
   sourceLabel: string;
   activeNav: NavItem;
   filters: FilterState;
@@ -547,11 +552,18 @@ function Header({
           <h1>Energy Market Data Lake &amp; Analytics Platform</h1>
         </div>
         <div className="meta-row">
-          <span className="tag">As of {data.metadata.asOf}</span>
-          <span className="tag">Latest Date: {data.metadata.latestDate}</span>
+          {snapshot ? (
+            <>
+              <span className="tag">Weekly electricity date: {snapshot.metadata.latest_date}</span>
+              <span className="tag">Snapshot generated: {snapshot.generated_at}</span>
+              <span className="tag">{snapshot.metadata.data_freshness}</span>
+            </>
+          ) : <span className="tag">Weekly snapshot unavailable</span>}
+          <span className="tag">Historical portfolio source date: {data.metadata.latestDate}</span>
+          <span className="tag">Portfolio generated: {data.metadata.asOf}</span>
           <span className="tag">Portfolio Region: {data.metadata.region}</span>
           <span className="tag">Scenario: {data.metadata.scenario}</span>
-          <span className="tag">Data Freshness: {data.metadata.dataFreshness}</span>
+          <span className="tag">Historical portfolio coverage: {data.metadata.dataFreshness}</span>
           <span className="tag">Source: {sourceLabel}</span>
         </div>
       </div>
@@ -651,23 +663,61 @@ function OverviewView({
 }) {
   return (
     <>
-      <AlertStrip alerts={data.overview.alerts} />
-      <ExecutiveSummary cards={data.overview.summaryCards} />
+      <PowerDayChart expectedDate={snapshot?.metadata.latest_date} />
+      <PowerTrends expectedDate={snapshot?.metadata.latest_date} />
+      {snapshot ? <WeeklySnapshotStrip snapshot={snapshot} /> : (
+        <section className="panel" role="status"><h2>Weekly snapshot unavailable</h2></section>
+      )}
+      <div className="history-caption"><strong>Portfolio charts</strong><span>Historical · {data.metadata.latestDate} · separate from weekly ITSDO</span></div>
       <PortfolioRiskSection data={data} />
-      <ExceptionTable rows={data.overview.exceptionRows} compact />
-      <OverviewMarketContextStrip
-        marketPanels={visibleMarketPanels}
-        gasContext={data.overview.gasContext}
-        snapshot={snapshot}
-      />
       {snapshot ? (
-        <AiSnapshotPanel snapshot={snapshot} sourceLabel={snapshotSourceLabel} />
+        <details className="panel dashboard-details">
+          <summary>AI insight, news &amp; source details <span>{snapshot.insights.length} insight · {snapshot.news_articles?.length ?? 0} displayed articles</span></summary>
+          <AiSnapshotPanel snapshot={snapshot} sourceLabel={snapshotSourceLabel} />
+        </details>
       ) : null}
-      <DataQualityTrustStrip
-        checks={data.dataQuality.checks}
-        snapshot={snapshot}
-      />
+      <details className="panel dashboard-details">
+        <summary>Historical portfolio metrics &amp; exceptions <span>{data.metadata.latestDate}</span></summary>
+        <AlertStrip alerts={data.overview.alerts.map((alert) => alert.label === "Settlement Completeness"
+          ? { ...alert, label: "Historical ATL coverage", detail: `ATL source date ${data.metadata.latestDate}; separate from weekly ITSDO.` }
+          : alert)} />
+        <ExecutiveSummary cards={data.overview.summaryCards} />
+        <ExceptionTable rows={data.overview.exceptionRows} compact />
+        <OverviewMarketContextStrip marketPanels={visibleMarketPanels} gasContext={data.overview.gasContext} snapshot={snapshot} />
+      </details>
+      <details className="panel dashboard-details">
+        <summary>Data quality &amp; provenance</summary>
+        <DataQualityTrustStrip checks={data.dataQuality.checks} snapshot={snapshot} />
+      </details>
     </>
+  );
+}
+
+export function WeeklySnapshotStrip({ snapshot }: { snapshot: DashboardSnapshot }) {
+  const coverage = ["prices", "demand"].map((name) => {
+    const match = snapshot.metadata.data_freshness.match(new RegExp(`${name} (\\d+)/(\\d+)`));
+    return { name, count: match ? Number(match[1]) : null, total: match ? Number(match[2]) : null };
+  });
+  return (
+    <section className="weekly-overview" aria-label="Weekly market metrics">
+      {snapshot.summary_cards.map((card) => {
+        const parts = card.value.match(/^(.*?) (GBP\/MWh|MW)$/);
+        const isNews = card.label.toLowerCase().includes("news");
+        const period = card.label.includes("Price") ? "Daily mean" : "Daily peak";
+        return <article className="panel weekly-metric" key={card.label}>
+          <div className="label">{card.label}</div>
+          <div className="weekly-metric-value">{parts ? parts[1].replace(/\.00$/, "") : card.value}<small>{parts?.[2]}</small></div>
+          <div className="weekly-metric-date">{isNews ? card.trend : `${snapshot.metadata.latest_date} · ${period}`}</div>
+        </article>;
+      })}
+      <article className="panel weekly-coverage">
+        <div className="label">Source coverage</div>
+        {coverage.map(({ name, count, total }) => <div key={name} className="coverage-meter">
+          <div><span>{name === "demand" ? "ITSDO" : "System price"}</span><strong>{count !== null && total ? `${count}/${total}` : "Unavailable"}</strong></div>
+          {count !== null && total ? <meter aria-label={`${name} settlement coverage`} min={0} max={total} value={count} /> : null}
+        </div>)}
+      </article>
+    </section>
   );
 }
 
@@ -829,7 +879,7 @@ function OverviewMarketContextStrip({
         </article>
         <article className="overview-context-card overview-context-card-news">
           <div className="label">Public Snapshot</div>
-          <h3>{newsCount} curated news references</h3>
+          <h3>{newsCount} displayed news articles</h3>
           <p>{primaryInsight?.title ?? "No validated public insight is available in the current snapshot."}</p>
         </article>
       </div>
@@ -844,7 +894,7 @@ function PortfolioRiskSection({ data }: { data: DashboardData }) {
         <SectionHeader
           eyebrow="Power"
           title="Portfolio P&L Drivers"
-          note="The biggest margin contributors are ranked before market context so the operating story starts with portfolio impact."
+          note="Margin contribution by book."
           chip={`${data.overview.pnlDrivers.length} drivers`}
         />
         <PnlDriversChart bars={data.overview.pnlDrivers} />
@@ -855,7 +905,7 @@ function PortfolioRiskSection({ data }: { data: DashboardData }) {
           <SectionHeader
             eyebrow="Power Risk"
           title="Coverage vs Policy Band"
-          note="Hedge-band compliance is shown separately from gas market context."
+          note="Hedge cover against target band."
           chip={`${data.overview.coveragePoints.length} books`}
         />
         <CoverageChart points={data.overview.coveragePoints} />
@@ -865,7 +915,7 @@ function PortfolioRiskSection({ data }: { data: DashboardData }) {
           <SectionHeader
             eyebrow="Power Risk"
           title="Hedged vs Open Exposure"
-          note="Open exposure is kept visible beside hedge coverage so risk is not buried in the table."
+          note="Hedged and open volume by book."
             chip={`${data.overview.exposurePoints.length} books`}
           />
           <ExposureChart points={data.overview.exposurePoints} />
@@ -1023,7 +1073,7 @@ function SectionHeader({
   );
 }
 
-function AiSnapshotPanel({
+export function AiSnapshotPanel({
   snapshot,
   sourceLabel,
 }: {
@@ -1040,14 +1090,13 @@ function AiSnapshotPanel({
       <SectionHeader
         eyebrow="Section AI"
         title="Energy News Insight Snapshot"
-        note={`Validated ${snapshot.schema_version} output generated ${snapshot.generated_at}. Power metrics, ENTSOG gas context, and wider energy news are intentionally separated.`}
+        note={`Electricity ${snapshot.metadata.latest_date} · Snapshot generated ${snapshot.generated_at} · News dates shown per article`}
         chip={`${sourceLabel} / ${snapshot.metadata.status}`}
       />
       {isStale ? (
         <div className="snapshot-freshness-warning">
           <strong>Freshness warning:</strong> latest energy date is {snapshot.metadata.latest_date}
-          {freshnessAgeDays !== null ? ` (${freshnessAgeDays} days old)` : ""}. This panel is local
-          demo evidence, not a live market snapshot.
+          {freshnessAgeDays !== null ? ` (${freshnessAgeDays} days old)` : ""}. This weekly snapshot is dated and must not be treated as current market data.
         </div>
       ) : null}
       <div className="snapshot-grid">
@@ -1073,7 +1122,7 @@ function AiSnapshotPanel({
                   {primaryInsight.risk_level}
                 </span>
                 <span className="confidence-badge">
-                  {(primaryInsight.confidence * 100).toFixed(0)}% confidence
+                  {(primaryInsight.confidence * 100).toFixed(0)}% uncalibrated score
                 </span>
               </div>
             </div>
@@ -1168,7 +1217,7 @@ function MarketNewsList({ articles }: { articles: DashboardSnapshotNewsArticle[]
           <article key={`${article.publisher}-${article.url}`} className="market-news-card">
             <div className="market-news-meta">
               <span>{article.publisher}</span>
-              <span>{article.published_at.slice(0, 10)}</span>
+              <span>Published {article.published_at.slice(0, 10)}</span>
             </div>
             <a href={article.url} target="_blank" rel="noreferrer">
               {article.title}

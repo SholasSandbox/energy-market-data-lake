@@ -13,6 +13,8 @@ import json
 import re
 from typing import Any
 
+from energy_market.ai_orchestration import SCHEMA_DIR
+
 
 DEFAULT_MAX_TOKENS = 1600
 DEFAULT_TEMPERATURE = 0.2
@@ -30,6 +32,17 @@ class ManagedAIResponseError(ValueError):
 
 def build_ai_insight_prompt(bundle: dict[str, Any]) -> str:
     """Return a constrained prompt for producing `ai_insight_v1` JSON."""
+    schema = json.loads((SCHEMA_DIR / "ai_insight_v1.schema.json").read_text())
+    energy_references = [
+        {"source": record["source"], "metric": metric, "reference": record["source_reference"]}
+        for record in bundle.get("energy_input", {}).get("records", [])
+        if isinstance(record, dict) and "source" in record and "source_reference" in record
+        for metric in (
+            "demand_mw", "system_sell_price_gbp_mwh",
+            "system_buy_price_gbp_mwh", "day_ahead_price_eur_mwh",
+        )
+        if record.get(metric) is not None
+    ]
     return "\n".join(
         [
             "You are producing a controlled energy-market AI insight.",
@@ -41,6 +54,14 @@ def build_ai_insight_prompt(bundle: dict[str, Any]) -> str:
             "validation_notes.",
             "Do not use a generic references field.",
             "energy_references must be an array of source/metric/reference objects.",
+            "Every energy reference requires all three keys: source, metric, reference.",
+            "Use the exact energy_input.records field name for metric, for example",
+            "demand_mw or system_buy_price_gbp_mwh; never omit metric or invent it.",
+            "Copy source and source_reference from the cited energy record into",
+            "source and reference respectively. Cite only metrics present in that record.",
+            "Copy each energy reference object exactly from this allowed list:",
+            json.dumps(energy_references, separators=(",", ":"), sort_keys=True),
+            "reference is a source location, never a numeric metric value.",
             "news_references must be an array of publisher/title/url objects.",
             "Do not add value, date, timestamp, or other fields to references.",
             "time_window must be an object with start and end date-time strings.",
@@ -53,7 +74,10 @@ def build_ai_insight_prompt(bundle: dict[str, Any]) -> str:
             "output, response, data, or any other key.",
             "Do not include markdown fences, commentary, or private fields.",
             "The first output character must be { and the final character must be }.",
-            "Use only the validated bundle content below.",
+            "The complete output JSON Schema follows. Check every required field",
+            "before returning the JSON, including required fields inside references.",
+            json.dumps(schema, separators=(",", ":"), sort_keys=True),
+            "Use only the validated bundle content below as evidence.",
             "",
             json.dumps(bundle, indent=2, sort_keys=True),
         ],

@@ -1,0 +1,19 @@
+{
+  "tracker_mapping": "Existing Lakehouse publication reliability maintenance",
+  "scope": "CloudFront cache invalidation /*; no origin content changed",
+  "distribution_id": "E2H9BGRGYAHKPN",
+  "invalidation_id": "ICI3BLZLY3CHGU1NOEK1JYX3CW",
+  "status": "Completed",
+  "http_status": 200,
+  "matches_published_snapshot": true,
+  "snapshot_generated_at": "2026-12-22T16:52:18Z",
+  "demand_card": {
+    "label": "Peak transmission demand (ITSDO)",
+    "value": "42,895.00 MW",
+    "trend": "Daily peak initial transmission demand from 48/48 periods",
+    "status": "ok"
+  },
+  "checked_at_utc": "2026-12-22T17:01:28.620325+00:00",
+  "next_tracker_item": "Observe 28 December scheduled run, reconcile spend, then scoped commit",
+  "state_transition": "Cache refresh completed; scheduled observation and commit remain pending"
+}

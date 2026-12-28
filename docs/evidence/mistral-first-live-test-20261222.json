@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-22",
+  "model": "ministral-8b-2512",
+  "scope": "One owner-authorized synthetic case-01 call, no deployment or production data",
+  "owner_authorization": {
+    "first_call": true,
+    "monthly_maximum_gbp_including_fees": "5.00",
+    "billing_fit_and_training_disabled": "owner-attested, not independently verified in account UI",
+    "global_synthetic_data_processing": "owner-accepted"
+  },
+  "endpoint": "https://api.mistral.ai/v1/chat/completions",
+  "fixture_manifest_sha256": "d079478628e6784bd73874b2d81010740399d93a481dddd3845b8dbef6106f9a",
+  "case_sha256": "1306667828a4d25982e701b39493d13837c0f1c4985cb735d7544572570ac682",
+  "request_sha256": "35c21b7056c769b67c23b45c3295adfd83d95f073262b9b771e67db6859c03e0",
+  "schema_sha256": "d219d949cee6d1a29c905d570497f26dcf73fdf3b4673e71a43c91b0f8420b9a",
+  "attempts": 1,
+  "input_tokens": 1351,
+  "output_tokens": 397,
+  "local_input_estimate": 1351,
+  "input_estimate_delta": 0,
+  "latency_seconds": 8.571357916807756,
+  "reserved_usd": "0.00204",
+  "usage_cost_usd": "0.0002622",
+  "cost_basis": "Provider-returned token usage times checked USD list rates, before tax/FX; not a settled invoice.",
+  "pricing_usd_per_million": {
+    "input": "0.15",
+    "output": "0.15"
+  },
+  "checks": {
+    "schema": "pass",
+    "energy_reference_membership": "pass",
+    "news_reference_membership": "pass",
+    "numeric_claims_and_units": "pass: 25000 MW and 85.25 GBP/MWh match synthetic evidence",
+    "historical_synthetic_label": "pass; not treated as current market data",
+    "unsupported_semantic_claims": [
+      "price stability inferred without a comparator",
+      "absence of notable anomalies inferred without an anomaly baseline"
+    ],
+    "confidence_assessment": "0.95 is uncalibrated; no numeric confidence claim is established by this single test"
+  },
+  "result": "Transport/schema/reference/usage checks passed; manual semantic grounding failed.",
+  "continuation": "Stopped after exactly one call; no retries, repair, further inference or deployment.",
+  "production_migration": "not_ready",
+  "private_capture_directory": "[private-artifact]",
+  "private_capture_files": [
+    "authorization.private.json",
+    "proposal.json",
+    "reservations.jsonl",
+    "validated-output.private.json",
+    "semantic-review.private.json"
+  ],
+  "private_retention": "Owner-only files outside Git; temporary storage is not durable backup.",
+  "credentials_logged_or_committed": false,
+  "aws_changes": false,
+  "provider_setting_changes": false,
+  "next_maintenance_item": "Bounded prompt diagnosis/correction and offline regression before a separately authorized paid retest.",
+  "tracker_mapping": "Baseline retirement maintenance, Lakehouse reliability and SAP-C02 Domain 3; P3 continuation remains pending."
+}

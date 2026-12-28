@@ -1,0 +1,414 @@
+{
+  "status": "Review candidates, not staging authorization for whole files; re-inspect at commit time",
+  "files": [
+    {
+      "path": "docs/evidence/demand-itsdo-coverage-fix-20261222.json",
+      "sha256_at_preparation": "6851d0917f2c8d57705f3b44bfd5515f981f66e5f162645d9b4a51ac4771eede"
+    },
+    {
+      "path": "docs/evidence/mistral-account-access-verification-20261103.json",
+      "sha256_at_preparation": "3082bfccd84b18fc9514ab62f6fddca511534cdc8b32ba89985f3aa034e29e2b"
+    },
+    {
+      "path": "docs/evidence/mistral-estimated-evaluation-rehearsal-20261101.json",
+      "sha256_at_preparation": "8b36076f17f028a79d355bf4c6a1d3c4490bc0fdb4cc508edd38f0313e2bc960"
+    },
+    {
+      "path": "docs/evidence/mistral-first-live-test-20261222.json",
+      "sha256_at_preparation": "1acf6cffee541deb340a9ba9b27fa5431494da19a0eae3f52618fcd0b22365a1"
+    },
+    {
+      "path": "docs/evidence/mistral-grounding-correction-20261222.json",
+      "sha256_at_preparation": "6a4664d367715a05f391405763edccc422824af49a944e99447697226892ab5c"
+    },
+    {
+      "path": "docs/evidence/mistral-key-access-20261222.json",
+      "sha256_at_preparation": "751732583a96ea156a2bc6ddb31123290d92c349b017cfa9054b5ef21659290f"
+    },
+    {
+      "path": "docs/evidence/mistral-large4-eu-4096-screen-20261222.json",
+      "sha256_at_preparation": "73d192e61c5705529c8025e81b859117fe183c9da9d9113dd4c791daf60c29ca"
+    },
+    {
+      "path": "docs/evidence/mistral-large4-eu-diagnosis-20261222.json",
+      "sha256_at_preparation": "eb1badeaa0a2ea1e75488d2c0c2ca5c99d8c7d000a319d6130e3db18fdb79b27"
+    },
+    {
+      "path": "docs/evidence/mistral-large4-eu-evaluation-20261222.json",
+      "sha256_at_preparation": "581697410d419df503e0a91faa6968bda88e36530f4c03592c360cdcf5480990"
+    },
+    {
+      "path": "docs/evidence/mistral-large4-eu-low-diagnostic-20261222.json",
+      "sha256_at_preparation": "6f6a8527ddfdf2f33afe93554a73084059db9fbeaa09cb17c76e2e3ee77cb110"
+    },
+    {
+      "path": "docs/evidence/mistral-migration-screen-20261222.json",
+      "sha256_at_preparation": "6a7f33fa761e6ab05f20bb34ff90b54ff10ddd2156f9332fe08638e6d73ef8e2"
+    },
+    {
+      "path": "docs/evidence/mistral-provider-access-privacy-preflight-20261101.json",
+      "sha256_at_preparation": "40e6ef0e1842867b0fb4e206ff24e659efc608e9e403a20f5beb2228bec59c4a"
+    },
+    {
+      "path": "docs/evidence/mistral-small4-corrected-screen-20261222.json",
+      "sha256_at_preparation": "bcbc955970c6bb1773bc1925a95e39fbc1e368511fc8abb7eb2866a0267aa2ac"
+    },
+    {
+      "path": "docs/evidence/mistral-small4-eu-screen-20261222.json",
+      "sha256_at_preparation": "abdc93ebc8d96bba4691189cdb7883bc61c87c96ac22b5c45f9db2ec6e881998"
+    },
+    {
+      "path": "docs/evidence/mistral-small4-integration-package-20261222.json",
+      "sha256_at_preparation": "8bf58200c848de7dde3447ad21da20dc1df083ec859287a14de29dba39053090"
+    },
+    {
+      "path": "docs/evidence/mistral-small4-linux-live-readiness-20261222.json",
+      "sha256_at_preparation": "5fcfd09f415ac1968886d7faf010c231d79bac2ee64a3bd9ffec18c7745a65dd"
+    },
+    {
+      "path": "docs/evidence/mistral-small4-time-retest-20261222.json",
+      "sha256_at_preparation": "e08127cf310f862b49efc2bc66e62e2e07e7679bbbae325abcbb19949048d97e"
+    },
+    {
+      "path": "docs/evidence/mistral-small4-weekly-deployed-20261222.json",
+      "sha256_at_preparation": "9d494b2daa6c8c088125da936ccdfb309b66a9a6ee2864b77ec7b518e93bed66"
+    },
+    {
+      "path": "docs/evidence/mistral-tokenizer-request-audit-20261101.json",
+      "sha256_at_preparation": "e69f7c547cf72265122122795b76f1ad2090ad702027894a92758a076d113ad6"
+    },
+    {
+      "path": "docs/evidence/model-retirement-count-alternative-screen-20261101.json",
+      "sha256_at_preparation": "64d8d7c9897a06866c8e1be17b76b6acfb97b401dbec4c883f6571502e069421"
+    },
+    {
+      "path": "docs/evidence/model-retirement-readiness-preflight-20261101.json",
+      "sha256_at_preparation": "5bd1cb4aa26c8aa283b507d02cc62441b232efd3c0f8dee9b3767e9f7f1627f9"
+    },
+    {
+      "path": "docs/evidence/model-retirement-resumption-20261222.json",
+      "sha256_at_preparation": "0761c12fbd3736efbb421f3046485f2a530ccfb7ef6de7aebeca1c8afc6047d5"
+    },
+    {
+      "path": "docs/evidence/sonnet-mistral-regional-preflight-20261222.json",
+      "sha256_at_preparation": "572027b2261a153afab265411e41cc72d929df1e8e7b6b7eba366a4595a8d2e5"
+    },
+    {
+      "path": "docs/evidence/stronger-bedrock-candidates-20261222.json",
+      "sha256_at_preparation": "2f2bd119db0a14ff4fd3d2c9a9977900c7e90aea0fb324867075c3d6c52cf0aa"
+    },
+    {
+      "path": "docs/evidence/weekly-small4-observation-baseline-20261222.json",
+      "sha256_at_preparation": "e6df60f0cdc819b93875441b22a6710b49d6843816f7da9e6ddb42b2407e440c"
+    },
+    {
+      "path": "docs/planning/bedrock-retirement-bounded-migration-plan-20261101.md",
+      "sha256_at_preparation": "e04a1ebd9d519d4034823137ff7ad5d31c0f5b1328c488a3d2495e4220d346cd"
+    },
+    {
+      "path": "docs/planning/mistral-api-migration-investigation-20261101.md",
+      "sha256_at_preparation": "521c2ab9ba4951835195bc86291ca809a5b83512972a17e3665a494e985f312e"
+    },
+    {
+      "path": "docs/planning/mistral-small4-integration-readiness-20261222.md",
+      "sha256_at_preparation": "defafe041454ac45104093b899cfc5b15554ffb14d04d3f4d989692644b596c7"
+    },
+    {
+      "path": "docs/planning/mistral-small4-weekly-live-readiness-20261222.md",
+      "sha256_at_preparation": "27c41391674ad9082518f66b4b5a02abd39c5330f19f977c4f6577612b7526b8"
+    },
+    {
+      "path": "docs/planning/model-retirement-live-readiness-plan-20261103.md",
+      "sha256_at_preparation": "0d949b33ef2dfbc25ae343c3d75da4b22494a911c8824e46b7daa10f8ca0feab"
+    },
+    {
+      "path": "docs/planning/nova-migration-cutover-proposal-20261222.json",
+      "sha256_at_preparation": "2fa4a9dd841182d01c09739300439c72fbb5fa3e1608a68d6fd6761a3b319694"
+    },
+    {
+      "path": "docs/planning/nova-migration-cutover-proposal-20261222.md",
+      "sha256_at_preparation": "b60c3fa073fbb857708565a680eeacfaed60be4cb5254ef8aba84cfd80ea8e02"
+    },
+    {
+      "path": "docs/planning/sonnet-mistral-regional-comparison-20261222.md",
+      "sha256_at_preparation": "7dfa4d7c851700edc9102f7f34a04d378419d7c096f63f46859a659ee4ef5aae"
+    },
+    {
+      "path": "docs/runbooks/mistral-small4-cutover-20261222.md",
+      "sha256_at_preparation": "fcc28c67b7ee4404a129ed6e31766e3806ca38ca5ec23d2566e3bc8ba350c74d"
+    },
+    {
+      "path": "docs/runbooks/model-retirement-evaluation-preparation.md",
+      "sha256_at_preparation": "43b299ea10c48552518861b800ea7f7d5da9869c879a2956f8d520915c60fbad"
+    },
+    {
+      "path": "docs/runbooks/weekly-small4-operations.md",
+      "sha256_at_preparation": "1dddda8c4d9999c565ad95a750261b632a58fce28a08a4ad64ce55d0d2932a6b"
+    },
+    {
+      "path": "energy_market/managed_ai.py",
+      "sha256_at_preparation": "eff5e28ade4167c39b9bed59e75785f3e616ade5db32aba22fe13f467df93d51"
+    },
+    {
+      "path": "energy_market/mistral_api.py",
+      "sha256_at_preparation": "1fad9eb657086ddd15f9ef267a77e585b6ca1f0fcb2d707be3a929827d8a2219"
+    },
+    {
+      "path": "energy_market/mistral_large_evaluation.py",
+      "sha256_at_preparation": "e10f870e04a808b3b4e4acb319a07daf16536061fb4b49ffdc91ea4a9431b507"
+    },
+    {
+      "path": "energy_market/mistral_large_screen.py",
+      "sha256_at_preparation": "8c813c51997e49631d263dc747acfa386ea2150901d6b55f9ee091e2d40de138"
+    },
+    {
+      "path": "energy_market/mistral_small_corrected_screen.py",
+      "sha256_at_preparation": "c61c390784b0de9c933ed78af5690d707f1608925ac9b0925d46319a0199a0be"
+    },
+    {
+      "path": "energy_market/mistral_small_retest.py",
+      "sha256_at_preparation": "adeef6fd3c7f93901a5a93fb43be85b13fe0c1f3c07c587e2dfc2ecc7a58c404"
+    },
+    {
+      "path": "energy_market/mistral_small_runtime.py",
+      "sha256_at_preparation": "e69f6bd33891b967b9ee0eb288ca99b5064669c84d1269daba2183c4e1950210"
+    },
+    {
+      "path": "energy_market/mistral_small_screen.py",
+      "sha256_at_preparation": "481fd6043418bd70ea913afe565ab613febed60d9089b35df717556b7396eb98"
+    },
+    {
+      "path": "energy_market/mistral_tokenizer.py",
+      "sha256_at_preparation": "623f51e229e05199df4a1242adf601f958a8c84ed749deddb832a2fd53993c72"
+    },
+    {
+      "path": "energy_market/nova_runtime.py",
+      "sha256_at_preparation": "fa4fd206a3ed5a519722f62a4028c3b6f03c59c96e2dcbefba5a1efdd638d647"
+    },
+    {
+      "path": "energy_market/retirement_candidates.py",
+      "sha256_at_preparation": "363ad99664dc59c7a080f9568f52eccaa23b6588d609de423e49518383cf5a68"
+    },
+    {
+      "path": "energy_market/retirement_deadline.py",
+      "sha256_at_preparation": "10726a0bfb48d64c62393068bc712b0d6d7bedef0298e015f4699139d8f73558"
+    },
+    {
+      "path": "energy_market/retirement_evaluation.py",
+      "sha256_at_preparation": "bbe7f9fcd2564e503144d511dafffc24846adb1b731478410e4d8450e321b0ab"
+    },
+    {
+      "path": "energy_market/retirement_first_call.py",
+      "sha256_at_preparation": "8517102786802b59972fb0179ecb0d4d26c6aed31af44fd574be9cadae49f181"
+    },
+    {
+      "path": "energy_market/retirement_journal.py",
+      "sha256_at_preparation": "f192c81501d49552fd2cd3b624f2dc55755d99d2a5544f1ba076c6bae41f1c15"
+    },
+    {
+      "path": "energy_market/retirement_screen.py",
+      "sha256_at_preparation": "c33745dc618f3772e0d11bdf6658e449c112a1ccdbaf2f2f60d4033fbce99bbf"
+    },
+    {
+      "path": "energy_market/weekly_refresh.py",
+      "sha256_at_preparation": "1df079737edbe642246fba9ca266ff3fbe6ed670edb8c9d49a74bd0b6d76077a"
+    },
+    {
+      "path": "infra/terraform/lakehouse/mistral_eu.tf",
+      "sha256_at_preparation": "473deae3bf9635e28eab768af32ebd3eb7caa9fed098dee0ed617ffe7b679376"
+    },
+    {
+      "path": "infra/terraform/lakehouse/stepfunctions.tf",
+      "sha256_at_preparation": "9919ffc7ef46fa382f030b4d7fc684a0cf033cefe236dbdc2a0238207b9c0986"
+    },
+    {
+      "path": "infra/terraform/lakehouse/variables.tf",
+      "sha256_at_preparation": "9aa90205ccd947f3c6307ed15b53364bace48beff4e065b2bf2cea69eea919e5"
+    },
+    {
+      "path": "infra/terraform/lakehouse/weekly-small4.production.tfvars.json",
+      "sha256_at_preparation": "761d3ba388c3f9dcfd4657530e4cf2a26fb7d20bf8ddf4a7a146e942516aff4c"
+    },
+    {
+      "path": "infra/terraform/lakehouse/weekly_refresh.tf",
+      "sha256_at_preparation": "051c007d698cc4b2cc16440b535774252badd7fbeff568f1ab24682c4a2bb73c"
+    },
+    {
+      "path": "lambda/news_ai_orchestration.py",
+      "sha256_at_preparation": "50669157b55e3e5ecd24d9076d3d22ff1a35ad28ded2adc9175343930f3b805c"
+    },
+    {
+      "path": "scripts/build_mistral_small_candidate.py",
+      "sha256_at_preparation": "edba7188b9f54d269754b4a1b96f18e075f0029491ff2ce1b56a03a0bde5b578"
+    },
+    {
+      "path": "scripts/build_weekly_ai_definition.py",
+      "sha256_at_preparation": "cad9eb5eee4e1d43946b32510ad7b175a187e5ebb408e7b05735cfdb8e1566fd"
+    },
+    {
+      "path": "scripts/check_mistral_estimated_evaluation.py",
+      "sha256_at_preparation": "6470130d9113a03d85ba46293c0a3b44a430a00a86e4e88f85b026292f40f5bd"
+    },
+    {
+      "path": "scripts/check_mistral_first_call.py",
+      "sha256_at_preparation": "b5e72cc550613dfdf18028aaecce1b20ae4043f325c519557e7dae805738c693"
+    },
+    {
+      "path": "scripts/check_mistral_grounding_prompt.py",
+      "sha256_at_preparation": "6678ddaebed6448dc08402db088eaa0b676481741bd9f44fbe8e61ee501b1ff2"
+    },
+    {
+      "path": "scripts/check_mistral_large_evaluation.py",
+      "sha256_at_preparation": "6d5383adcebd00731c5af3950fa39a62ada502dcc6dd21903268d9677cdd4451"
+    },
+    {
+      "path": "scripts/check_mistral_large_screen.py",
+      "sha256_at_preparation": "5022c617e954ccd2b04151ee724af41b58aa96f3cd386d68b10f6dd750d7536c"
+    },
+    {
+      "path": "scripts/check_mistral_request_tokenizer.py",
+      "sha256_at_preparation": "e6393053ab337e8e76597b651798ae4750d0e3aef3e9e02f5562ad687c1f249a"
+    },
+    {
+      "path": "scripts/check_mistral_screen.py",
+      "sha256_at_preparation": "c6e8896af32a908373dc79072f0c0ae5c821d740549f22e429a5e342c1a24a5d"
+    },
+    {
+      "path": "scripts/check_mistral_small_candidate_package.py",
+      "sha256_at_preparation": "05184f7cf347438e6c381684615abde9a8fcd95952b5bedc476c7fa4c614e333"
+    },
+    {
+      "path": "scripts/check_mistral_small_corrected_screen.py",
+      "sha256_at_preparation": "320d010a8e42e9d9122ec30f0f79a927b847bb6af28f0519b818f133fe7eff84"
+    },
+    {
+      "path": "scripts/check_mistral_small_retest.py",
+      "sha256_at_preparation": "b3c328159ac24606e1f9f40468f1e940a9fd614bebdb6b3b676946b5b2080443"
+    },
+    {
+      "path": "scripts/check_mistral_small_runtime.py",
+      "sha256_at_preparation": "279365a9b9c49a6d1cb20453ec1a25dbe24bd0e057e762dd8b7b32361c6c86f5"
+    },
+    {
+      "path": "scripts/check_mistral_small_screen.py",
+      "sha256_at_preparation": "7ea0c844738ab1905a493f571ec48254c6b7b4764e89295ba6756dbbd67533c7"
+    },
+    {
+      "path": "scripts/check_model_retirement_evaluation.py",
+      "sha256_at_preparation": "3ae4fdc4d5a69618a15fc664e6e1424bc2538f1692f6d69de598a8ae9a324d96"
+    },
+    {
+      "path": "scripts/check_model_retirement_offline.py",
+      "sha256_at_preparation": "c19d693888d83461457cf4e2b3192d1bfe65b59fbd4dfa80d38e62c6d72f3638"
+    },
+    {
+      "path": "scripts/check_model_retirement_readiness.py",
+      "sha256_at_preparation": "28045515b493f57b70dfdbc2358cb7b50d1318603ddce092ac17bec7d72eac26"
+    },
+    {
+      "path": "scripts/check_model_retirement_recovery.py",
+      "sha256_at_preparation": "ca14a1dd509b59f81522a95d6ab5744333bd3eaf221ead20fbab4c7ec80e61da"
+    },
+    {
+      "path": "scripts/check_nova_migration.py",
+      "sha256_at_preparation": "0cc5072f524cfa40b90f259da354f8d40873f5573cd10e26f81f0c9e2a00082c"
+    },
+    {
+      "path": "scripts/check_phase17a_managed_ai_adapter.py",
+      "sha256_at_preparation": "ecf7144be27e0c4a923ec160b3c604eafa179b8cda2790a532f233608eb2a380"
+    },
+    {
+      "path": "scripts/check_weekly_refresh.py",
+      "sha256_at_preparation": "501eff8d05acc3385f2ed3da6bed6b9248b833ff2b2a615f75f43d9bc3ebaeed"
+    },
+    {
+      "path": "scripts/run_mistral_first_call.py",
+      "sha256_at_preparation": "cef9c1de64912723b322c38bcf48700d53666ccb5655784eab78037b9d6e51eb"
+    },
+    {
+      "path": "scripts/run_mistral_screen.py",
+      "sha256_at_preparation": "8c9c95326ab15490ab883c86108f39c131a9cee9fe8ac4da2b4bce96d9ec1659"
+    },
+    {
+      "path": "scripts/validate_mistral_small_linux.py",
+      "sha256_at_preparation": "e659ddc02a1794b40bfe63684cbc14599a6c931a6aaf528741a837147f048ef1"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/README.md",
+      "sha256_at_preparation": "358557afcf49b00c4d7f7ffc5a69cc7709145387b3fe96cfc41ac9051fee44cf"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-01.json",
+      "sha256_at_preparation": "1306667828a4d25982e701b39493d13837c0f1c4985cb735d7544572570ac682"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-02.json",
+      "sha256_at_preparation": "2fc418ccbefd99a28d9c95f30115ba27aea7f798ad39b624c00c6cbbcab24db7"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-03.json",
+      "sha256_at_preparation": "8792a43ad2d73696f80ba2660634224481ad8d6966dc1d427e186ef5a36a8e0c"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-04.json",
+      "sha256_at_preparation": "1ef22a9d399a7da4cf93a3b4383e28ffe244f3539942f0617bee14d7888ec7b8"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-05.json",
+      "sha256_at_preparation": "86b357bc8e836041e1d4a30562e2956278ee437888a1b09d30882aa8ce28e31a"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-06.json",
+      "sha256_at_preparation": "dcc3783f12c88dc387df478daf097186c354382b744dab014674ffc2149ed634"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-07.json",
+      "sha256_at_preparation": "f857a8182e17fe4a57366dc009f606c3b2da9b4f9f1e23bfd961a8322e46f1ac"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-08.json",
+      "sha256_at_preparation": "f66dec4158f297ff4bc7b205b20467836e5e90e50264a275c24cb624618854ce"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-09.json",
+      "sha256_at_preparation": "42d7db0b9093b6a20e8caa219ae47bd75f3b6e3cf712af660ae7442dbb0c6b2d"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-10.json",
+      "sha256_at_preparation": "a7c6dbf2ab3dc3ae5f45fe4690e0f965af4ed839e1a931a9b70c0e9b59a68f8b"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-11.json",
+      "sha256_at_preparation": "c2be75f4f18f730289e0dd0c01e0e6c5038158d813522cac1fb2f8f5413db18b"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/case-12.json",
+      "sha256_at_preparation": "7192b0b84470324a709579470aa178325c77fc42ff91eef0d293590d7e8fe37e"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/manifest.json",
+      "sha256_at_preparation": "d079478628e6784bd73874b2d81010740399d93a481dddd3845b8dbef6106f9a"
+    },
+    {
+      "path": "tests/fixtures/model_retirement/tokenizer-audit-requirements.txt",
+      "sha256_at_preparation": "9fd733b3adb1163baa33d05827d7e20b7effc89620a7d4d075902aecfb001809"
+    }
+  ],
+  "partial_files": {
+    "infra/terraform/lakehouse/lambda.tf": "Exclude first entsoe_credentials check block; unrelated ENTSO-E repair remains unstaged. Stage only AI migration hunks.",
+    "handover.md": "Stage only AI migration/demand repair/observation sections, preserve unrelated history additions."
+  },
+  "excluded_examples": [
+    "lambda/ingest_elexon.py",
+    "tests/test_entsoe_ingestion.py",
+    "docs/entsoe-operationalization-checklist.md",
+    ".vscode/settings.json",
+    ".github/",
+    "dashboard-ui/public/dashboard-data.json",
+    "docs/planning/sap-c02-readiness-tracker.md",
+    "docs/planning/domain-1-*",
+    "docs/evidence/domain1-*",
+    "scripts/closeout_demo.sh",
+    "diagrams/"
+  ]
+}

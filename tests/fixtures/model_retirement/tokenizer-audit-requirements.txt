@@ -1,0 +1,23 @@
+# Isolated local audit only; validated with Python 3.14.6. Not Lambda dependencies.
+annotated-types==0.8.0
+attrs==26.1.0
+certifi==2026.10.23
+charset-normalizer==3.5.2
+idna==3.20
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+mistral_common==1.13.0
+numpy==2.5.4
+pillow==13.0.0
+pycountry==26.2.16
+pydantic==2.14.2
+pydantic-extra-types==2.11.1
+pydantic_core==2.50.2
+referencing==0.37.0
+regex==2026.9.29
+requests==2.34.2
+rpds-py==2026.9.1
+tiktoken==0.14.0
+typing-inspection==0.4.4
+typing_extensions==4.16.0
+urllib3==2.8.0

@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-22",
+  "scope": "read-only baseline model migration candidate research",
+  "recommendation": "anthropic.claude-sonnet-4-6",
+  "status": "provisional; access agreement and regional pricing unresolved",
+  "live_checks": {
+    "lifecycle": "ACTIVE",
+    "region": "eu-west-2",
+    "inference": "ON_DEMAND",
+    "agreement": "NOT_AVAILABLE",
+    "authorization": "AUTHORIZED",
+    "entitlement": "AVAILABLE",
+    "region_availability": "AVAILABLE",
+    "text_prompt_count_tokens": 1774
+  },
+  "limitations": [
+    "No candidate quality inference performed",
+    "Native structured output schema integration unverified",
+    "London price and GBP5 total budget not established"
+  ],
+  "alternatives": {
+    "haiku_4_5": "requires inference profile",
+    "nova_pro": "no native structured outputs; CountTokens unsupported",
+    "nova_2_lite": "no native structured outputs; CountTokens unsupported"
+  },
+  "aws_mutations": false,
+  "paid_inference_calls": 0,
+  "tracker_mapping": "existing baseline migration, reliability and cost governance; SAP-C02 Domain 3; P3 pending",
+  "sources": [
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-4-6.html",
+    "https://www.anthropic.com/news/claude-sonnet-4-6"
+  ]
+}

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import os
 import sys
+import datetime as dt
 from pathlib import Path
 from typing import Any, Callable
 
@@ -71,6 +72,7 @@ def handle_event(event: dict[str, Any], s3_client: Any) -> dict[str, Any]:
     action = event.get("action")
     handlers: dict[str, ActionHandler] = {
         "InitializeRun": initialize_run,
+        "RefreshWeeklyEnergyInput": refresh_weekly_energy_input,
         "ExportEnergyInput": export_energy_input,
         "IngestNewsSummary": ingest_news_summary,
         "CreateAiInputBundle": create_ai_input_bundle,
@@ -89,6 +91,17 @@ def handle_event(event: dict[str, Any], s3_client: Any) -> dict[str, Any]:
     except Exception as exc:
         _write_failed_record(event, s3_client, exc)
         raise
+
+
+def refresh_weekly_energy_input(event, s3_client):
+    import boto3
+    from energy_market.weekly_refresh import refresh
+    if _env('WEEKLY_REFRESH_ENABLED')!='true' or set(event)!={'action'}:
+        raise ValueError('weekly refresh configuration or event override')
+    config=Config(connect_timeout=5,read_timeout=120,retries={'total_max_attempts':1})
+    return refresh(s3_client,boto3.client('lambda',region_name='eu-west-2',config=config),
+        boto3.client('glue',region_name='eu-west-2',config=config),
+        boto3.client('athena',region_name='eu-west-2',config=config),as_of=dt.datetime.now(dt.UTC))
 
 
 def initialize_run(event: dict[str, Any], s3_client: Any) -> dict[str, Any]:
@@ -124,7 +137,7 @@ def export_energy_input(event: dict[str, Any], s3_client: Any) -> dict[str, Any]
         artifact_name="dashboard_data",
         inline_name="dashboard_data",
     )
-    payload = build_energy_input(dashboard_data)
+    payload = dashboard_data['energy_input'] if _env('WEEKLY_REFRESH_ENABLED') == 'true' else build_energy_input(dashboard_data)
     _validate_or_raise(payload, "energy_input", "export_energy_input")
 
     key = artifact_key("energy_input", state["run_id"])
@@ -135,7 +148,8 @@ def export_energy_input(event: dict[str, Any], s3_client: Any) -> dict[str, Any]
         status="energy_input_exported",
         artifact_name="energy_input",
         artifact_key_value=key,
-        summary_updates={"energy_record_count": len(payload.get("records", []))},
+        summary_updates={"energy_record_count": len(payload.get("records", [])),
+            **({"weekly_input_coverage": dashboard_data["metadata"]["coverage"]} if _env("WEEKLY_REFRESH_ENABLED") == "true" else {})},
     )
 
 
@@ -182,6 +196,9 @@ def create_ai_input_bundle(event: dict[str, Any], s3_client: Any) -> dict[str, A
     )
 
     payload = build_bundle(energy_input, news_summary)
+    if _env('WEEKLY_REFRESH_ENABLED') == 'true':
+        import json
+        payload['instructions'].append('Weekly input coverage and aggregation: '+json.dumps(state['summary'].get('weekly_input_coverage',{})))
     _validate_or_raise(payload, "ai_input_bundle", "create_ai_input_bundle")
     key = artifact_key("ai_input_bundle", state["run_id"])
     write_s3_json(s3_client, state["lake_bucket"], key, payload)
@@ -237,6 +254,14 @@ def merge_ai_insight_managed(
         state["lake_bucket"],
         _artifact(state, "ai_input_bundle"),
     )
+    backend = _env('AI_ORCHESTRATION_BACKEND', 'bedrock_invoke')
+    if backend == 'mistral_eu':
+        return _merge_ai_insight_mistral_eu(event, state, bundle, s3_client)
+    if backend == 'bedrock_converse':
+        return _merge_ai_insight_nova(event, state, bundle, s3_client,
+                                      bedrock_client or _bedrock_client())
+    if backend != 'bedrock_invoke':
+        raise ValueError('unsupported configured AI backend')
     model_id = str(event.get("bedrock_model_id") or _env("BEDROCK_MODEL_ID"))
     if not model_id:
         raise ValueError("bedrock_model_id or BEDROCK_MODEL_ID is required")
@@ -289,6 +314,65 @@ def merge_ai_insight_managed(
     )
 
 
+def _merge_ai_insight_mistral_eu(event, state, bundle, s3_client):
+    from energy_market.mistral_small_runtime import invoke_runtime, MODEL
+    from energy_market.retirement_candidates import CandidateError
+    try:
+        allowed={'action','run_id','lake_bucket','dashboard_bucket','artifacts','summary','status','workflow'}
+        if set(event)-allowed or _env('MISTRAL_MODEL_ID') != MODEL:
+            raise CandidateError('configured_model_or_event_override')
+        result,selection=invoke_runtime(bundle,secret_client=_secrets_client(),
+            secret_arn=_env('MISTRAL_SECRET_ARN'),as_of=dt.datetime.now(dt.UTC))
+        _validate_or_raise(result.payload,'ai_insight','merge_ai_insight_managed')
+    except CandidateError as error:
+        error.component='merge_ai_insight_managed';error.contract='ai_insight'
+        raise
+    key=artifact_key('ai_insight',state['run_id'])
+    write_s3_json(s3_client,state['lake_bucket'],key,result.payload)
+    return _with_artifact(state,status='ai_insight_managed',artifact_name='ai_insight',
+        artifact_key_value=key,summary_updates={'insight_count':len(result.payload['insights']),
+        'risk_level':result.payload['insights'][0]['risk_level'],'ai_provider':'mistral',
+        'ai_backend':'mistral_eu','model_id':MODEL,'inference_region':'EU/EFTA',
+        'model_input_tokens':result.input_tokens,'model_output_tokens':result.output_tokens,**selection})
+
+
+def _secrets_client():
+    import boto3
+    return boto3.client('secretsmanager',region_name='eu-west-2',
+        config=Config(connect_timeout=5,read_timeout=5,retries={'total_max_attempts':1}))
+
+
+def _merge_ai_insight_nova(event, state, bundle, s3_client, client):
+    """Proposed explicit Nova route; no workflow-controlled model/endpoint."""
+    from energy_market.nova_runtime import invoke_runtime
+    from energy_market.retirement_candidates import CandidateError, NOVA_MODEL
+    try:
+        overrides = {'ai_backend', 'bedrock_model_id', 'bedrock_provider',
+                     'bedrock_max_tokens', 'bedrock_temperature', 'endpoint',
+                     'mistral_api_key', 'mistral_secret_arn'}
+        if overrides.intersection(event) or _env('BEDROCK_MODEL_ID') != NOVA_MODEL:
+            raise CandidateError('configured_model_or_event_override')
+        result, selection = invoke_runtime(client, bundle, as_of=dt.datetime.now(dt.UTC))
+        _validate_or_raise(result.payload, 'ai_insight', 'merge_ai_insight_managed')
+    except CandidateError as error:
+        error.component = 'merge_ai_insight_managed'
+        error.contract = 'ai_insight'
+        raise
+    key = artifact_key('ai_insight', state['run_id'])
+    write_s3_json(s3_client, state['lake_bucket'], key, result.payload)
+    insight = result.payload['insights'][0]
+    return _with_artifact(
+        state, status='ai_insight_managed', artifact_name='ai_insight',
+        artifact_key_value=key,
+        summary_updates={'insight_count': len(result.payload['insights']),
+                         'risk_level': insight['risk_level'], 'ai_provider': 'bedrock',
+                         'bedrock_provider': 'amazon', 'bedrock_model_id': NOVA_MODEL,
+                         'ai_backend': 'bedrock_converse', **selection,
+                         'model_input_tokens': result.input_tokens,
+                         'model_output_tokens': result.output_tokens},
+    )
+
+
 def publish_dashboard_snapshot(event: dict[str, Any], s3_client: Any) -> dict[str, Any]:
     """Build and publish the public-safe dashboard snapshot."""
     state = _state(event)
@@ -308,8 +392,23 @@ def publish_dashboard_snapshot(event: dict[str, Any], s3_client: Any) -> dict[st
         _artifact(state, "ai_insight"),
     )
 
-    payload = build_snapshot(energy_input, news_summary, ai_insight)
+    weekly = _env('WEEKLY_REFRESH_ENABLED') == 'true'
+    if weekly:
+        from energy_market.weekly_refresh import build_weekly_snapshot
+        payload = build_weekly_snapshot(
+            energy_input, news_summary, ai_insight, state['summary'], state['run_id']
+        )
+    else:
+        payload = build_snapshot(energy_input, news_summary, ai_insight)
     _validate_or_raise(payload, "dashboard_snapshot", "publish_dashboard_snapshot")
+    if weekly:
+        from energy_market.weekly_refresh import publish_power_profile
+        publish_power_profile(s3_client, state['dashboard_bucket'],
+            state['summary']['weekly_input_coverage']['source_date'], state['run_id'],
+            energy_input['records'][0])
+        from energy_market.weekly_refresh import publish_power_trends
+        publish_power_trends(s3_client, state['dashboard_bucket'],
+            state['summary']['weekly_input_coverage']['source_date'], state['run_id'])
 
     latest_key = dashboard_snapshot_key()
     immutable_key = dashboard_snapshot_key(state["run_id"], immutable=True)

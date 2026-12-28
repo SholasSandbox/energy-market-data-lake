@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-22",
+  "scope": "Repair text-heavy overview introduced by live snapshot integration, existing dashboard maintenance only",
+  "tracker_mapping": "Existing Lakehouse baseline usability/publication reliability; P3 unchanged",
+  "changes": [
+    "Compact weekly metric strip and real price/ITSDO settlement coverage meters",
+    "Existing historical P&L, hedge coverage and exposure charts immediately below dated caption",
+    "AI/news/source details, old metrics/exceptions and provenance collapsed by default",
+    "Daily aggregates retained as aggregates; no fabricated trend series",
+    "Confidence badge explicitly uncalibrated score"
+  ],
+  "validation": [
+    "TypeScript/Vite build passed",
+    "Server rendering with live weekly JSON:145.93,42895,48/48 coverage passed",
+    "All three existing chart components appear before collapsed text details",
+    "Details collapsed by default; historical source date visible",
+    "git diff --check passed",
+    "Hosted HTML/JS/CSS HTTP200 exact build byte matches"
+  ],
+  "browser_limitation": "Browser host unavailable; no visual browser verification claimed",
+  "deployment": {
+    "index.html": "Pha6szb_PcUvRrS5E41k6J.39zrAWZfY",
+    "invalidation_id": "I7H2IVJL55U16HRU30LRY003M3"
+  },
+  "git": "Uncommitted; unrelated local work preserved; no push",
+  "next": "Observe 28December scheduled run, reconcile spend, then scoped commit",
+  "cloudfront_invalidation_status": "Completed"
+}

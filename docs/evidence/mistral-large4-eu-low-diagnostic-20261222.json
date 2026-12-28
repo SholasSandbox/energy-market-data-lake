@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-22",
+  "authorization": "Owner: Proceed with the next migration step; one linked explicit-low diagnostic",
+  "model": "mistral-large-4-0",
+  "endpoint": "https://api.eu.mistral.ai/v1/chat/completions",
+  "request_sha256": "e5713bea1fb4fb53777909ee734192e1e44a337d3fc612d1e716500e18a9710a",
+  "paid_calls_this_step": 1,
+  "large4_paid_calls_total": 2,
+  "reasoning_effort": "low",
+  "max_tokens": 1600,
+  "response_metadata": {
+    "content_shape": "chunks",
+    "finish_reason": "length",
+    "usage": {
+      "completion_tokens": 1600,
+      "prompt_tokens": 2037,
+      "total_tokens": 3637
+    }
+  },
+  "diagnostic_code": "finish_reason",
+  "outcome": "rejected_truncated_output",
+  "usage_cost_usd": "0.00526449",
+  "usage_cost_basis": "Provider token usage times published EU rates; estimate before tax/FX, not invoice",
+  "retained_this_call_usd": "0.012936",
+  "total_retained_all_evaluations_usd": "0.042192",
+  "original_unknown_call_cost": "Unknown; full original reservation retained",
+  "manual_quality_gate": "not assessable; no complete validated payload",
+  "findings": [
+    "Corrected adapter captured chunked response metadata before rejection",
+    "Explicit low reasoning still exhausted 1600 completion tokens",
+    "Original first-call cause remains unknown; this diagnostic establishes truncation only for the linked low request"
+  ],
+  "proposed_next": {
+    "status": "not authorized or dispatched",
+    "change": "Raise output allowance to 4096 and update validator/reservation controls together; keep EU and low reasoning",
+    "per_call_reservation_usd": "0.01870176",
+    "20_call_reservations_plus_all_prior_retained_usd": "0.41622720",
+    "31_daily_inference_reservations_usd": "0.57975456",
+    "limits": "Not measured usage or guaranteed invoice cap; tax/FX/supporting AWS services excluded; output sufficiency still unproven"
+  },
+  "validation": "10 offline checks passed; git diff --check passed",
+  "production_changes": false,
+  "aws_mutations": false,
+  "tracker_mapping": "Baseline migration and operational cost/reliability governance; P3 pending",
+  "state": "Diagnostic complete; migration pending revised output-budget decision"
+}

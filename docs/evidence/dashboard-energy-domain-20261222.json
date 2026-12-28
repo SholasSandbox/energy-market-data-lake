@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-22",
+  "preferred_url": "https://energy.mixidility.com/",
+  "owner_decision": "Use energy.mixidility.com rather than analytics.mixidility.com",
+  "tracker_mapping": "Lakehouse case-study endpoint, DNS/TLS/networking governance; existing baseline, no P3 advance",
+  "status": "Deployed",
+  "default_domain": "d28yo76if4k3l1.cloudfront.net",
+  "only_distribution_changes": [
+    "Aliases",
+    "ViewerCertificate"
+  ],
+  "tls": {
+    "http_redirect": {
+      "status": 301,
+      "location": "https://energy.mixidility.com/"
+    },
+    "tls": {
+      "protocol": "TLSv1.3",
+      "san": [
+        [
+          "DNS",
+          "energy.mixidility.com"
+        ]
+      ]
+    },
+    "cloudfront_status": "Deployed",
+    "only_changed_fields": [
+      "Aliases",
+      "ViewerCertificate"
+    ]
+  },
+  "https": {
+    "https": 200,
+    "html_matches_reviewed_build": true,
+    "profile_date": "2026-12-21",
+    "periods": 48,
+    "cloudfront_status": "Deployed"
+  },
+  "terraform": {
+    "fmt": "passed",
+    "validate": "passed",
+    "imported": [
+      "aws_route53_record.dashboard_custom_domain[\"A\"]",
+      "aws_route53_record.dashboard_custom_domain[\"AAAA\"]"
+    ],
+    "cloudfront_and_overlay_updated": true,
+    "certificate_management": "ACM existing ARN referenced; validation CNAME retained for renewal",
+    "broad_apply": false,
+    "preexisting_warning": "ENTSO-E token check warned during imports; unrelated configuration preserved",
+    "initial_import": "No target instance while old overlay had dashboard flags disabled; corrected explicit flags to match existing live resources then imported successfully"
+  },
+  "cost": "Existing hosted zone and CloudFront reused; standard non-exportable public ACM certificate for integrated service, no additional certificate charge. Existing traffic/service costs continue.",
+  "unchanged": [
+    "S3 public-access controls/OAC",
+    "CloudFront origins/cache behaviors/security headers",
+    "Lambda/model/secret",
+    "weekly schedule"
+  ],
+  "git": "Uncommitted; no commit/push; unrelated changes preserved",
+  "next": "28December scheduled observation and actual-spend review then scoped commit; P3 unchanged",
+  "checked_at_utc": "2026-12-22T17:45:36.800385+00:00",
+  "final_checks": {
+    "/": {
+      "http": 200,
+      "bytes": 434
+    },
+    "/dashboard_snapshot_v1.json": {
+      "http": 200,
+      "bytes": 9993,
+      "source_date": "2026-12-21"
+    },
+    "/power_profile_v1.json": {
+      "http": 200,
+      "bytes": 8828,
+      "source_date": "2026-12-21"
+    },
+    "anonymous_s3_http": 403
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-22",
+  "authorization": "Owner: Proceed with the retest",
+  "model": "mistral-small-2603",
+  "endpoint": "https://api.eu.mistral.ai/v1/chat/completions",
+  "request_sha256": "c62bc49be78b85ed774147e88e455f4ad662eaba5edd50d8acd2c03a2aa0ac71",
+  "case": "case-02.json",
+  "prompt_change": "Explicit source-derived earliest/latest timestamps; no inferred settlement duration",
+  "reasoning_effort": "none",
+  "max_tokens": 4096,
+  "paid_calls": 1,
+  "gate": "passed_targeted_timestamp_retest",
+  "input_tokens": 1786,
+  "output_tokens": 417,
+  "latency_seconds": 2.9299072502180934,
+  "usage_cost_usd": "0.00056991",
+  "usage_basis": "Returned usage at published EU rates, estimate before tax/FX; not invoice",
+  "retained_this_call_usd": "0.00468336",
+  "total_retained_all_evaluations_usd": "0.40224048",
+  "time_window": {
+    "end": "2026-11-01T07:00:00Z",
+    "start": "2026-11-01T07:00:00Z"
+  },
+  "limitations": [
+    "Summary omits metric amounts; not a completeness pass",
+    "Confidence .9 is model-supplied evidence-sufficiency score, not calibrated correctness",
+    "One case once; does not complete 20-output screen"
+  ],
+  "production_ready": false,
+  "aws_mutations": false,
+  "production_changes": false,
+  "validation": "2 retest control tests and 6 Small4 regression/control tests passed; diff check passed",
+  "next": "Complete a separately authorized 20-output corrected-prompt screen before production integration; bind time-window rule into each request and verify summary completeness and confidence interpretation",
+  "proposed_full_20_call_total_retained_usd": "0.49590768",
+  "tracker_mapping": "Baseline model migration, source-data grounding and cost governance; P3 remains pending"
+}

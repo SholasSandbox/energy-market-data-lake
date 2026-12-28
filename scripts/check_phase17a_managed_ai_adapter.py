@@ -136,6 +136,21 @@ def main() -> int:
     ]
     raise_for_validation_errors(managed_payload, "ai_insight", "phase17a_fake_payload")
 
+    # Reproduce the 2026-10-12 alert: normalization must not invent a metric.
+    missing_metric = copy.deepcopy(managed_payload)
+    del missing_metric["insights"][0]["energy_references"][0]["metric"]
+    try:
+        raise_for_validation_errors(
+            normalize_ai_insight_reference_objects(missing_metric),
+            "ai_insight",
+            "merge_ai_insight_managed",
+        )
+    except ValueError as exc:
+        if "insights.0.energy_references.0: 'metric' is a required property" not in str(exc):
+            raise AssertionError("missing metric failed for an unexpected reason") from exc
+    else:
+        raise AssertionError("missing metric was silently accepted")
+
     managed_payload_with_reference_drift = copy.deepcopy(managed_payload)
     energy_reference = managed_payload_with_reference_drift["insights"][0][
         "energy_references"
@@ -199,6 +214,19 @@ def main() -> int:
 
     request = build_bedrock_request(bundle, max_tokens=700, temperature=0.1)
     prompt = request["messages"][0]["content"][0]["text"]
+    schema = load_json(ROOT / "schemas" / "ai_insight_v1.schema.json")
+    if json.dumps(schema, separators=(",", ":"), sort_keys=True) not in prompt:
+        raise AssertionError("model prompt does not include the actual output contract")
+    if "never omit metric or invent it" not in prompt:
+        raise AssertionError("model prompt does not constrain metric provenance")
+    record = bundle["energy_input"]["records"][0]
+    expected_reference = {
+        "source": record["source"],
+        "metric": "system_buy_price_gbp_mwh",
+        "reference": record["source_reference"],
+    }
+    if json.dumps(expected_reference, separators=(",", ":"), sort_keys=True) not in prompt:
+        raise AssertionError("prompt lacks an exact evidence-backed reference object")
     if "Return only valid JSON" not in prompt:
         raise AssertionError("prompt does not constrain the model response")
     if "Do not wrap the payload" not in prompt:
@@ -596,6 +624,7 @@ def main() -> int:
         response_shape="mistral",
     )
     run_managed_failure_path(handlers, run_id, bundle)
+    run_managed_failure_path(handlers, run_id, bundle, payload=missing_metric)
     run_managed_timeout_path(handlers, run_id, bundle)
 
     print(f"Phase 17 managed AI adapter self-check passed for {run_id}")
@@ -669,6 +698,8 @@ def run_managed_failure_path(
     handlers: Any,
     run_id: str,
     bundle: dict[str, Any],
+    *,
+    payload: dict[str, Any] | None = None,
 ) -> None:
     s3 = MemoryS3()
     lake_bucket = "energy-market-lake-test"
@@ -676,7 +707,9 @@ def run_managed_failure_path(
     bundle_key = artifact_key("ai_input_bundle", run_id)
     write_s3_json(s3, lake_bucket, bundle_key, bundle)
 
-    handlers._bedrock_client = lambda: FakeBedrock({"schema_version": "bad"})
+    handlers._bedrock_client = lambda: FakeBedrock(
+        payload if payload is not None else {"schema_version": "bad"},
+    )
     try:
         handlers.handle_event(
             {
@@ -697,6 +730,8 @@ def run_managed_failure_path(
     failed_key = failed_payload_key("merge_ai_insight_managed", run_id)
     if (lake_bucket, failed_key) not in s3.objects:
         raise AssertionError("managed AI validation failure was not quarantined")
+    if (lake_bucket, artifact_key("ai_insight", run_id)) in s3.objects:
+        raise AssertionError("invalid managed output was written as a valid insight")
 
 
 def assert_bedrock_client_timeout_config(handlers: Any) -> None:

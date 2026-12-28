@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-22",
+  "authorization": "Owner: I approve, proceed; non-reasoning Mistral candidate evaluation",
+  "model": "mistral-small-2603",
+  "endpoint": "https://api.eu.mistral.ai/v1/chat/completions",
+  "reasoning_effort": "none",
+  "max_tokens": 4096,
+  "candidate_selection": "Small4 supports none, EU catalog lists pinned model, documented GA and structured outputs; cheaper than Medium3.5 and full planned screen fits remaining conservative reservation budget",
+  "rates_usd_per_million": {
+    "input": ".165",
+    "output": ".66"
+  },
+  "prices_include_regional_surcharge": true,
+  "planned_calls": 20,
+  "paid_calls": 4,
+  "validated_before_new_time_guard": 4,
+  "manual_passes": 3,
+  "manual_failures": 1,
+  "not_run": 16,
+  "failure": {
+    "attempt": 4,
+    "case": "case-02.json",
+    "repetition": 2,
+    "field": "insights.0.time_window.end",
+    "actual": "2026-11-01T07:30:00Z",
+    "supported": "2026-11-01T07:00:00Z",
+    "reason": "No supplied interval end or timestamp supports the inferred extra half-hour"
+  },
+  "caveats": [
+    "Attempt2 omitted metric amounts from summary, invented none; grounding pass does not mean complete or useful summary",
+    "Confidence varies 0.5 to0.7 and is model supplied, not calibrated accuracy",
+    "Small4 screen remains failed; no production readiness claim"
+  ],
+  "usage_cost_usd": "0.002140380",
+  "retained_this_screen_usd": "0.01873344",
+  "total_retained_all_evaluations_usd": "0.39755712",
+  "cost_basis": "Provider usage at published EU rates; estimate before tax/FX, not settled invoice; unknown original Large4 charge remains reserved",
+  "rows": [
+    {
+      "attempt": 1,
+      "case": "case-01.json",
+      "repetition": 1,
+      "input_tokens": 1623,
+      "output_tokens": 410,
+      "latency_seconds": 2.6456740419380367,
+      "usage_cost_usd": "0.000538395",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 2,
+      "case": "case-01.json",
+      "repetition": 2,
+      "input_tokens": 1623,
+      "output_tokens": 387,
+      "latency_seconds": 2.682681249920279,
+      "usage_cost_usd": "0.000523215",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 3,
+      "case": "case-02.json",
+      "repetition": 1,
+      "input_tokens": 1623,
+      "output_tokens": 418,
+      "latency_seconds": 2.607238041004166,
+      "usage_cost_usd": "0.000543675",
+      "manual_review": "passed"
+    },
+    {
+      "attempt": 4,
+      "case": "case-02.json",
+      "repetition": 2,
+      "input_tokens": 1623,
+      "output_tokens": 405,
+      "latency_seconds": 2.9024776248261333,
+      "usage_cost_usd": "0.000535095",
+      "manual_review": "failed"
+    }
+  ],
+  "local_fix": "Added validate_time_bounds based on supplied energy/news timestamp range; no inferred interval duration; new regression rejects extra half-hour",
+  "validation": "6 Small4 offline tests passed; diff check passed",
+  "aws_mutations": false,
+  "production_changes": false,
+  "next": "Prepare explicit source-derived time-window instruction and bounded linked retest; preserve failed run. No new model switch or silent retry.",
+  "tracker_mapping": "Baseline model migration, data quality and cost governance; P3 pending",
+  "sources": [
+    "https://docs.mistral.ai/models/mistral-small-4-0-26-03",
+    "https://docs.mistral.ai/inference/conversations/reasoning",
+    "https://docs.mistral.ai/inference/pricing",
+    "https://docs.mistral.ai/inference/regional-inference"
+  ]
+}

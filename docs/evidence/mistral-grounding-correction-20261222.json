@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-22",
+  "status": "local_correction_complete_retest_not_authorized_or_dispatched",
+  "owner_instruction": "Accepted recommendation to correct prompt, check offline and propose separately approved retest.",
+  "scope": "Retirement candidate evaluation prompt and safe single-retest preparation only; no deployed handler/prompt/schema/fixtures changed.",
+  "changes": [
+    "Require explicit comparable evidence before trend, stability, normality or anomaly judgments.",
+    "State insufficient evidence when a baseline is absent, including title and summary.",
+    "Use watch as a review flag with explanation for a single observation without a risk baseline.",
+    "Describe confidence as uncalibrated evidence sufficiency, not market safety probability.",
+    "Link a single revised-request retest to the closed, semantically rejected first attempt without resetting its reservation.",
+    "Use an exclusive predecessor claim at dispatch to block competing retests from other directories."
+  ],
+  "validation": {
+    "grounding_request_tests": 4,
+    "candidate_adapter_tests": 7,
+    "first_call_and_retest_tests": 13,
+    "evaluation_tests": 7,
+    "recovery_tests": 10,
+    "readiness_tests": 8,
+    "real_local_tokenizer_fake_provider_tests": 6,
+    "tokenizer_audit_tests": 8,
+    "managed_adapter_check": "passed",
+    "phase8_handlers_check": "passed",
+    "whitespace_check": "passed",
+    "fixture_inventory": "All 12 frozen hashes preserved; 10 eligible and 2 blocked with intended codes",
+    "canonical_schema": "unchanged",
+    "original_live_journal": "unchanged and hash-verified"
+  },
+  "test_repair": "Updated historical fixed token-count assertions for the changed candidate prompt: 1351 to 1611; accepted estimate deltas can be negative. Original measured live evidence retained unchanged.",
+  "offline_model_behavior_claim": "None. Fake/oracle tests show request/capture/accounting/contract behavior only; actual semantic quality is unverified.",
+  "proposed_retest": {
+    "model": "ministral-8b-2512",
+    "endpoint": "https://api.mistral.ai/v1/chat/completions",
+    "case_sha256": "1306667828a4d25982e701b39493d13837c0f1c4985cb735d7544572570ac682",
+    "request_sha256": "829936cca96d21c136f9702350c5974195872f677f3765d4cac7cf9ee18d70e0",
+    "fixture_manifest_sha256": "d079478628e6784bd73874b2d81010740399d93a481dddd3845b8dbef6106f9a",
+    "schema_sha256": "d219d949cee6d1a29c905d570497f26dcf73fdf3b4673e71a43c91b0f8420b9a",
+    "estimated_input_tokens": 1611,
+    "estimate_method": "official_local_chat_tokenizer_estimate",
+    "max_input_reservation_tokens": 12000,
+    "max_output_tokens": 1600,
+    "max_new_attempts": 1,
+    "reserved_usd": "0.00204",
+    "prior_attempts_consumed": 1,
+    "prior_reservation_usd_retained": "0.00204",
+    "combined_reservation_usd": "0.00408",
+    "price_checked_date": "2026-12-22",
+    "rates_usd_per_million": {
+      "input": "0.15",
+      "output": "0.15"
+    },
+    "private_proposal_directory": "[private-artifact]",
+    "authorization": "pending; preparation is not dispatch approval"
+  },
+  "retest_acceptance": [
+    "Exact schema and all evidence references",
+    "Correct synthetic numeric values/units and historical labels",
+    "Explicit insufficiency for comparisons lacking a baseline",
+    "No unsupported stability/normality/anomaly/safety claims anywhere",
+    "Watch identified as review flag; confidence limitation disclosed",
+    "Usage within reservation, no truncation or refusal, latency within existing limit"
+  ],
+  "stop_rule": "Exactly one separately approved retest, no repairs/retries/automatic continuation. If unsupported claims persist, stop this candidate and propose a bounded AWS-native alternative.",
+  "paid_calls_this_slice": 0,
+  "paid_calls_total_so_far": 1,
+  "production_changes": false,
+  "credential_access_this_slice": false,
+  "original_twenty_attempt_envelope": {
+    "used_paid_attempts": 1,
+    "retained_reservation_usd": "0.00204",
+    "full_twenty_attempt_reservations_usd": "0.04080",
+    "application_ceiling_usd": "0.50",
+    "is_guaranteed_invoice_cap": false
+  },
+  "user_monthly_ceiling_gbp_including_fees": "5.00",
+  "tracker_mapping": "Existing baseline model retirement, Lakehouse reliability and Domain 3 quality/cost controls. Programme P3 remains pending."
+}

@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-22",
+  "scope": "offline investigation; no paid inference or AWS mutation",
+  "confirmed_findings": [
+    "Original adapter passed message.content directly to a string-only validator",
+    "Original request omitted reasoning_effort; official docs specify Large 4 defaults high",
+    "Official docs show thinking/text chunks; Large 4 supports low/medium/high, not none",
+    "Supervisor discards worker exceptions; first response/status/usage were not preserved",
+    "File timestamps show about 22 seconds between reservation and failure, below configured timeout; not a measured provider latency"
+  ],
+  "root_cause_status": "Confirmed adapter incompatibility; original failure cause remains unproven because raw response is absent",
+  "fixes": [
+    "Extract only final text chunks; discard thinking chunks without persisting their content",
+    "Reject unknown/tool chunks and missing final text",
+    "Capture allowlisted finish reason/content shape/usage before validation",
+    "Use per-attempt private metadata/diagnostic receipts",
+    "Preserve existing halted attempt; no retries or budget refunds"
+  ],
+  "validation": "8 offline tests passed; git diff --check passed",
+  "provider_reconciliation": "Usage dashboard supports model/input/output breakdown. Programmatic usage Admin API is Enterprise-only. No account dashboard or request record accessed; no trace telemetry was configured for original direct HTTP call.",
+  "proposed_followup": {
+    "status": "prepared only, not dispatched",
+    "change": "explicit reasoning_effort low; strict schema and 1600 max_tokens unchanged",
+    "original_request_sha256": "2fbc1fcbe4f04ff86e7227dffad1713db8effdc50989e76d7ee6724b417475c9",
+    "proposed_request_sha256": "e5713bea1fb4fb53777909ee734192e1e44a337d3fc612d1e716500e18a9710a",
+    "serialized_bytes": 8839,
+    "retained_previous_usd": "0.029256",
+    "additional_reservation_usd": "0.012936",
+    "combined_retained_after_one_followup_usd": "0.042192",
+    "precondition": "Do not silently resume halted run; explicit linked follow-up decision required"
+  },
+  "sources": [
+    "https://docs.mistral.ai/inference/conversations/reasoning",
+    "https://docs.mistral.ai/admin/billing-usage/usage-limits/"
+  ],
+  "next": "Reconcile usage via owner account dashboard where available, then decide on one linked low-effort diagnostic with new capture; migration and P3 remain pending",
+  "tracker_mapping": "Existing baseline migration, operational reliability and cost governance"
+}
