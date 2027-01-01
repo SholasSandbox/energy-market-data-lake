@@ -1,3 +1,7 @@
 {
+  "mermaidViewer.autoRefresh": true,
+  "mermaidViewer.defaultPreviewLocation": "side",
+  "mermaidViewer.previewAppearance": "matchVSCode",
+  "mermaidViewer.useVSCodeTheme": true,
   "mssql.intelliSense.enableErrorChecking": false
 }

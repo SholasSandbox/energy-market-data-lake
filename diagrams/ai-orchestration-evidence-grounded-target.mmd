@@ -1,69 +1,92 @@
 flowchart TB
-    subgraph CURRENT["Verified current baseline"]
+    subgraph BASELINE["Verified current managed-AI baseline"]
         direction LR
         CURATED["Validated curated S3 artifacts"]
-        BATCH["Scheduled Step Functions workflow"]
-        MODEL["Managed model adapter"]
-        GATE["Schema, sanitisation and fallback gates"]
-        PUBLIC["Public-safe dashboard snapshot"]
-        CURATED --> BATCH --> MODEL --> GATE --> PUBLIC
+        SCHEDULED["Scheduled Step Functions workflow"]
+        BEDROCK["Managed Bedrock model adapter"]
+        OUTPUT_GATE["Schema, sanitisation and fallback gates"]
+        DASHBOARD["Public-safe dashboard snapshot"]
+        CURATED --> SCHEDULED --> BEDROCK --> OUTPUT_GATE --> DASHBOARD
     end
 
-    subgraph PREP["Proposed asynchronous evidence preparation"]
+    subgraph CONTRACTS["Published decision and evidence controls - P1 and P2 WP1-WP8"]
         direction LR
-        SELECT["Allowlisted corpus selection"]
-        NORMALIZE["Normalize, version and attach metadata"]
-        FACTS["Structured fact projection"]
-        INDEX["Rebuildable document retrieval index"]
-        CURATED -. "approved evidence only" .-> SELECT
-        SELECT --> NORMALIZE
-        NORMALIZE --> FACTS
-        NORMALIZE --> INDEX
+        P1["P1 evaluation contract<br/>28 cases and promotion gates"]
+        WP1["WP1 selected evidence<br/>8 BMRS facts and 8 official passages"]
+        WP23["WP2-WP3 policy<br/>authority, scope, freshness and conflict"]
+        WP45["WP4-WP5 closed schemas<br/>structured facts and bounded passages"]
+        WP6["WP6 immutable manifest<br/>9 active records and 7 blocked facts"]
+        WP7["WP7 evaluation isolation<br/>7 calibration, 7 development, 14 holdout"]
+        WP8{"WP8 validation gate<br/>schemas, semantics and 9 negative mutations pass"}
+        BLOCKED["Blocked boundary<br/>SF-01 through SF-07 lack exact scalar operands"]
+
+        P1 --> WP1 --> WP23 --> WP45 --> WP6 --> WP7 --> WP8
+        BLOCKED -. "excluded from active structured evidence" .-> WP6
     end
 
-    subgraph ANSWER["Proposed read-only answer path"]
+    subgraph P3["Next tracker gate - bounded local retrieval benchmark, not started"]
+        direction LR
+        STRUCTURED_CANDIDATE["Deterministic structured lookup"]
+        LEXICAL_CANDIDATE["Lexical document retrieval"]
+        EXTRA_CANDIDATE["Minimum additional candidate<br/>only if the cases justify it"]
+        BENCHMARK["Benchmark on calibration and development cases"]
+        FREEZE["Freeze candidate configuration<br/>before holdout access"]
+        RETRIEVAL_DECISION{"Select the simplest passing path<br/>or stop"}
+        HOLDOUT["Holdout gold excluded<br/>until configuration freeze"]
+        FIXTURES["16 policy fixtures<br/>adversarial-only, never answer evidence"]
+        NO_FIRST["No model, managed-service,<br/>deployment-topology or AWS choice first"]
+
+        STRUCTURED_CANDIDATE --> BENCHMARK
+        LEXICAL_CANDIDATE --> BENCHMARK
+        EXTRA_CANDIDATE -. "evidence-gated" .-> BENCHMARK
+        BENCHMARK --> FREEZE --> RETRIEVAL_DECISION
+        HOLDOUT -. "evaluation isolation" .-> FREEZE
+        FIXTURES -. "negative controls only" .-> BENCHMARK
+        NO_FIRST -. "sequencing constraint" .-> RETRIEVAL_DECISION
+    end
+
+    subgraph TARGET["Proposed read-only analyst answer path - not implemented"]
         direction LR
         QUESTION["Analyst question"]
-        POLICY["Input, access and intent contract"]
+        REQUEST_GATE["Input, identity, scope and intent checks"]
         ROUTE{"Controlled route"}
-        STRUCTURED["Allowlisted structured lookup"]
-        RETRIEVE["Metadata-filtered document retrieval"]
-        EVIDENCE["Evidence assembly with freshness and provenance"]
-        COMPOSE["Provider-neutral answer composer"]
-        VERIFY["Answer schema, citation, grounding and safety checks"]
-        RESULT{"Validated outcome"}
-        ANSWERED["Cited read-only answer"]
-        ABSTAIN["Deterministic fallback or explicit abstention"]
+        STRUCTURED_LOOKUP["Allowlisted structured lookup"]
+        DOCUMENT_RETRIEVAL["Metadata-filtered document retrieval"]
+        EVIDENCE_PACK["Versioned evidence pack<br/>freshness, provenance and citations"]
+        COMPOSER["Provider-neutral answer composer"]
+        VERIFY["Schema, grounding, citation and safety checks"]
+        OUTCOME{"Validated outcome"}
+        ANSWER["Cited read-only answer"]
+        ABSTAIN["Explicit abstention or deterministic fallback"]
 
-        QUESTION --> POLICY --> ROUTE
-        ROUTE --> STRUCTURED
-        ROUTE --> RETRIEVE
-        FACTS --> STRUCTURED
-        INDEX --> RETRIEVE
-        STRUCTURED --> EVIDENCE
-        RETRIEVE --> EVIDENCE
-        EVIDENCE --> COMPOSE --> VERIFY --> RESULT
-        RESULT --> ANSWERED
-        RESULT --> ABSTAIN
+        QUESTION --> REQUEST_GATE --> ROUTE
+        ROUTE -->|structured| STRUCTURED_LOOKUP
+        ROUTE -->|document| DOCUMENT_RETRIEVAL
+        STRUCTURED_LOOKUP --> EVIDENCE_PACK
+        DOCUMENT_RETRIEVAL --> EVIDENCE_PACK
+        EVIDENCE_PACK --> COMPOSER --> VERIFY --> OUTCOME
+        OUTCOME -->|pass| ANSWER
+        OUTCOME -->|fail closed| ABSTAIN
     end
 
-    subgraph DEFERRED["Explicitly deferred"]
-        direction LR
-        AGENTS["Autonomous or write-capable agents"]
-        UI["Polished chat UI"]
-        TENANT["Production multi-tenancy"]
-        FINETUNE["Fine-tuning and custom hosting"]
-        AGENTS ~~~ UI ~~~ TENANT ~~~ FINETUNE
-    end
+    CURATED -. "approved source boundary" .-> WP1
+    WP8 -. "advance decision; explicit P3 continuation still required" .-> BENCHMARK
+    WP6 -. "active evidence only" .-> STRUCTURED_CANDIDATE
+    WP6 -. "active passages only" .-> LEXICAL_CANDIDATE
+    RETRIEVAL_DECISION -. "future selected adapters" .-> ROUTE
 
     classDef current fill:#e8f1fb,stroke:#1769aa,color:#102a43,stroke-width:2px;
+    classDef complete fill:#e6f6ed,stroke:#2f855a,color:#1c4532,stroke-width:2px;
+    classDef next fill:#fff4d6,stroke:#b7791f,color:#5f370e,stroke-width:2px;
     classDef proposed fill:#f5f7fa,stroke:#52606d,color:#102a43,stroke-width:1.5px;
-    classDef gate fill:#fff4d6,stroke:#b7791f,color:#5f370e,stroke-width:2px;
-    classDef safe fill:#e6f6ed,stroke:#2f855a,color:#1c4532,stroke-width:2px;
-    classDef deferred fill:#f7f7f7,stroke:#a0aec0,color:#718096,stroke-dasharray: 5 5;
+    classDef gate fill:#eee8ff,stroke:#6b46c1,color:#322659,stroke-width:2px;
+    classDef safe fill:#e6fffa,stroke:#2c7a7b,color:#234e52,stroke-width:2px;
+    classDef blocked fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:1.5px,stroke-dasharray: 5 5;
 
-    class CURATED,BATCH,MODEL,GATE,PUBLIC current;
-    class SELECT,NORMALIZE,FACTS,INDEX,QUESTION,POLICY,STRUCTURED,RETRIEVE,EVIDENCE,COMPOSE,VERIFY proposed;
-    class ROUTE,RESULT gate;
-    class ANSWERED,ABSTAIN safe;
-    class AGENTS,UI,TENANT,FINETUNE deferred;
+    class CURATED,SCHEDULED,BEDROCK,OUTPUT_GATE,DASHBOARD current;
+    class P1,WP1,WP23,WP45,WP6,WP7 complete;
+    class WP8,ROUTE,OUTCOME,RETRIEVAL_DECISION gate;
+    class STRUCTURED_CANDIDATE,LEXICAL_CANDIDATE,EXTRA_CANDIDATE,BENCHMARK,FREEZE next;
+    class QUESTION,REQUEST_GATE,STRUCTURED_LOOKUP,DOCUMENT_RETRIEVAL,EVIDENCE_PACK,COMPOSER,VERIFY proposed;
+    class ANSWER,ABSTAIN safe;
+    class BLOCKED,HOLDOUT,FIXTURES,NO_FIRST blocked;
