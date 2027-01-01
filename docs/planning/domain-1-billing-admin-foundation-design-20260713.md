@@ -10,6 +10,11 @@ It narrows the next design task to the management-account `BillingAdmin`
 persona. Account-level budget thresholds and notification ownership remain
 unresolved, so this note does not authorize a policy document or live rollout.
 
+Follow-on 2026-09-02 update: the immediate Cost Explorer/Billing home
+access-denied fix should activate the management-account root-only Billing
+console IAM-access setting first, then use read-only billing visibility through
+IAM Identity Center before any budget write authority is added.
+
 ## Tracker Mapping
 
 The tracker schedules **IAM foundation** for the week beginning 2026-07-13.
@@ -25,6 +30,9 @@ gate for every AWS-changing task.
 - The permission-set matrix records `BillingAdmin` as a design-only,
   management-account persona for Billing, Budgets, Cost Explorer, and cost
   allocation tags.
+- IAM Identity Center-created roles require the management-account root-user
+  Billing console IAM-access setting before they can use Billing and Cost
+  Management console pages.
 - A managed-workflow budget baseline and selected Billing Cost Allocation Tags
   already exist, but broader account-level budget coverage remains partial.
 - `SecurityAudit` and `SecurityToolingAdmin` are the live, bounded routine
@@ -40,12 +48,18 @@ Sources: `docs/planning/identity-center-permission-set-matrix-20260619.md`,
 
 `BillingAdmin` is a future, task-specific management-account permission set
 for the dedicated `billing-admins` Workforce Identity group. It has a `PT1H`
-session duration and the update-only policy in
-`docs/policies/iam-identity-center-billing-admin.inline-policy.example.json`.
-The policy supports Billing and Cost Explorer review plus approved updates to
-future management-account budgets named `BillingAdmin-*` that carry
-`GovernanceControl=BillingAdmin`. A privileged setup path must create and tag a
-budget before this role can modify it.
+session duration. The immediate access-denied fix should use read-only Billing
+and Cost Management visibility first, preferably through the AWS managed
+`AWSBillingReadOnlyAccess` policy, because the reported failure is a Cost
+Explorer/Billing home visibility failure rather than a budget-update need.
+
+The update-only policy in
+`docs/policies/iam-identity-center-billing-admin.inline-policy.example.json`
+remains the candidate future budget-write boundary. It supports Billing and
+Cost Explorer review plus approved updates to future management-account budgets
+named `BillingAdmin-*` that carry `GovernanceControl=BillingAdmin`. A
+privileged setup path must create and tag a budget before this role can modify
+it.
 
 It must not include Organizations account movement, SCP administration,
 cost-allocation-tag administration, workload
@@ -85,6 +99,12 @@ is recorded in `docs/evidence/domain1-governance-budget-cost-history-20260712.md
 but contains only one meaningful finalized month. The next safe unit is private
 owner confirmation plus sufficient finalized cost and tag-coverage evidence
 before proposing any threshold or write boundary.
+
+The separate 2026-09-02 access-denied fix is recorded in
+`docs/planning/domain-1-identity-center-billing-admin-live-change-note-20260712.md`.
+It keeps the first live BillingAdmin step focused on root IAM-access activation
+and read-only billing visibility. Budget writes remain deferred to the budget
+decision path above.
 
 No AWS command is needed for this design note. If later work proposes a live
 budget or IAM Identity Center change, it must first meet the governance

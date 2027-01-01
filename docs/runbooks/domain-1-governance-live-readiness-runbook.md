@@ -70,6 +70,8 @@ Do not bundle these into one apply:
 - GuardDuty delegated-admin designation
 - OAM / cross-account observability link setup
 - Security Hub adoption
+- Billing and Cost Management root IAM-access activation
+- BillingAdmin IAM Identity Center assignment
 - budget creation or threshold changes
 
 Each change unit needs its own evidence note or approved execution section.
@@ -300,6 +302,7 @@ calendar date is later than today.
 | Public evidence redaction | Exact contact values and local user paths are absent from public evidence; private raw evidence is stored outside this repository | Raw email, phone, address, personal name, or local user path appears in the public tree |
 | Final OU and account-placement decision | Target OU names and target accounts are explicit | Account placement is still ambiguous |
 | Account alternate-contact readiness | SECURITY, OPERATIONS, and BILLING contacts are defined for newly active governance accounts before service migration | Contact values or notification ownership are unclear |
+| Billing console IAM-access prerequisite | The Organizations management-account root user has activated IAM access to Billing and Cost Management, with only public-safe outcome evidence retained | Root credentials, root-session details, payment/tax changes, or raw screenshots would enter the public repository |
 | Identity Center assignment plan | Target permission sets and account assignments are explicit | Role boundaries are still unclear |
 | Break-glass implementation note | Named principal, alerting path, and review cadence are explicit | Emergency access is not auditable |
 | CloudTrail and log archive change note | Target trail owner, bucket, KMS posture, retention, rollback, and validation are explicit | Bucket/KMS ownership or delete protection is unresolved |
@@ -309,6 +312,7 @@ calendar date is later than today.
 | OAM review note | Monitoring account, source accounts, telemetry types, Region scope, and access model are explicit | It is being confused with CloudTrail retention or Config compliance aggregation |
 | Security Hub review note | Config and GuardDuty decisions are stable enough to revisit adoption | Underlying recorder/admin decisions are still moving |
 | Budget and tag-policy change note | Account-level thresholds and notification targets are explicit | Thresholds are still arbitrary or unsupported |
+| Account tag cost-allocation follow-up | `accountTag/...` keys are visible in Billing and can be activated exactly | Newly applied account tags have not propagated to Billing yet |
 
 ## Per-Control Validation Focus
 
@@ -349,6 +353,23 @@ Use these as the minimum validation questions for each change note.
 - Is the contact step separate from delegated-admin migration and service
   enablement?
 
+### Billing And Cost Management Access
+
+- Is the target account the Organizations management account?
+- Has the root-only IAM access setting for the Billing and Cost Management
+  console been activated using the standard root sign-in flow and MFA?
+- Has the root session been limited to only that setting, with no payment, tax,
+  contact, budget, tag, Organizations, SCP, Security Tooling, or workload
+  changes?
+- Is the follow-on human access through IAM Identity Center permission sets,
+  groups, and roles rather than long-lived IAM users?
+- Does the initial permission boundary provide billing and cost visibility
+  before any budget write authority is added?
+- Does validation show Billing home, Budgets view, Cost Explorer, and approved
+  tag visibility working for the intended role only?
+- Are root-session notes, exact screenshots, and any private contact or owner
+  details kept outside this public repository?
+
 ### AWS Config
 
 - Is the recorder present and recording in the intended Region?
@@ -375,6 +396,22 @@ Use these as the minimum validation questions for each change note.
 - Are the thresholds the approved ones?
 - Do alerts route to the intended recipients?
 - Do tag-policy decisions avoid breaking current workload tagging patterns?
+
+### Cost Allocation Tags And Coverage
+
+- Are the approved low-cardinality resource-level cost allocation tag keys
+  still `Active`?
+- Are account-level tags applied only to active accounts with public-safe,
+  stable values?
+- Is any closed or suspended account excluded unless there is a specific
+  retention/reporting reason to tag it?
+- Are noisy or high-cardinality keys such as names, owners, phases, lessons,
+  generated platform keys, and IAM-principal tags left inactive unless a
+  separate decision approves them?
+- Have newly applied account tags appeared in Billing as `accountTag/...`
+  candidates before activation is attempted?
+- After activation, has Cost Explorer or the Billing home page refreshed before
+  claiming cost allocation coverage is improved?
 
 ## Change-Note Template
 
@@ -443,7 +480,7 @@ aggregator, recorder, and organization-rule inclusion sequence is complete in
 `eu-west-2`. GuardDuty delegated administration is also live in `eu-west-2`,
 with `Security Tooling` as delegated administrator, foundational coverage for
 the approved active accounts, organization auto-enable set to `NONE`, and
-optional protection plans disabled. `so-aws-admin` was closed on 2026-07-09
+optional protection plans disabled. `closed-account` was closed on 2026-07-09
 after final pre-close checks returned no blockers.
 
 The first GuardDuty usage/cost observation is recorded in

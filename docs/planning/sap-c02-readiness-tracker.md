@@ -4,7 +4,7 @@
 
 **Owner:** [redacted-owner]  
 **Created:** 2026-06-12  
-**Last revised:** 2026-09-05<br>
+**Last revised:** 2027-01-01<br>
 **Target exam:** AWS Certified Solutions Architect – Professional, SAP-C02  
 **Exam outcome:** Passed on 2026-08-29 after an in-person Pearson VUE attempt<br>
 **Earliest booking decision gate:** completed 2026-08-22 after full mock 009; **recommendation:** GO; **booking:** completed 2026-08-22
@@ -17,6 +17,14 @@
 **Last governance study evidence reconciliation:** 2026-07-19 (published evidence through 2026-07-13; later legend edits remain local)
 
 ---
+
+## Exam preparation closed
+
+SAP-C02 was passed on 29 August 2026. The study schedule, booking gates,
+mock targets and remediation lists below are historical. No further exam
+action is due. Preserve [the revision archive](../exam-prep/README.md).
+Engineering, operational evidence, governance and release controls continue
+independently. Closing the study cycle does not reactivate deferred work.
 
 ## 0. Steering Rules
 
@@ -455,7 +463,7 @@ Official SAP-C02 domains:
 
 | Domain | Weight | Status | Evidence required |
 |---|---:|---|---|
-| Domain 1: Design Solutions for Organizational Complexity | 26% | Partial | Workload IAM, logging, tagging, budget evidence, Organizations membership, selected Cost Allocation Tag activation, governance preflight evidence, Security Tooling vs Log Archive separation, external governance study diagrams, the first two Lakehouse Workloads OU SCP guardrails, live Security Tooling account placement, Security Tooling alternate-contact readiness, AWS Config delegated-admin migration, Security Tooling AWS Config recorder onboarding, the `so-aws-admin` decommission-path decision, final closure package, and account-closure evidence, GuardDuty delegated-admin planning, GuardDuty live-readiness evidence, and live GuardDuty delegated administration with foundational coverage in `eu-west-2` exist. Full Mock 009 scored 20/20 in this primary-domain mapping; Security Hub/OAM adoption, broader Identity Center model, and enterprise networking remain open |
+| Domain 1: Design Solutions for Organizational Complexity | 26% | Partial | Workload IAM, logging, tagging, budget evidence, Organizations membership, selected Cost Allocation Tag activation, governance preflight evidence, Security Tooling vs Log Archive separation, external governance study diagrams, the first two Lakehouse Workloads OU SCP guardrails, live Security Tooling account placement, Security Tooling alternate-contact readiness, AWS Config delegated-admin migration, Security Tooling AWS Config recorder onboarding, the `closed-account` decommission-path decision, final closure package, and account-closure evidence, GuardDuty delegated-admin planning, GuardDuty live-readiness evidence, and live GuardDuty delegated administration with foundational coverage in `eu-west-2` exist. Full Mock 009 scored 20/20 in this primary-domain mapping; Security Hub/OAM adoption, broader Identity Center model, and enterprise networking remain open |
 | Domain 2: Design for New Solutions | 29% | In progress | Lakehouse readiness closure, repository-side Domain 2 consolidation, two 20-question practice blocks, separate tutorial evidence through Lesson 34A with conceptual/design evidence through Lesson 37, later practice blocks 003-006, the Networking comparison package, the DR pattern matrix, the RTO/RPO decision table, the Lakehouse recovery mapping, the source-backed DR scenario review, a focused 12/12 Resilience/DR submission, the fresh 12/12 structurally isolated DR retest, and a 29/30 timed mixed diagnostic are complete repository evidence. Full Mock 009 scored 21/22. The final-freshness assessment scored 12/13 in Domain 2, with a second narrow conventional PrivateLink NLB-frontend miss while GWLB appliance insertion and TGW inspection routing held. The bounded recall was completed before the passed exam; later repository migration decisions remain open and deferred until post-interview re-planning. |
 | Domain 3: Continuous Improvement for Existing Solutions | 25% | Partial | Parquet, lifecycle, validation, observability, public-access controls, alerting, cost guardrails, separate tutorial implementation evidence through Lesson 34A with conceptual/design evidence through Lesson 37, the 218-test tutorial baseline, and OAM vs CloudTrail vs Config study evidence exist. A timed focused diagnostic scored 20/20 on Domain 3, with 4/4 in each current task area, and Full Mock 009 scored 17/18. The final-freshness assessment scored 12/12 in Domain 3 and passed all four S3 re-encryption transfer checks, including both exact-match items. Systematic repository improvement notes and remaining hardening are still open. |
 | Domain 4: Accelerate Workload Migration and Modernization | 20% | Partial | Exercise 002 exposed a rehost-vs-refactor/MGN weak area; later practice blocks show stronger mixed-domain performance, the Domain 3 diagnostic cross-domain controls scored 5/5, and Full Mock 009 scored 15/15 in this primary-domain mapping with complex migration composition retained. The 7 Rs strategy matrix is complete, including Relocate; the migration playbook and separate database/data-transfer comparisons remain open |
@@ -600,18 +608,18 @@ workstream defined above; the other deferrals remain unchanged.
 AWS Organization
 │
 ├── Root / Management Account
-│   └── management-account-alias / 349687196588
+│   └── management-account-alias / [redacted-account]
 │       ├── AWS Organizations
 │       ├── Billing
 │       ├── IAM Identity Center
 │       └── SCP administration
 │
-├── Security OU / ou-gbyf-mug20ym0
-│   ├── Security Log Archive / 955659429518
+├── Security OU / [redacted-org-id]
+│   ├── Security Log Archive / [redacted-account]
 │   │   ├── CloudTrail organization-trail archive bucket and KMS key
 │   │   ├── AWS Config archive bucket and KMS key
 │   │   └── storage-only audit boundary
-│   ├── Security Tooling / 668848431187
+│   ├── Security Tooling / [redacted-account]
 │   │   ├── AWS Config delegated administrator
 │   │   ├── AWS Config aggregator in eu-west-2
 │   │   ├── AWS Config recorder in eu-west-2
@@ -619,15 +627,15 @@ AWS Organization
 │   │   ├── GuardDuty delegated administrator in eu-west-2
 │   │   ├── foundational GuardDuty coverage owner
 │   │   └── future Security Hub / OAM home if adopted
-│   └── so-aws-admin / 054394900225
+│   └── closed-account / [redacted-account]
 │       └── Closed on 2026-07-09 after final pre-close checks returned no blockers
 │
-├── Lakehouse Workloads OU / ou-gbyf-m6ppfmpq
-│   └── lakehouse-workload-account / 464975959576
+├── Lakehouse Workloads OU / [redacted-org-id]
+│   └── lakehouse-workload-account / [redacted-account]
 │       └── Energy Data Lakehouse workload account
 │
 └── Container Sandbox
-    └── Sandbox account / 974893866311
+    └── Sandbox account / [redacted-account]
 ```
 
 ### Governance checklist
@@ -635,19 +643,19 @@ AWS Organization
 | Item | Status | Evidence |
 |---|---|---|
 | AWS Organizations enabled | Verified | Management account and member accounts verified in `docs/evidence/cost-allocation-tag-activation-20260617.md`; prechange root/account/service-access inventory is recorded in `docs/evidence/domain1-governance-org-inventory-summary-20260621.md`; live OU creation and lakehouse account move are recorded in `docs/evidence/domain1-governance-lakehouse-workloads-ou-change-note-20260621.md` and `docs/evidence/domain1-governance-lakehouse-account-move-change-note-20260622.md` |
-| OU structure designed | Partial | Target OU model recorded in `docs/adr/0005-aws-organizations-governance-design.md`; current-to-target placement decision recorded in `docs/planning/domain-1-ou-account-placement-decision-20260621.md`; live evidence now shows `Container Sandbox`, `Lakehouse Workloads OU`, and `Security OU` exist under root, and the lakehouse account has been moved into `ou-gbyf-m6ppfmpq`; see `docs/evidence/domain1-governance-security-ou-change-note-20260622.md` and `docs/evidence/domain1-governance-lakehouse-account-move-change-note-20260622.md` |
+| OU structure designed | Partial | Target OU model recorded in `docs/adr/0005-aws-organizations-governance-design.md`; current-to-target placement decision recorded in `docs/planning/domain-1-ou-account-placement-decision-20260621.md`; live evidence now shows `Container Sandbox`, `Lakehouse Workloads OU`, and `Security OU` exist under root, and the lakehouse account has been moved into `[redacted-org-id]`; see `docs/evidence/domain1-governance-security-ou-change-note-20260622.md` and `docs/evidence/domain1-governance-lakehouse-account-move-change-note-20260622.md` |
 | Management account rules documented | Verified | Control-plane account rules recorded in `docs/adr/0005-aws-organizations-governance-design.md`; implementation boundary remains future approval |
 | Workload account purpose defined | Verified | Lakehouse workload and sandbox account boundaries recorded in `docs/adr/0005-aws-organizations-governance-design.md` |
 | Security/log archive account design documented | Verified | Target security/log archive boundary recorded in `docs/adr/0005-aws-organizations-governance-design.md`; detailed design recorded in `docs/planning/domain-1-cloudtrail-log-archive-design-20260621.md`; the first bounded baseline/change note is recorded in `docs/evidence/domain1-governance-cloudtrail-log-archive-change-note-20260622.md`; the design-to-implementation boundary is recorded in `docs/planning/domain-1-security-log-archive-account-implementation-boundary-20260622.md`; `Security OU`, the dedicated `Security Log Archive` account, Account Management trusted access, alternate contacts, the dedicated log-archive bucket, and the customer-managed KMS key are now live via `docs/evidence/domain1-governance-cloudtrail-log-archive-storage-change-note-20260624.md`; the separate `Security Tooling` account now exists in `Security OU` via `docs/evidence/domain1-governance-security-tooling-account-placement-change-note-20260704.md`, its `SECURITY`, `OPERATIONS`, and `BILLING` alternate contacts are configured via `docs/evidence/domain1-governance-security-tooling-alt-contacts-change-note-20260706.md`, and AWS Config delegated administration plus aggregation migrated into it via `docs/evidence/domain1-governance-config-security-tooling-migration-change-note-20260706.md`; long-term design keeps `Security Log Archive` storage-only and places active delegated security tooling in `Security Tooling` |
 | Public governance evidence redaction | Verified | The public-repository evidence boundary is recorded in `docs/runbooks/domain-1-governance-live-readiness-runbook.md`; `scripts/check_public_evidence_redaction.sh` is the required pre-staging check for governance evidence; exact AWS contact values, raw contact JSON, and private evidence belong outside this public repository; the known GitHub cache/fork limitation remains documented in the runbook after the 2026-07-07 history-cleanup pass |
 | IAM Identity Center access model documented | Partial | Permission-set candidates and account targets recorded in `docs/adr/0005-aws-organizations-governance-design.md`; detailed matrix recorded in `docs/planning/identity-center-permission-set-matrix-20260619.md`; same-day evidence now confirms one active IAM Identity Center instance, the live management-account admin principal `org-admin-principal` / `[redacted-email]`, the dedicated emergency principal `breakglass-principal` / `[redacted-email]`, and current management/sandbox account assignments in `docs/evidence/domain1-governance-identity-center-current-state-20260625.md`; follow-on live cleanup removed inherited `AdministratorAccess` from `breakglass-principal` by removing its `cloud-lab-aws-admins` group membership in `docs/evidence/domain1-governance-breakglass-group-membership-cleanup-20260702.md`; the 2026-07-10 fresh read-only inventory confirms the direct/group normal-management paths and separate direct emergency path in `docs/evidence/domain1-governance-identity-center-assignment-inventory-20260710.md`; the bounded routine read-only path is live through `security-tooling-auditors` and `SecurityAudit` in Security Tooling only; the routine administrator path is now the least-privilege `SecurityToolingAdmin` assignment for `security-tooling-admins` in Security Tooling only; and the emergency path is unchanged. The staged assignment, idempotent GuardDuty write, matching delayed Event History and organization-trail object, and separately approved broad-role removal with fresh-session validation are recorded in `docs/evidence/domain1-governance-identity-center-security-tooling-admin-staged-assignment-change-note-20260712.md`, `docs/evidence/domain1-governance-identity-center-security-tooling-admin-guardduty-write-test-20260712.md`, and `docs/evidence/domain1-governance-identity-center-security-tooling-admin-broad-assignment-removal-change-note-20260712.md`; the broader governance permission-set model remains open |
-| Permission sets defined | Partial | Permission-set matrix recorded in `docs/planning/identity-center-permission-set-matrix-20260619.md`; live permission sets now include `AdministratorAccess`, `BreakGlassAdmin`, `SecurityAudit`, and `SecurityToolingAdmin`; the first direct management-account emergency assignment for `breakglass-principal` remains recorded in `docs/evidence/domain1-governance-identity-center-current-state-20260625.md`; the 2026-07-11 `SecurityAudit` permission set has `PT1H`, only the custom no-mutation inline policy, and one Security Tooling group assignment, as recorded in `docs/evidence/domain1-governance-identity-center-security-audit-assignment-change-note-20260711.md`; the custom one-hour `SecurityToolingAdmin` now provides the routine Security Tooling administrator path, with read-only entitlement, successful GuardDuty write/postcondition checks, delayed Event History, organization-trail object evidence, and fresh-session validation recorded in the 2026-07-12 staged-assignment, write-test, and broad-assignment-removal notes; `OrganizationAdmin`, `BillingAdmin`, `LakehouseOperator`, `LakehouseReadOnly`, and later hardening of `BreakGlassAdmin` remain open under the documented assignment gates |
-| Break-glass access model documented | Partial | Break-glass target recorded in ADR 0005 and procedure recorded in `docs/runbooks/break-glass-access-procedure.md`; same-day IAM Identity Center evidence in `docs/evidence/domain1-governance-identity-center-current-state-20260625.md` now distinguishes the documented emergency owner from the currently live management-account admin principal and records that the dedicated break-glass principal exists with MFA plus a management-account emergency permission-set assignment; follow-on cleanup evidence in `docs/evidence/domain1-governance-breakglass-group-membership-cleanup-20260702.md` confirms the emergency user now has no group memberships and retains only the direct `BreakGlassAdmin` management-account path; root MFA for workload account `464975959576` is confirmed in `docs/evidence/domain1-governance-root-mfa-readiness-check-20260702.md`; second Identity Center MFA for `breakglass-principal` is confirmed in `docs/evidence/domain1-governance-breakglass-mfa2-readiness-check-20260703.md`; emergency SMS notification reachability is confirmed in `docs/evidence/domain1-governance-notification-reachability-check-20260703.md`; recovery-code readability is confirmed in `docs/evidence/domain1-governance-recovery-code-readability-check-20260703.md`; light procedural validation is confirmed in `docs/evidence/domain1-governance-breakglass-procedural-validation-20260703.md`; the 2026-07-10 decision keeps the direct emergency assignment unchanged pending a separately approved hardening change; post-use review implementation remains open for any actual emergency use |
+| Permission sets defined | Partial | Permission-set matrix recorded in `docs/planning/identity-center-permission-set-matrix-20260619.md`; live permission sets now include `AdministratorAccess`, `BreakGlassAdmin`, `SecurityAudit`, and `SecurityToolingAdmin`; the first direct management-account emergency assignment for `breakglass-principal` remains recorded in `docs/evidence/domain1-governance-identity-center-current-state-20260625.md`; the 2026-07-11 `SecurityAudit` permission set has `PT1H`, only the custom no-mutation inline policy, and one Security Tooling group assignment, as recorded in `docs/evidence/domain1-governance-identity-center-security-audit-assignment-change-note-20260711.md`; the custom one-hour `SecurityToolingAdmin` now provides the routine Security Tooling administrator path, with read-only entitlement, successful GuardDuty write/postcondition checks, delayed Event History, organization-trail object evidence, and fresh-session validation recorded in the 2026-07-12 staged-assignment, write-test, and broad-assignment-removal notes; the 2026-09-02 Billing and Cost Management access-denied incident is documented in `docs/planning/domain-1-identity-center-billing-admin-live-change-note-20260712.md`, and the root-only Billing console IAM-access prerequisite is now complete via `docs/evidence/domain1-governance-billing-root-iam-access-activation-20260902.md`; read-only `BillingAdmin` Identity Center assignment remains pending, and budget writes remain deferred; `OrganizationAdmin`, `BillingAdmin`, `LakehouseOperator`, `LakehouseReadOnly`, and later hardening of `BreakGlassAdmin` remain open under the documented assignment gates |
+| Break-glass access model documented | Partial | Break-glass target recorded in ADR 0005 and procedure recorded in `docs/runbooks/break-glass-access-procedure.md`; same-day IAM Identity Center evidence in `docs/evidence/domain1-governance-identity-center-current-state-20260625.md` now distinguishes the documented emergency owner from the currently live management-account admin principal and records that the dedicated break-glass principal exists with MFA plus a management-account emergency permission-set assignment; follow-on cleanup evidence in `docs/evidence/domain1-governance-breakglass-group-membership-cleanup-20260702.md` confirms the emergency user now has no group memberships and retains only the direct `BreakGlassAdmin` management-account path; root MFA for workload account `[redacted-account]` is confirmed in `docs/evidence/domain1-governance-root-mfa-readiness-check-20260702.md`; second Identity Center MFA for `breakglass-principal` is confirmed in `docs/evidence/domain1-governance-breakglass-mfa2-readiness-check-20260703.md`; emergency SMS notification reachability is confirmed in `docs/evidence/domain1-governance-notification-reachability-check-20260703.md`; recovery-code readability is confirmed in `docs/evidence/domain1-governance-recovery-code-readability-check-20260703.md`; light procedural validation is confirmed in `docs/evidence/domain1-governance-breakglass-procedural-validation-20260703.md`; the 2026-07-10 decision keeps the direct emergency assignment unchanged pending a separately approved hardening change; post-use review implementation remains open for any actual emergency use |
 | SCP catalogue drafted | Partial | Accepted SCP catalogue recorded in ADR 0005; example policy files recorded in `docs/policies/scp/`; the first live OU-targeted `DenyLeavingOrganization` attempt, rollback, root policy-type enablement, and successful retry are recorded in `docs/evidence/domain1-governance-deny-leaving-organization-change-note-20260622.md`, `docs/evidence/domain1-governance-enable-scp-root-change-note-20260622.md`, and `docs/evidence/domain1-governance-deny-leaving-organization-attach-success-change-note-20260622.md`; the second live OU-targeted guardrail, `DenyRootUserActions-LakehouseWorkloads`, is recorded in `docs/evidence/domain1-governance-deny-root-user-actions-attach-success-change-note-20260703.md` |
 | CloudTrail organization trail design documented | Verified | Organization trail direction recorded in `docs/adr/0005-aws-organizations-governance-design.md`; detailed log archive/KMS/retention/delete-protection design recorded in `docs/planning/domain-1-cloudtrail-log-archive-design-20260621.md`; earlier baseline evidence is recorded in `docs/evidence/domain1-governance-cloudtrail-log-archive-change-note-20260622.md`; fresh post-account baseline evidence is recorded in `docs/evidence/domain1-governance-cloudtrail-management-sts-prechange-20260624.json`, `docs/evidence/domain1-governance-cloudtrail-service-access-prechange-20260624.json`, `docs/evidence/domain1-governance-cloudtrail-list-prechange-20260624.json`, and the paired security-account prechange files; exact policy examples are recorded in `docs/policies/s3-cloudtrail-log-archive-bucket-policy.example.json`, `docs/policies/kms-cloudtrail-log-archive-key-policy.example.json`, and `docs/policies/s3-cloudtrail-log-archive-encryption.example.json`; live storage evidence is recorded in `docs/evidence/domain1-governance-cloudtrail-log-archive-storage-change-note-20260624.md`; live trusted-access, organization-trail, and first delivered log/digest evidence are now recorded in `docs/evidence/domain1-governance-cloudtrail-organization-trail-change-note-20260624.md` |
-| AWS Config design documented | Partial | Organization aggregation direction recorded in `docs/adr/0005-aws-organizations-governance-design.md`; detailed recorder scope, aggregation, rule, and cost-control design recorded in `docs/planning/domain-1-config-guardduty-design-20260621.md`; fresh baseline evidence is recorded in `docs/evidence/domain1-governance-config-*-prechange-20260624.json`, the follow-on lakehouse prechange evidence is recorded in `docs/evidence/domain1-governance-config-lakehouse-*-prechange-20260625.json`, the follow-on security-account prechange evidence is recorded in `docs/evidence/domain1-governance-config-security-*-prechange-20260625.json`, and the follow-on sandbox prechange evidence is recorded in `docs/evidence/domain1-governance-config-sandbox-*-prechange-20260625.json`; exact storage and role-trust policy examples are recorded in `docs/policies/s3-config-log-archive-bucket-policy.example.json`, `docs/policies/kms-config-log-archive-key-policy.example.json`, `docs/policies/s3-config-log-archive-encryption.example.json`, and `docs/policies/iam-config-organization-aggregator-role-trust-policy.example.json`; live storage evidence is recorded in `docs/evidence/domain1-governance-config-log-archive-storage-change-note-20260624.md`; live trusted access, delegated administration, and organization aggregation were first recorded in `docs/evidence/domain1-governance-config-organization-aggregation-change-note-20260624.md`, then migrated from `Security Log Archive` to `Security Tooling` in `docs/evidence/domain1-governance-config-security-tooling-migration-change-note-20260706.md`; the live management-account recorder rollout is recorded in `docs/evidence/domain1-governance-config-management-recorder-change-note-20260624.md`; the live lakehouse-account recorder rollout is recorded in `docs/evidence/domain1-governance-config-lakehouse-recorder-change-note-20260625.md`; the live security-account recorder rollout is recorded in `docs/evidence/domain1-governance-config-security-recorder-change-note-20260625.md`; Security Tooling recorder onboarding and removal of only `668848431187` from the migrated organization CloudTrail Config rule exclusions are recorded in `docs/evidence/domain1-governance-config-security-tooling-recorder-change-note-20260707.md`; `so-aws-admin` was excluded pending its 2026-07-09 closure; additional Config rules remain open |
-| GuardDuty/Security Hub/OAM concept documented | Partial | Security-service sequencing recorded in `docs/adr/0005-aws-organizations-governance-design.md`; detailed GuardDuty delegated-admin and cost-control design plus Security Hub defer/adopt decision recorded in `docs/planning/domain-1-config-guardduty-design-20260621.md`; `so-aws-admin` decommission and future Security Hub placement in `Security Tooling` are recorded in `docs/planning/domain-1-so-aws-admin-decommission-decision-20260706.md`; GuardDuty delegated-admin planning with no new account and `Security Tooling` as the target delegated administrator is recorded in `docs/planning/domain-1-guardduty-delegated-admin-planning-20260706.md`; fresh GuardDuty live-readiness evidence is recorded in `docs/evidence/domain1-governance-guardduty-live-readiness-20260707.md`; GuardDuty delegated administration and foundational coverage in `eu-west-2` are live via `docs/evidence/domain1-governance-guardduty-delegated-admin-change-note-20260707.md`; OAM vs CloudTrail log archive vs AWS Config aggregator study note recorded in `/Users/[redacted-user]/Kiro-Workspace/aws-sap-c02-governance/SAP-C02_Security_Observability_Comparison.md`; Security Hub and OAM enablement remain open |
-| Cost allocation tags defined | Verified | Common Terraform tags exist; selected Billing Cost Allocation Tags were activated from the Organizations management account on 2026-06-17 |
+| AWS Config design documented | Partial | Organization aggregation direction recorded in `docs/adr/0005-aws-organizations-governance-design.md`; detailed recorder scope, aggregation, rule, and cost-control design recorded in `docs/planning/domain-1-config-guardduty-design-20260621.md`; fresh baseline evidence is recorded in `docs/evidence/domain1-governance-config-*-prechange-20260624.json`, the follow-on lakehouse prechange evidence is recorded in `docs/evidence/domain1-governance-config-lakehouse-*-prechange-20260625.json`, the follow-on security-account prechange evidence is recorded in `docs/evidence/domain1-governance-config-security-*-prechange-20260625.json`, and the follow-on sandbox prechange evidence is recorded in `docs/evidence/domain1-governance-config-sandbox-*-prechange-20260625.json`; exact storage and role-trust policy examples are recorded in `docs/policies/s3-config-log-archive-bucket-policy.example.json`, `docs/policies/kms-config-log-archive-key-policy.example.json`, `docs/policies/s3-config-log-archive-encryption.example.json`, and `docs/policies/iam-config-organization-aggregator-role-trust-policy.example.json`; live storage evidence is recorded in `docs/evidence/domain1-governance-config-log-archive-storage-change-note-20260624.md`; live trusted access, delegated administration, and organization aggregation were first recorded in `docs/evidence/domain1-governance-config-organization-aggregation-change-note-20260624.md`, then migrated from `Security Log Archive` to `Security Tooling` in `docs/evidence/domain1-governance-config-security-tooling-migration-change-note-20260706.md`; the live management-account recorder rollout is recorded in `docs/evidence/domain1-governance-config-management-recorder-change-note-20260624.md`; the live lakehouse-account recorder rollout is recorded in `docs/evidence/domain1-governance-config-lakehouse-recorder-change-note-20260625.md`; the live security-account recorder rollout is recorded in `docs/evidence/domain1-governance-config-security-recorder-change-note-20260625.md`; Security Tooling recorder onboarding and removal of only `[redacted-account]` from the migrated organization CloudTrail Config rule exclusions are recorded in `docs/evidence/domain1-governance-config-security-tooling-recorder-change-note-20260707.md`; `closed-account` was excluded pending its 2026-07-09 closure; additional Config rules remain open |
+| GuardDuty/Security Hub/OAM concept documented | Partial | Security-service sequencing recorded in `docs/adr/0005-aws-organizations-governance-design.md`; detailed GuardDuty delegated-admin and cost-control design plus Security Hub defer/adopt decision recorded in `docs/planning/domain-1-config-guardduty-design-20260621.md`; `closed-account` decommission and future Security Hub placement in `Security Tooling` are recorded in `docs/planning/domain-1-closed-account-decommission-decision-20260706.md`; GuardDuty delegated-admin planning with no new account and `Security Tooling` as the target delegated administrator is recorded in `docs/planning/domain-1-guardduty-delegated-admin-planning-20260706.md`; fresh GuardDuty live-readiness evidence is recorded in `docs/evidence/domain1-governance-guardduty-live-readiness-20260707.md`; GuardDuty delegated administration and foundational coverage in `eu-west-2` are live via `docs/evidence/domain1-governance-guardduty-delegated-admin-change-note-20260707.md`; OAM vs CloudTrail log archive vs AWS Config aggregator study note recorded in `/Users/[redacted-user]/Kiro-Workspace/aws-sap-c02-governance/SAP-C02_Security_Observability_Comparison.md`; Security Hub and OAM enablement remain open |
+| Cost allocation tags defined | Partial | Common Terraform tags exist; selected resource-level Billing Cost Allocation Tags were activated from the Organizations management account on 2026-06-17; on 2026-09-02, matching account-level governance tags were applied to the five active organization accounts to improve future cost allocation coverage, while the closed `closed-account` account was excluded; the corresponding `accountTag/...` cost allocation keys were not yet available for activation immediately after tagging and remain pending AWS Billing propagation; see `docs/evidence/cost-allocation-tag-activation-20260617.md` and `docs/evidence/domain1-governance-account-cost-allocation-tags-20260902.md` |
 | Budget alarms configured | Partial | A live `$1` managed-workflow AWS Budget with notifications is verified; broader workload/account budget design remains open |
 
 ### SCP catalogue
@@ -1592,7 +1600,7 @@ phase plans from drifting apart again.
   evidence:
   `docs/evidence/domain1-governance-lakehouse-workloads-ou-change-note-20260621.md`.
 - [x] Under separate explicit approval, move `lakehouse-workload-account` from root into
-  `ou-gbyf-m6ppfmpq` and record the change boundary, propagation nuance,
+  `[redacted-org-id]` and record the change boundary, propagation nuance,
   rollback, validation, and postchange evidence:
   `docs/evidence/domain1-governance-lakehouse-account-move-change-note-20260622.md`.
 - [x] Draft the first bounded OU-targeted SCP change note for
@@ -1601,10 +1609,10 @@ phase plans from drifting apart again.
   `docs/evidence/domain1-governance-deny-leaving-organization-change-note-20260622.md`.
 - [x] Attempt the first bounded OU-targeted SCP live change and record the
   blocker, error evidence, and rollback cleanup when `AttachPolicy` fails
-  because root `r-gbyf` is not yet ready for SCP attachment:
+  because root `[redacted-org-id]` is not yet ready for SCP attachment:
   `docs/evidence/domain1-governance-deny-leaving-organization-change-note-20260622.md`.
 - [x] Under separate explicit approval, enable `SERVICE_CONTROL_POLICY` for
-  root `r-gbyf`, validate that the root now exposes the enabled policy type,
+  root `[redacted-org-id]`, validate that the root now exposes the enabled policy type,
   and record that prerequisite change:
   `docs/evidence/domain1-governance-enable-scp-root-change-note-20260622.md`.
 - [x] Retry the OU-targeted `DenyLeavingOrganization` attach after root
@@ -1635,11 +1643,11 @@ phase plans from drifting apart again.
   account-creation boundary:
   `docs/evidence/domain1-governance-security-log-archive-account-change-note-20260624.md`.
 - [x] Under separate explicit approval, enable `account.amazonaws.com`
-  trusted access and set the alternate contacts for account `955659429518`:
+  trusted access and set the alternate contacts for account `[redacted-account]`:
   `docs/evidence/domain1-governance-account-management-trusted-access-and-alternate-contacts-change-note-20260624.md`.
 - [x] Under separate explicit approval, move `Security Log Archive`
-  (`955659429518`) from root `r-gbyf` into `Security OU`
-  (`ou-gbyf-mug20ym0`):
+  (`[redacted-account]`) from root `[redacted-org-id]` into `Security OU`
+  (`[redacted-org-id]`):
   `docs/evidence/domain1-governance-security-log-archive-account-move-change-note-20260624.md`.
 - [x] Capture fresh post-account CloudTrail baseline evidence from the
   management account and `Security Log Archive` account, including the current
@@ -1693,7 +1701,7 @@ phase plans from drifting apart again.
   `docs/evidence/domain1-governance-config-log-archive-storage-change-note-20260624.md`.
 - [x] Under explicit approval, enable `config.amazonaws.com` and
   `config-multiaccountsetup.amazonaws.com` trusted access, register
-  `Security Log Archive` (`955659429518`) as delegated administrator for both
+  `Security Log Archive` (`[redacted-account]`) as delegated administrator for both
   service principals, create IAM role
   `aws-config-organization-aggregator-role`, and create aggregator
   `organization-config-aggregator-eu-west-2` in `eu-west-2`, while confirming
@@ -1723,26 +1731,26 @@ phase plans from drifting apart again.
 - [x] Under explicit approval, create the first organization AWS Config managed
   rule from the delegated-admin security account using
   `MULTI_REGION_CLOUD_TRAIL_ENABLED`, capture the sandbox-recorder blocker in
-  `974893866311`, narrow the rule by excluding that sandbox account for now,
+  `[redacted-account]`, narrow the rule by excluding that sandbox account for now,
   resolve the management-account
   `AWSServiceRoleForConfigMultiAccountSetup` blocker, retry the same bounded
   deployment, and record final successful deployment across management,
   lakehouse, and security accounts:
   `docs/evidence/domain1-governance-config-org-cloudtrail-rule-change-note-20260625.md`.
 - [x] Re-check `org-multi-region-cloudtrail-enabled` until management account
-  `349687196588` no longer reports `UPDATE_IN_PROGRESS`, resolve the
+  `[redacted-account]` no longer reports `UPDATE_IN_PROGRESS`, resolve the
   management-account `AWSServiceRoleForConfigMultiAccountSetup` blocker, and
   refresh the evidence:
   `docs/evidence/domain1-governance-config-org-cloudtrail-rule-change-note-20260625.md`.
 - [x] Under explicit approval, extend the central Config archive bucket and
-  Config KMS key policies to include sandbox account `974893866311`, create
+  Config KMS key policies to include sandbox account `[redacted-account]`, create
   the sandbox-account AWS Config service-linked role, recorder, and delivery
   channel in `eu-west-2`, trigger a snapshot delivery into the central archive
   bucket, and confirm successful recorder, delivery-channel, and bucket-object
   evidence without yet changing the current organization rule exclusion:
   `docs/evidence/domain1-governance-config-sandbox-recorder-change-note-20260625.md`.
 - [x] Update `org-multi-region-cloudtrail-enabled` so sandbox account
-  `974893866311` is no longer excluded, then verify successful organization
+  `[redacted-account]` is no longer excluded, then verify successful organization
   rule deployment across management, lakehouse, security, and sandbox:
   `docs/evidence/domain1-governance-config-org-cloudtrail-rule-change-note-20260625.md`.
 - [x] Create the dedicated IAM Identity Center break-glass principal
@@ -1752,7 +1760,7 @@ phase plans from drifting apart again.
 - [x] Under explicit approval, create the dedicated emergency
   `BreakGlassAdmin` permission set with `PT1H` session duration, attach the
   AWS-managed `AdministratorAccess` policy as the first staged implementation,
-  and assign it only to management account `349687196588` for
+  and assign it only to management account `[redacted-account]` for
   `breakglass-principal`:
   `docs/evidence/domain1-governance-breakglass-permission-set-change-note-20260625.md`.
 - [x] Under explicit approval, remove `breakglass-principal` from
@@ -1760,8 +1768,8 @@ phase plans from drifting apart again.
   management-account `AdministratorAccess` path and retains only direct
   `BreakGlassAdmin`:
   `docs/evidence/domain1-governance-breakglass-group-membership-cleanup-20260702.md`.
-- [x] Preserve read-only evidence that the workload account `464975959576` root
-  user has MFA assigned through the `emergency@464975959576` authenticator
+- [x] Preserve read-only evidence that the workload account `[redacted-account]` root
+  user has MFA assigned through the `emergency@[redacted-account]` authenticator
   entry:
   `docs/evidence/domain1-governance-root-mfa-readiness-check-20260702.md`.
 - [x] Preserve console evidence that `breakglass-principal` has a second IAM
@@ -1798,7 +1806,7 @@ phase plans from drifting apart again.
 - [x] Close the non-secret account-boundary decisions for the first
   `Security Tooling` implementation slice: account name, target OU,
   same-session root-to-OU move, alternate-contact deferral, no delegated-admin
-  migration, `Security Log Archive` storage-only role, and `so-aws-admin`
+  migration, `Security Log Archive` storage-only role, and `closed-account`
   current-state acknowledgement. The unique root email was then supplied and
   approved before live account creation:
   `docs/planning/domain-1-security-tooling-account-implementation-boundary-20260704.md`.
@@ -1807,7 +1815,7 @@ phase plans from drifting apart again.
   migrate delegated-admin functions during account creation:
   `docs/evidence/domain1-governance-security-tooling-account-placement-change-note-20260704.md`.
 - [x] Under separate explicit approval, configure `SECURITY`, `OPERATIONS`,
-  and `BILLING` alternate contacts for `Security Tooling` (`668848431187`)
+  and `BILLING` alternate contacts for `Security Tooling` (`[redacted-account]`)
   before security-service migration:
   `docs/evidence/domain1-governance-security-tooling-alt-contacts-change-note-20260706.md`.
 - [x] Record the public-repository evidence redaction gate after the
@@ -1818,52 +1826,52 @@ phase plans from drifting apart again.
   old objects outside this repository's cleaned refs:
   `docs/runbooks/domain-1-governance-live-readiness-runbook.md`.
 - [x] Migrate AWS Config delegated administration and aggregation from
-  `Security Log Archive` (`955659429518`) to `Security Tooling`
-  (`668848431187`) first:
+  `Security Log Archive` (`[redacted-account]`) to `Security Tooling`
+  (`[redacted-account]`) first:
   `docs/evidence/domain1-governance-config-security-tooling-migration-change-note-20260706.md`.
-- [x] Decide recorder scope for `so-aws-admin` (`054394900225`) and
-  `Security Tooling` (`668848431187`) before extending the migrated
+- [x] Decide recorder scope for `closed-account` (`[redacted-account]`) and
+  `Security Tooling` (`[redacted-account]`) before extending the migrated
   organization CloudTrail Config rule to those accounts:
   `docs/planning/domain-1-config-recorder-scope-decision-20260706.md`.
-- [x] Record the `so-aws-admin` (`054394900225`) account-purpose decision:
+- [x] Record the `closed-account` (`[redacted-account]`) account-purpose decision:
   place it on the decommission path, retire it only after read-only dependency
   checks and dependency resolution, and keep future Security Hub in
-  `Security Tooling` (`668848431187`) if adopted:
-  `docs/planning/domain-1-so-aws-admin-decommission-decision-20260706.md`.
+  `Security Tooling` (`[redacted-account]`) if adopted:
+  `docs/planning/domain-1-closed-account-decommission-decision-20260706.md`.
 - [x] Under separate explicit approval, onboard the `Security Tooling`
-  (`668848431187`) AWS Config recorder in `eu-west-2`, then remove only that
+  (`[redacted-account]`) AWS Config recorder in `eu-west-2`, then remove only that
   account from the migrated organization CloudTrail Config rule exclusions;
-  keep `so-aws-admin` excluded on the decommission path:
+  keep `closed-account` excluded on the decommission path:
   `docs/evidence/domain1-governance-config-security-tooling-recorder-change-note-20260707.md`.
-- [x] Collect read-only dependency evidence for `so-aws-admin` retirement
+- [x] Collect read-only dependency evidence for `closed-account` retirement
   readiness, resolve any dependencies, and require separate explicit approval
   before account closure. Initial management-visible evidence is recorded in
-  `docs/evidence/domain1-governance-so-aws-admin-dependency-readiness-20260709.md`;
+  `docs/evidence/domain1-governance-closed-account-dependency-readiness-20260709.md`;
   the existing-profile access check is recorded in
-  `docs/evidence/domain1-governance-so-aws-admin-direct-access-profile-check-20260709.md`;
+  `docs/evidence/domain1-governance-closed-account-direct-access-profile-check-20260709.md`;
   the temporary direct-inventory access plan is recorded in
-  `docs/planning/domain-1-so-aws-admin-direct-inventory-access-plan-20260709.md`.
+  `docs/planning/domain-1-closed-account-direct-inventory-access-plan-20260709.md`.
   Under separate explicit approval, direct read-only inventory was captured and
   the temporary target-account assignment was removed and verified:
-  `docs/evidence/domain1-governance-so-aws-admin-direct-inventory-live-readiness-20260709.md`.
+  `docs/evidence/domain1-governance-closed-account-direct-inventory-live-readiness-20260709.md`.
   Follow-on deletion of the temporary permission set is recorded in
-  `docs/evidence/domain1-governance-so-aws-admin-permission-set-cleanup-20260709.md`.
+  `docs/evidence/domain1-governance-closed-account-permission-set-cleanup-20260709.md`.
   Under separate explicit approval, the account was closed on 2026-07-09 after
   a fresh pre-close check returned zero blockers; post-close Organizations
   evidence reports `Status: SUSPENDED` and `State: CLOSED`:
-  `docs/evidence/domain1-governance-so-aws-admin-account-closure-20260709.md`
+  `docs/evidence/domain1-governance-closed-account-account-closure-20260709.md`
   and
-  `docs/evidence/domain1-governance-so-aws-admin-account-closure-postclose-status-20260709.json`.
+  `docs/evidence/domain1-governance-closed-account-account-closure-postclose-status-20260709.json`.
 - [x] Record GuardDuty delegated-admin planning with no new account and
-  `Security Tooling` (`668848431187`) as the target delegated administrator:
+  `Security Tooling` (`[redacted-account]`) as the target delegated administrator:
   `docs/planning/domain-1-guardduty-delegated-admin-planning-20260706.md`.
 - [x] Under separate explicit approval, collect fresh GuardDuty prechange and
   live-readiness evidence without enabling GuardDuty or configuring delegated
   administration:
   `docs/evidence/domain1-governance-guardduty-live-readiness-20260707.md`.
 - [x] Under separate explicit approval, configure GuardDuty delegated
-  administration in `Security Tooling` (`668848431187`) for `eu-west-2`, enable
-  foundational coverage for approved active accounts, keep `so-aws-admin`
+  administration in `Security Tooling` (`[redacted-account]`) for `eu-west-2`, enable
+  foundational coverage for approved active accounts, keep `closed-account`
   excluded, and leave optional protection plans disabled:
   `docs/evidence/domain1-governance-guardduty-delegated-admin-change-note-20260707.md`.
 - [x] Capture the first read-only GuardDuty usage/cost observation before
