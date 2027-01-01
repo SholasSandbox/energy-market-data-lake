@@ -1,0 +1,8 @@
+trade,product,hub,currency,commodity,winter_1,winter_2,summer,strike,party,link,side
+W,wind,GB,GBP,power,3,3,2,60,SIM-WIND,,1
+D,baseload,DE,EUR,power,2,2,2,55,SIM-BASE,,1
+V,virtual,DE,EUR,power,1,2,1,60,SIM-EU-FC,,1
+G,indexed,NBP,GBP,gas,100,80,30,1,SIM-GB-GAS,,1
+N,swap,NBP,GBP,gas,60,50,20,30,SIM-US-SD,G,1
+F,fixed,TTF,EUR,gas,50,40,20,35,SIM-NL-GAS,,1
+T,swap,TTF,EUR,gas,25,20,10,35,SIM-EU-FC,F,-1
