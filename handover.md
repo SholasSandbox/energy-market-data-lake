@@ -1,9 +1,22 @@
 # Energy Market Data Lakehouse Handover
 
-**Updated:** 2026-12-28<br>
+**Updated:** 2027-01-01<br>
 **Controlling plan:** `docs/planning/sap-c02-readiness-tracker.md`<br>
 **Transition:** Weekly Small4 migration closed with expenditure reconciliation pending.<br>
 **Production:** Scheduled refresh verified and publication repair accepted on both hosts.
+
+## 1 January 2027 — exam preparation closed and local migration demo
+
+The [exam archive](docs/exam-prep/README.md) records the August pass.
+There is no remaining study action. Domain 3 recovery and Domain 4
+migration evidence continue in the [local demonstration](docs/posttrade/README.md).
+Its 47 local tests and isolated dashboard checks cover synthetic inputs.
+See [reporting limitations](docs/posttrade/reporting.md) before reuse.
+
+The ENTSO-E checks are local changes. Live recovery, gas data permission
+and the weekly expenditure review remain separate. Review the feature
+branch before merging. A dashboard merge to main can trigger publication.
+No production deployment is included in this closeout.
 
 ## 28 December 2026 — weekly Small4 technical migration closed
 

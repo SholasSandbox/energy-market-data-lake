@@ -1,0 +1,31 @@
+{
+  "status": "paused_for_hostname_decision",
+  "tracker_mapping": "Lakehouse endpoint naming, DNS and TLS governance",
+  "requested_name": "analytics.mixidility.com",
+  "recommendation": "energy.mixidility.com",
+  "completed": [
+    "Verified authoritative existing Route53 zone",
+    "Verified analytics hostname unused",
+    "Requested exact-name non-exportable ACM certificate in us-east-1",
+    "Created ACM DNS-validation CNAME in existing zone"
+  ],
+  "certificate_arn": "[redacted-certificate]",
+  "validation_record": {
+    "Name": "[redacted-name]",
+    "Type": "CNAME",
+    "TTL": 300,
+    "ResourceRecords": [
+      {
+        "Value": "[redacted-target]"
+      }
+    ]
+  },
+  "not_changed": [
+    "CloudFront aliases/certificate",
+    "Analytics application DNS A/AAAA alias records",
+    "Dashboard content"
+  ],
+  "next": "Owner hostname choice, then complete certificate/CloudFront/DNS; scheduled observation/spend/commit remain pending",
+  "cleanup": "If another name selected, remove only this task-created unused analytics certificate/validation record after verifying no association; do not remove unrelated records",
+  "resolution": "Superseded by owner-approved energy.mixidility.com; unused analytics certificate/validation CNAME cleaned up. See dashboard-energy-domain-20261222.json."
+}

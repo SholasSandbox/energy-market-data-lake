@@ -16,8 +16,8 @@ account:
 
 ```json
 {
-  "Account": "349687196588",
-  "Arn": "arn:aws:sts::349687196588:assumed-role/AWSReservedSSO_AdministratorAccess_be84055d6f72e1b2/org-admin-principal"
+  "Account": "[redacted-account]",
+  "Arn": "[redacted-role-session]"
 }
 ```
 
@@ -25,9 +25,9 @@ The organization contained these active accounts:
 
 | Account ID | Name | Role in current governance model |
 |---|---|---|
-| `349687196588` | `management-account-alias` | AWS Organizations management account |
-| `464975959576` | `lakehouse-workload-account` | Energy Data Lakehouse workload/member account |
-| `974893866311` | `containers-lab.com` | Container labs member account |
+| `[redacted-account]` | `management-account-alias` | AWS Organizations management account |
+| `[redacted-account]` | `lakehouse-workload-account` | Energy Data Lakehouse workload/member account |
+| `[redacted-account]` | `containers-lab.com` | Container labs member account |
 
 This confirms the Energy Data Lakehouse account is a member account and that
 Billing Cost Allocation Tag activation must be administered from the management
@@ -108,3 +108,12 @@ that was previously blocked from the workload account.
 Cost Explorer and billing reports may still have normal reporting latency after
 activation, so later cost analysis should verify when the activated dimensions
 appear in reports.
+
+## Follow-On Account Tags
+
+On 2026-09-02, the same approved low-cardinality keys were applied as AWS
+Organizations account tags to the five active accounts to improve future cost
+allocation coverage for untaggable account-level costs. The corresponding
+`accountTag/...` cost allocation keys were not yet visible for activation
+immediately after tagging and remain a propagation follow-up:
+`docs/evidence/domain1-governance-account-cost-allocation-tags-20260902.md`.

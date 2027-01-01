@@ -30,6 +30,11 @@ jobs:
       - name: Run Python unit tests
         run: python -m unittest discover -s tests -p 'test_*.py' -v
 
+      - name: Check offline post-trade scenarios
+        run: |
+          python -m pip install pytest==9.2.0
+          python -m pytest -q tests/posttrade
+
       - name: Check lakehouse IAM policy boundaries
         run: python scripts/check_lakehouse_iam_policies.py
 

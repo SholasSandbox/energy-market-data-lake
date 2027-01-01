@@ -1,0 +1,98 @@
+%% Implemented-and-deployed-only interview view.
+%% Evidence: docs/evidence/phase17au-managed-workflow-scheduled-observation-20260612.md
+%% Evidence: docs/evidence/ai-orchestration-managed-timeout-fix-20260901.md
+%% Implementation: infra/terraform/lakehouse/stepfunctions.tf
+%% Implementation: lambda/news_ai_orchestration.py
+%% Proposed P1/P2/P3 retrieval and analyst-answer components are intentionally absent.
+%%{init: {"theme":"base","flowchart":{"curve":"basis","htmlLabels":true,"nodeSpacing":30,"rankSpacing":38},"themeVariables":{"fontFamily":"Inter, ui-sans-serif, system-ui, sans-serif","fontSize":"16px","lineColor":"#52606d","primaryTextColor":"#102a43","clusterBkg":"#f8fafc","clusterBorder":"#9fb3c8"}}}%%
+flowchart TB
+    VERIFIED["<b>IMPLEMENTED + DEPLOYED ONLY</b><br/>AWS eu-west-2 · latest verified run 1 Sep 2026"]
+
+    subgraph AWS["Deployed AI orchestration layer"]
+        direction TB
+
+        subgraph CONTROL["1 · Trigger and workflow control"]
+            direction LR
+            EVENT["Amazon EventBridge<br/><b>ENABLED</b> · daily 07:30 UTC"]
+            SFN["AWS Step Functions<br/><b>energy-market-ai-insight-orchestration</b>"]
+            INIT["Lambda · InitializeRun<br/>traceable run_id + S3 pointers"]
+            EVENT -->|StartExecution| SFN -->|Task 1| INIT
+        end
+
+        subgraph PREP["2 · Contracted input preparation · Lambda tasks"]
+            direction LR
+            INPUT["Private S3 input<br/>dashboard/dashboard-data.json"]
+            ENERGY["Task 2 · ExportEnergyInput<br/>validate energy_input_v1<br/>write run-scoped S3 artifact"]
+            NEWS["Task 3 · IngestNewsSummary<br/>fetch RSS · validate news_summary_v1<br/>write run-scoped S3 artifact"]
+            BUNDLE["Task 4 · CreateAiInputBundle<br/>validate ai_input_bundle_v1<br/>write run-scoped S3 artifact"]
+            INPUT -->|read| ENERGY -->|next task| NEWS -->|next task| BUNDLE
+        end
+
+        subgraph INFERENCE["3 · Managed inference boundary · Lambda task"]
+            direction LR
+            ADAPTER["Task 5 · MergeAiInsightManaged<br/>constrained prompt + provider adapter"]
+            BEDROCK["Amazon Bedrock Runtime<br/><b>Mistral</b> InvokeModel"]
+            NORMALIZE["Reference-field allowlist<br/>remove unapproved metadata"]
+            GATE{"Strict ai_insight_v1<br/>schema gate"}
+            INSIGHT["Private S3<br/>validated ai_insight artifact"]
+            ADAPTER -->|5s connect · 60s read · 1 attempt| BEDROCK
+            BEDROCK -->|candidate JSON| NORMALIZE --> GATE
+            GATE -->|pass| INSIGHT
+        end
+
+        subgraph DELIVERY["4 · Validated public delivery"]
+            direction LR
+            PUBLISH["Task 6 · PublishDashboardSnapshot<br/>build + validate dashboard_snapshot_v1"]
+            SNAPSHOTS["Dashboard S3 bucket<br/>latest + immutable snapshot"]
+            CLOUDFRONT["Amazon CloudFront + OAC<br/>private-origin delivery"]
+            DASHBOARD["React energy dashboard<br/>public-safe insight"]
+            PUBLISH -->|valid snapshot only| SNAPSHOTS --> CLOUDFRONT --> DASHBOARD
+        end
+
+        subgraph FAILSAFE["Fail-closed operating path"]
+            direction LR
+            FAILED["Any Lambda task error after init<br/>write private S3 failed/ record + re-raise"]
+            CATCH["Step Functions States.ALL catch<br/>WorkflowFailed"]
+            SNS["Amazon SNS<br/>confirmed failure notification"]
+            STOP["Execution fails<br/>last-known-good snapshot remains"]
+            FAILED -->|re-raise| CATCH --> SNS --> STOP
+        end
+
+        subgraph OPERATIONS["Deployed operational guardrails"]
+            direction LR
+            OBSERVE["CloudWatch Lambda logs<br/>Step Functions history + metrics"]
+            BUDGET["AWS Budget<br/>USD 1 monthly service basket"]
+            IAM["Least-privilege IAM<br/>EventBridge: StartExecution only<br/>Workflow: Lambda + SNS only<br/>Lambda: S3 + Logs + one Bedrock model"]
+            OBSERVE ~~~ BUDGET ~~~ IAM
+        end
+
+        INIT -->|next task| ENERGY
+        BUNDLE -->|validated bundle| ADAPTER
+        INSIGHT -->|validated insight| PUBLISH
+
+        SFN -. "States.ALL task catch" .-> CATCH
+        ADAPTER -. "timeout or response error" .-> FAILED
+        GATE -. "reject" .-> FAILED
+        DASHBOARD ~~~ FAILED
+        STOP ~~~ OBSERVE
+    end
+
+    VERIFIED --> EVENT
+
+    classDef verified fill:#102a43,stroke:#102a43,color:#ffffff,stroke-width:2px;
+    classDef control fill:#e8f1fb,stroke:#1769aa,color:#102a43,stroke-width:2px;
+    classDef task fill:#eef2ff,stroke:#4c51bf,color:#2d3748,stroke-width:1.7px;
+    classDef ai fill:#f3e8ff,stroke:#805ad5,color:#322659,stroke-width:2px;
+    classDef storage fill:#e6fffa,stroke:#2c7a7b,color:#234e52,stroke-width:1.7px;
+    classDef publish fill:#e6f6ed,stroke:#2f855a,color:#1c4532,stroke-width:2px;
+    classDef failure fill:#fff5f5,stroke:#c53030,color:#742a2a,stroke-width:1.7px;
+    classDef guardrail fill:#fff8e1,stroke:#b7791f,color:#5f370e,stroke-width:1.7px;
+
+    class VERIFIED verified;
+    class EVENT,SFN control;
+    class INIT,ENERGY,NEWS,BUNDLE,PUBLISH task;
+    class ADAPTER,BEDROCK,NORMALIZE,GATE ai;
+    class INPUT,INSIGHT storage;
+    class SNAPSHOTS,CLOUDFRONT,DASHBOARD publish;
+    class FAILED,CATCH,SNS,STOP failure;
+    class OBSERVE,BUDGET,IAM guardrail;

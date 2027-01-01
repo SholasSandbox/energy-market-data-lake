@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-25",
+  "status": "read_only_diagnosis_complete_restoration_pending",
+  "tracker_mapping": "Existing Lakehouse gas-data availability and publication reliability; no new AI scope or P3 advancement",
+  "hosted_dashboard": "https://energy.mixidility.com/",
+  "verified": {
+    "hosted_gas_latest_date": "2026-08-21",
+    "hosted_gas_point_count": 4,
+    "hosted_gas_completeness_label": "0/4",
+    "weekly_public_data": "Power profile/trends routes only; gas remains in historical dashboard-data.json",
+    "raw_date_checked": "2026-12-21",
+    "raw_pairs_present": [
+      "BE-TSO-0001ITP-00061entry",
+      "CZ-TSO-0001ITP-00537entry",
+      "BE-TSO-0001ITP-00555exit"
+    ],
+    "raw_pairs_absent": [
+      "BE-TSO-0001ITP-00115exit"
+    ],
+    "present_count_is_not_validated_completeness": true,
+    "source_fields": [
+      "Physical Flow",
+      "Allocation"
+    ],
+    "source_unit": "kWh/d",
+    "status_examples": {
+      "Zeebrugge IZT": "Confirmed",
+      "VIP Brandov": "Provisional",
+      "VIP BENE": "Confirmed"
+    },
+    "gas_price_feed_present": false,
+    "api_probe": "One bounded public Zeebrugge Physical Flow query matched stored21December value77,639,595 kWh/d. API reports meta.count1/meta.total2 with one row; pagination/completeness semantics need resolution.",
+    "gas_day": "Source interval06:00CET to next06:00CET despite requested timeZone=WET; do not silently align to power calendar days."
+  },
+  "root_cause_scope": "Current frontend gas uses stale historical dashboard payload; weekly publication added power-only datasets. Some newer raw gas exists but one configured point pair is absent. Curated ETL freshness not yet established.",
+  "restoration_scope": [
+    "Dedicated Gas\u2014Flows and Allocations view, explicit GWh/d units and source gas day",
+    "Point-level physical-flow/allocation comparison with entry/exit direction and provisional status",
+    "Fix or explicitly retain unavailable fourth point; validate selection and API pagination before coverage claims",
+    "Inspect retained multi-day coverage before adding gas trend lines or seven-day averages",
+    "Do not sum connected entry/exit points into regional supply; avoid double counting",
+    "Allocation is not final-consumer demand; gas prices and gas-power correlations unavailable without their own evidence",
+    "Keep existing power route and28December observation/spend/commit gates unchanged"
+  ],
+  "changes_this_check": "No AWS resources modified, no ingestion/Glue/model execution, no UI deployment. Only repository diagnosis/plan/handover documentation added.",
+  "governance": "A new gas deployment or refresh needs an explicit current-task request under AGENTS.md AWS safety rule."
+}

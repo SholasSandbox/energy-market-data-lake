@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-25",
+  "status": "investigation_complete",
+  "scope": "Read-only investigation of missing gas prices; no remediation deployment requested or performed",
+  "root_cause": "The currently deployed pipeline has no gas-price source integration. It collects ENTSOG Physical Flow and Allocation only; downstream gas schemas/queries have no price field.",
+  "live_evidence": {
+    "function": "energy-market-elexon-ingest",
+    "code_sha256": "O+87gZ8+OMKKUwvzsXhA2sCVrAbDOwymkLU7MYS/Goc=",
+    "handler": "ingest_elexon.lambda_handler",
+    "deployed_entsog_calls": [
+      "operationaldatas / Physical Flow",
+      "operationaldatas / Allocation"
+    ],
+    "configured_gas_price_provider_environment_names": [],
+    "raw_source_prefixes": [
+      "raw/source=elexon/",
+      "raw/source=entsog/"
+    ],
+    "raw_source_listing_truncated": false,
+    "entsog_dataset_prefixes": [
+      "raw/source=entsog/dataset=gas_demand/",
+      "raw/source=entsog/dataset=gas_flow/"
+    ],
+    "gas_catalog_table": "curated_dataset_gas",
+    "gas_catalog_columns": [
+      "source",
+      "point_direction",
+      "operator_key",
+      "operator_label",
+      "point_key",
+      "point_label",
+      "direction_key",
+      "period_type",
+      "period_from_utc",
+      "period_to_utc",
+      "flow_kwh_d",
+      "demand_kwh_d",
+      "unit",
+      "indicator",
+      "is_na",
+      "last_update_time_utc",
+      "item_remarks",
+      "general_remarks"
+    ],
+    "gas_price_column_present": false
+  },
+  "repository_trace": [
+    {
+      "file": "lambda/ingest_elexon.py",
+      "line": 189,
+      "finding": "Only gas Physical Flow/Allocation requests and gas_flow/gas_demand writes."
+    },
+    {
+      "file": "glue/etl_raw_to_parquet.py",
+      "line": 90,
+      "finding": "GAS_SCHEMA contains flow and allocation-derived demand fields; no currency price field."
+    },
+    {
+      "file": "glue/etl_raw_to_parquet.py",
+      "line": 466,
+      "finding": "Gas ETL unions only gas_flow and gas_demand."
+    },
+    {
+      "file": "scripts/generate_dashboard.py",
+      "line": 1807,
+      "finding": "Gas query sums flow_kwh_d/demand_kwh_d and row counts; no gas price query."
+    },
+    {
+      "file": "schemas/energy_input_v1.schema.json",
+      "line": 36,
+      "finding": "Price fields are current electricity system/day-ahead fields; no dedicated gas benchmark/instrument/unit contract. additionalProperties=false."
+    },
+    {
+      "file": "README.md",
+      "line": 285,
+      "finding": "Documented gas scope is physical flows and allocation proxy, not prices."
+    }
+  ],
+  "important_distinctions": [
+    "Existing electricity price data originates from Elexon; it is not gas pricing.",
+    "An ENTSO-E token issue concerns electricity ingestion; it is not the cause of this absent gas-price integration.",
+    "Missing/stale gas flow/allocation records are a separate availability/publication issue; repairing them will not produce gas prices.",
+    "No general claim made that ENTSOG has no price-related products: diagnosis is scoped to configured operationaldata indicators and this application."
+  ],
+  "required_next_scope": [
+    "Choose gas market hub,price product,observation frequency and permitted source: price contract must distinguish balancing/spot/futures/retail.",
+    "Confirm data access,display/reuse rights,cost within existing GBP5/month ceiling and retrieval latency.",
+    "Implement distinct gas-price ingestion/raw provenance and curated/public schema with commodity,hub,instrument,delivery period,currency/unit,observation time and source.",
+    "Publish/test a separate gas-price chart and moving average only from sufficient complete observations; never use allocation or electricity price as substitute."
+  ],
+  "tracker_mapping": "Existing Lakehouse case-study data-contract and operational reliability investigation; SAP-C02 Domain3 continuous improvement; P3 unchanged",
+  "external_docs_note": "Attempted to open the official ENTSOG API manual but web access failed; root cause is supported by deployed-code/configuration, S3 metadata and Glue schema checks, not inferred from inaccessible docs.",
+  "aws_actions": "GetFunction/GetFunctionConfiguration, signed deployed ZIP read, S3 prefix listings, Glue table metadata only. No Lambda invocation, jobs, inference, infrastructure modifications or secret values retrieved.",
+  "git": "Evidence/handover additions only; no implementation changes,commit,push or removal of unrelated work.",
+  "next": "Gas-price source/contract selection requires a short scoped plan; separate28December scheduled migration observation/spend/commit remains pending."
+}

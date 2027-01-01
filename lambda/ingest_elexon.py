@@ -2,7 +2,11 @@
 Lambda ingestion for Elexon Insights Solution (UK electricity).
 Writes raw JSON to S3 in partition-friendly paths.
 """
+import logging
+import math
 import os
+import urllib.error
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 import urllib.parse
@@ -24,7 +28,7 @@ SYSTEM_PRICES_ENDPOINT = f"{ELEXON_BASE_URL}/balancing/settlement/system-prices"
 
 # ENTSO-E (EU electricity) - requires security token
 ENTSOE_BASE_URL = os.environ.get("ENTSOE_BASE_URL", "https://web-api.tp.entsoe.eu/api")
-ENTSOE_TOKEN = os.environ.get("ENTSOE_TOKEN")
+ENTSOE_TOKEN = os.environ.get("ENTSOE_TOKEN", "").strip()
 
 # ENTSOG (EU gas) - public API
 ENTSOG_BASE_URL = os.environ.get("ENTSOG_BASE_URL", "https://transparency.entsog.eu/api/v1")
@@ -60,6 +64,64 @@ def entsog_query(endpoint: str, params: dict) -> bytes:
     base = f"{ENTSOG_BASE_URL}/{endpoint}"
     url = build_query_url(base, params)
     return fetch_url(url)
+
+
+def _warn_entsoe(warnings, message):
+    warnings.append(message)
+    logging.warning("%s", message)
+
+
+def _validate_entsoe(payload, field):
+    # A successful HTTP response can still be an acknowledgement with no data.
+    root = ET.fromstring(payload)
+    for period in root.findall(".//{*}TimeSeries/{*}Period"):
+        if not (period.findtext("{*}timeInterval/{*}start") and period.findtext("{*}resolution")):
+            continue
+        for point in period.findall("{*}Point"):
+            try:
+                if int(point.findtext("{*}position", "")) > 0 and math.isfinite(
+                    float(point.findtext("{*}" + field, ""))
+                ):
+                    return
+            except ValueError:
+                continue
+    raise ValueError("No usable ENTSO-E points")
+
+
+def _ingest_entsoe(s3, dates, zones, keys, warnings):
+    for zone in dict.fromkeys(zones):
+        eic = ENTSOE_ZONE_MAP.get(zone)
+        if not eic:
+            _warn_entsoe(warnings, f"ENTSO-E unsupported zone: {zone}")
+            continue
+        requests = (
+            ("actual_load", "quantity", {
+                "documentType": "A65", "processType": "A16", "outBiddingZone_Domain": eic,
+            }),
+            ("day_ahead_prices", "price.amount", {
+                "documentType": "A44", "in_Domain": eic, "out_Domain": eic,
+            }),
+        )
+        for day in dates:
+            for dataset, field, params in requests:
+                label = f"ENTSO-E {zone} {day} {dataset}"
+                try:
+                    payload = entsoe_query({
+                        **params,
+                        "periodStart": day.strftime("%Y%m%d0000"),
+                        "periodEnd": (day + timedelta(days=1)).strftime("%Y%m%d0000"),
+                    })
+                    _validate_entsoe(payload, field)
+                    key = f"raw/source=entsoe/dataset={dataset}/zone={zone.lower()}/date={day}/payload.xml"
+                    s3.put_object(Bucket=S3_BUCKET, Key=key, Body=payload)
+                    keys.append(key)
+                except urllib.error.HTTPError as exc:
+                    _warn_entsoe(warnings, f"{label}: HTTP {exc.code}")
+                    if exc.code in (401, 403, 429):
+                        return
+                except Exception as exc:
+                    # Exception text may contain the token-bearing request URL.
+                    _warn_entsoe(warnings, f"{label}: {type(exc).__name__}")
 
 
 def handler(event, context):
@@ -119,53 +181,10 @@ def handler(event, context):
     # ENTSO-E ingestion (EU electricity) - actual load + day-ahead prices
     entsoe_zones = os.environ.get("ENTSOE_ZONES", "GB,FR,DE,NL").split(",")
     entsoe_zones = [z.strip().upper() for z in entsoe_zones if z.strip()]
-    if ENTSOE_TOKEN and entsoe_zones:
-        try:
-            for day in dates:
-                date_str = day.strftime("%Y-%m-%d")
-                period_start = day.strftime("%Y%m%d0000")
-                period_end = (day + timedelta(days=1)).strftime("%Y%m%d0000")
-
-                for zone in entsoe_zones:
-                    eic = ENTSOE_ZONE_MAP.get(zone)
-                    if not eic:
-                        continue
-
-                    # Actual load (A65) - realised (A16)
-                    load_payload = entsoe_query(
-                        {
-                            "documentType": "A65",
-                            "processType": "A16",
-                            "outBiddingZone_Domain": eic,
-                            "periodStart": period_start,
-                            "periodEnd": period_end,
-                        }
-                    )
-                    load_key = (
-                        f"raw/source=entsoe/dataset=actual_load/zone={zone.lower()}/"
-                        f"date={date_str}/payload.xml"
-                    )
-                    s3.put_object(Bucket=S3_BUCKET, Key=load_key, Body=load_payload)
-                    s3_keys.append(load_key)
-
-                    # Day-ahead prices (A44) - same in/out domain
-                    price_payload = entsoe_query(
-                        {
-                            "documentType": "A44",
-                            "in_Domain": eic,
-                            "out_Domain": eic,
-                            "periodStart": period_start,
-                            "periodEnd": period_end,
-                        }
-                    )
-                    price_key = (
-                        f"raw/source=entsoe/dataset=day_ahead_prices/zone={zone.lower()}/"
-                        f"date={date_str}/payload.xml"
-                    )
-                    s3.put_object(Bucket=S3_BUCKET, Key=price_key, Body=price_payload)
-                    s3_keys.append(price_key)
-        except Exception as exc:
-            warnings.append(f"ENTSO-E ingestion skipped due to error: {exc}")
+    if entsoe_zones and not ENTSOE_TOKEN:
+        _warn_entsoe(warnings, "ENTSO-E skipped: ENTSOE_TOKEN is missing or blank")
+    elif entsoe_zones:
+        _ingest_entsoe(s3, dates, entsoe_zones, s3_keys, warnings)
 
     # ENTSOG ingestion (EU gas) - flows + demand proxies
     entsog_point_dirs = os.environ.get("ENTSOG_POINT_DIRECTIONS", "")

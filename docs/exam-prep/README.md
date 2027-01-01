@@ -2,7 +2,10 @@
 
 <!-- markdownlint-disable MD013 MD060 -->
 
-**Last revised:** 2026-08-30
+**Closed after the 29 August 2026 pass.** Reviewed on 1 January 2027.
+This archive retains practice evidence and revision material. Earlier
+schedules and recommendations are historical. There are no outstanding
+study, booking or retest actions. See the [readiness tracker](../planning/sap-c02-readiness-tracker.md).
 
 ## Start Here
 
@@ -49,8 +52,7 @@ was frozen on 2026-08-23 and independently scored **44/45 (97.8%)** in 55 of
 3/3 uncertain. The [answer-bearing review](sap-c02-final-freshness-assessment-45q-review-20260823.md)
 records one confident recurrence on the conventional PrivateLink NLB frontend;
 the S3 re-encryption boundary transferred at 4/4. SAP-C02 preparation has now
-stopped. The current priority is the AWS Solutions Architect assessment and
-final interview on 2026-09-14.
+stopped. The subsequent interview preparation was a separate workstream.
 
 The [AWS Skill Builder SAP-C02 assessment review](aws-skill-builder-sap-c02-assessment-review-20260809.md)
 records official-practice attempt 2 as a pass at 775 against a 750 threshold.
@@ -118,11 +120,7 @@ was completed closed-book on 2026-07-27 and scored **12/12 in 16 minutes**:
 5/5 single-response and 7/7 exact-match multiple-response. Questions 2 and 4
 were marked uncertain and both were correct. The
 [answer-bearing assessment](sap-c02-resilience-dr-spaced-retest-review-20260727.md)
-records the source-verified key and evidence boundary. Following the
-2026-07-23 baseline, the learner plans two independent
-75-question simulated exams per week over four weeks, ahead of the formal
-readiness and booking review on Monday, 2026-09-07. The target is to attempt
-SAP-C02 no later than 2026-09-30.
+records the source-verified key and evidence boundary. The August pass superseded the original September booking and exam targets.
 
 The
 [30-question timed mixed diagnostic](sap-c02-mixed-diagnostic-30q-20260720.md)
@@ -179,8 +177,8 @@ retest.
 | Backup/restore, pilot light, warm standby, active/active | [Resilience and DR lesson](revision-notes/targeted-lessons/aws-resilience-dr-sap-c02-key-lessons-20260718.md) | [Fresh isolated spaced retest](sap-c02-resilience-dr-spaced-retest-12q-20260726.md) completed 12/12 in 16 minutes; [assessment](sap-c02-resilience-dr-spaced-retest-review-20260727.md) records exact-match evidence |
 | Lakehouse recovery boundary | [Lakehouse recovery mapping](../planning/domain-2-lakehouse-recovery-mapping-20260719.md) | [Source-backed scenario review](resilience-dr-scenario-drill-review-20260719.md) and [focused submission](resilience-dr-scenario-drill-submission-20260720.md); no live recovery claim |
 | DynamoDB data modelling, indexes, consistency, hot keys, global tables and DAX | [Non-relational databases key lesson](revision-notes/targeted-lessons/aws-non-relational-databases-sap-c02-key-lessons-20260724.md) and [hidden-gap model review](sap-c02-hidden-gap-model-review-20260725.md) | [Frozen 15/18 diagnostic](sap-c02-non-relational-databases-diagnostic-18q-20260724.md), [diagnostic review](sap-c02-non-relational-databases-diagnostic-review-20260725.md), [6/6 spaced retest](sap-c02-non-relational-databases-spaced-retest-6q-20260728.md), and [retest review](sap-c02-non-relational-databases-spaced-retest-review-20260728.md) |
-| ElastiCache Valkey/Redis OSS versus Memcached | [Non-relational databases key lesson](revision-notes/targeted-lessons/aws-non-relational-databases-sap-c02-key-lessons-20260724.md) | Diagnostic questions 11–13 passed 3/3; continue transfer testing in independent mocks |
-| DocumentDB, Keyspaces, Neptune, Timestream and OpenSearch contrast | [Non-relational databases key lesson](revision-notes/targeted-lessons/aws-non-relational-databases-sap-c02-key-lessons-20260724.md) | Diagnostic questions 14–18 scored 4/5; [review question 17](sap-c02-non-relational-databases-diagnostic-review-20260725.md#17---time-series-selection) and complete the spaced retest |
+| ElastiCache Valkey/Redis OSS versus Memcached | [Non-relational databases key lesson](revision-notes/targeted-lessons/aws-non-relational-databases-sap-c02-key-lessons-20260724.md) | Diagnostic questions 11–13 passed 3/3; retained as historical evidence |
+| DocumentDB, Keyspaces, Neptune, Timestream and OpenSearch contrast | [Non-relational databases key lesson](revision-notes/targeted-lessons/aws-non-relational-databases-sap-c02-key-lessons-20260724.md) | Diagnostic questions 14–18 scored 4/5; [review question 17](sap-c02-non-relational-databases-diagnostic-review-20260725.md#17---time-series-selection) and the completed [6/6 retest](sap-c02-non-relational-databases-spaced-retest-review-20260728.md) |
 | Migration rehost decision and Kinesis versus SQS FIFO | [Wrong-answer log](wrong-answers.md) during remediation only | [Review Cycle 2 evidence](wrong-answer-review-cycle-2-blind-attempt-20260715.md#final-assessment) records corrected final answers and initial gaps |
 | Region-SCP exceptions, Direct Connect BGP, ARC DNS behaviour, DynamoDB global-table reads, EBS performance, and migration discovery | [Gemini Flash weak-area review](sap-c02-gemini-flash-weak-area-review-20260728.md) | Source-backed audit of six supplied assessment extracts; no aggregate score or retest evidence inferred |
 | Application Discovery Service, MGN, DataSync, and Migration Hub | [Migration discovery, rehost, transfer, and tracking lesson](revision-notes/targeted-lessons/aws-migration-discovery-transfer-tracking-sap-c02-key-lessons-20260728.md) | Source-backed Domain 4 lesson; introduces the MGN staging and test-to-cutover lifecycle, corrects the VMware-module versus network-module boundary, and compares migration roles |

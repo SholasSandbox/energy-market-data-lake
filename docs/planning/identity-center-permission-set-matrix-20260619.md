@@ -40,7 +40,7 @@ Related design:
 | Permission set | Persona | Target account | Access level | Intended scope | Not allowed |
 | --- | --- | --- | --- | --- | --- |
 | `OrganizationAdmin` | Organization administrator | `management-account-alias` | High privilege | Organizations, OU placement, SCP management, delegated-admin setup. | Lakehouse runtime work, routine data operations, dashboard changes. |
-| `BillingAdmin` | Cost/governance operator | `management-account-alias` | Billing administration | Billing views, budgets, cost allocation tags, Cost Explorer. | Organizations account movement, SCP changes, workload administration. |
+| `BillingAdmin` | Cost/governance operator | `management-account-alias` | Billing administration | Billing views, budget review, cost allocation tag review, Cost Explorer. | Organizations account movement, SCP changes, workload administration, Security Tooling administration, budget writes without separate approval. |
 | `SecurityAudit` | Security reviewer | Management, workload, sandbox, future security account | Read-only | IAM, CloudTrail, Config, GuardDuty, Security Hub, S3 posture, logs, and evidence review. | Mutating resources, disabling controls, changing policies. |
 | `AdministratorAccess` | Former Security Tooling migration fallback | No active Security Tooling assignment | Full account administrator when assigned | Historical stage-1 fallback only; not a routine Security Tooling entitlement. | Routine Security Tooling use, other accounts, or control-plane work. |
 | `SecurityToolingAdmin` | Security Tooling administrator | `Security Tooling` only | Least-privilege delegated-security operator | Existing Config aggregation/recording and GuardDuty organization/member operations in `eu-west-2`. | Control-plane delegation, IAM lifecycle, security-baseline teardown, archive storage, other accounts/Regions. |
@@ -64,6 +64,18 @@ Use billing and cost-management permissions in the management account. The
 candidate scope includes Budgets, Cost Explorer, Cost Allocation Tags, and
 billing console visibility. It should not include Organizations account
 movement or workload deployment permissions.
+
+The 2026-09-02 Billing console access-denied incident confirms an additional
+account-level prerequisite: the management-account root user must activate IAM
+access to the Billing and Cost Management console before IAM Identity
+Center-created roles can use those console pages. This is a root-only console
+setting, not an Organizations delegated-administrator assignment and not a
+Security Tooling responsibility.
+
+For the immediate Cost Explorer/Billing home fix, use read-only billing access
+first. The `BillingAdmin` name remains the existing governance persona, but
+budget writes remain outside this phase until the separate budget-threshold and
+notification decision is approved.
 
 ### `SecurityAudit`
 
