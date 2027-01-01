@@ -1,11 +1,11 @@
 {
   "metadata": {
-    "asOf": "2026-08-21 23:52:19 UTC",
-    "latestDate": "2026-08-21",
+    "asOf": "2026-12-21 16:51:01 UTC",
+    "latestDate": "2026-12-20",
     "region": "GB",
     "scenario": "Conservative Hedge Posture",
     "table": "curated_dataset_electricity_e4e5001aa3d13e5189281de35cbc1cb9",
-    "bucket": "energy-market-lake-464975959576-20260405",
+    "bucket": "[redacted-bucket]",
     "dataFreshness": "Daily snapshot (28/48 settlement rows)"
   },
   "navItems": [
@@ -44,7 +44,7 @@
     "summaryCards": [
       {
         "label": "Portfolio Gross Margin",
-        "value": "\u00a35.50m",
+        "value": "\u00a35.33m",
         "trend": "4/5 books margin-positive",
         "detail": "Margin is concentrated in the fixed and industrial books."
       },
@@ -62,19 +62,19 @@
       },
       {
         "label": "Market Price",
-        "value": "\u00a3132.06/MWh",
+        "value": "\u00a3135.25/MWh",
         "trend": "7-day avg \u00a396.13/MWh",
-        "detail": "Current level is +37.4% versus the trailing 7-day complete-day average."
+        "detail": "Current level is +40.7% versus the trailing 7-day complete-day average."
       },
       {
         "label": "Peak Demand",
-        "value": "31,687 MW",
+        "value": "39,593 MW",
         "trend": "7-day avg 37,810 MW",
-        "detail": "Current level is -16.2% versus the trailing 7-day complete-day average."
+        "detail": "Current level is +4.7% versus the trailing 7-day complete-day average."
       },
       {
         "label": "Data Freshness",
-        "value": "2026-08-21",
+        "value": "2026-12-20",
         "trend": "Latest curated daily snapshot",
         "detail": "Dashboard values reflect the latest validated dataset date."
       }
@@ -82,27 +82,27 @@
     "pnlDrivers": [
       {
         "label": "Residential Fixed South",
-        "value": 3071965.0,
+        "value": 3037448.0,
         "tone": "default"
       },
       {
         "label": "Industrial Flex",
-        "value": 1511647.0,
+        "value": 1492471.0,
         "tone": "default"
       },
       {
         "label": "Public Sector Framework",
-        "value": 552259.0,
+        "value": 511989.0,
         "tone": "default"
       },
       {
         "label": "SME Indexed Midlands",
-        "value": 506753.0,
+        "value": 460731.0,
         "tone": "default"
       },
       {
         "label": "EV Flex Portfolio",
-        "value": -142965.0,
+        "value": -173646.0,
         "tone": "loss"
       }
     ],
@@ -174,8 +174,8 @@
       {
         "book": "EV Flex Portfolio",
         "segment": "EV",
-        "grossMargin": "\u00a3-0.14m",
-        "marginPerMwh": "\u00a3-3.57",
+        "grossMargin": "\u00a3-0.17m",
+        "marginPerMwh": "\u00a3-4.34",
         "hedgeCover": "76%",
         "targetBand": "75% - 90%",
         "openExposure": "24%",
@@ -186,8 +186,8 @@
       {
         "book": "SME Indexed Midlands",
         "segment": "SME",
-        "grossMargin": "\u00a30.51m",
-        "marginPerMwh": "\u00a35.63",
+        "grossMargin": "\u00a30.46m",
+        "marginPerMwh": "\u00a35.12",
         "hedgeCover": "84%",
         "targetBand": "80% - 92%",
         "openExposure": "16%",
@@ -198,8 +198,8 @@
       {
         "book": "Public Sector Framework",
         "segment": "Public Sector",
-        "grossMargin": "\u00a30.55m",
-        "marginPerMwh": "\u00a37.89",
+        "grossMargin": "\u00a30.51m",
+        "marginPerMwh": "\u00a37.31",
         "hedgeCover": "82%",
         "targetBand": "80% - 92%",
         "openExposure": "18%",
@@ -210,8 +210,8 @@
       {
         "book": "Residential Fixed South",
         "segment": "Residential",
-        "grossMargin": "\u00a33.07m",
-        "marginPerMwh": "\u00a322.76",
+        "grossMargin": "\u00a33.04m",
+        "marginPerMwh": "\u00a322.50",
         "hedgeCover": "92%",
         "targetBand": "85% - 97%",
         "openExposure": "8%",
@@ -222,8 +222,8 @@
       {
         "book": "Industrial Flex",
         "segment": "Industrial",
-        "grossMargin": "\u00a31.51m",
-        "marginPerMwh": "\u00a325.19",
+        "grossMargin": "\u00a31.49m",
+        "marginPerMwh": "\u00a324.87",
         "hedgeCover": "90%",
         "targetBand": "85% - 98%",
         "openExposure": "10%",
@@ -245,7 +245,7 @@
             "tone": "amber"
           }
         ],
-        "note": "Current GB Elexon spot is \u00a3132.06/MWh. The amber line shows the trailing 7-day average of complete days.",
+        "note": "Current GB Elexon spot is \u00a3135.25/MWh. The amber line shows the trailing 7-day average of complete days.",
         "region": "GB",
         "source": "Elexon",
         "series": [
@@ -307,8 +307,6 @@
             "label": "Demand",
             "tone": "blue",
             "values": [
-              1481110.0,
-              1484525.0,
               1409952.0,
               1434745.0,
               157381.0,
@@ -320,7 +318,9 @@
               25353.0,
               762528.0,
               896113.0,
-              790715.0
+              790715.0,
+              898623.0,
+              899544.0
             ]
           }
         ]
@@ -337,7 +337,7 @@
             "tone": "amber"
           }
         ],
-        "note": "Latest-day GB Elexon intraday demand and system price profile for 2026-08-21.",
+        "note": "Latest-day GB Elexon intraday demand and system price profile for 2026-12-20.",
         "region": "GB",
         "source": "Elexon",
         "series": [
@@ -345,68 +345,68 @@
             "label": "Demand",
             "tone": "blue",
             "values": [
-              23699.0,
-              21415.0,
-              19914.0,
-              22791.0,
-              25353.0,
-              29516.0,
-              29488.0,
-              30043.0,
-              30561.0,
-              31687.0,
-              31408.0,
-              31227.0,
-              30949.0,
-              30536.0,
-              30155.0,
-              29710.0,
-              30036.0,
-              30142.0,
-              29899.0,
-              29679.0,
-              29188.0,
-              28842.0,
-              28287.0,
-              28104.0,
-              27837.0,
-              28073.0,
-              26635.0,
-              25541.0
+              28152.0,
+              27697.0,
+              27077.0,
+              25007.0,
+              24656.0,
+              23597.0,
+              23129.0,
+              23667.0,
+              25716.0,
+              27013.0,
+              28709.0,
+              32122.0,
+              34185.0,
+              34612.0,
+              35770.0,
+              36089.0,
+              35973.0,
+              36746.0,
+              38063.0,
+              39593.0,
+              39289.0,
+              38477.0,
+              37643.0,
+              37271.0,
+              36063.0,
+              35689.0,
+              34641.0,
+              32898.0
             ]
           },
           {
             "label": "Price",
             "tone": "amber",
             "values": [
-              121.84765026189264,
-              124.22792031036911,
-              178.42,
-              114.69,
-              114.69,
-              149.9,
-              149.85,
-              149.55,
-              149.55,
-              127.21,
-              151.99,
-              149.85,
-              149.85,
-              118.0,
-              100.1,
-              90.0,
-              100.1,
-              111.09,
-              114.69,
-              174.0,
-              177.48,
-              179.0,
-              114.97,
-              113.51,
-              94.66,
-              163.0,
-              114.69,
-              100.73194613582076
+              131.68,
+              122.10999999999999,
+              122.01,
+              131.46,
+              115.0,
+              115.0,
+              126.76,
+              133.61,
+              135.64,
+              131.4,
+              147.55,
+              37.04999999999999,
+              144.58,
+              147.09,
+              145.67,
+              54.21,
+              146.95,
+              140.0,
+              156.79585497337487,
+              169.31,
+              137.2,
+              133.00828992707906,
+              144.74865865316403,
+              128.44,
+              127.50211380320295,
+              178.57,
+              163.79,
+              220.0
             ]
           }
         ]
@@ -715,17 +715,17 @@
         "source": "Elexon",
         "dataset": "Settlement periods",
         "region": "GB",
-        "latestDate": "2026-08-21",
+        "latestDate": "2026-12-20",
         "captured": 28,
         "expected": 48,
         "status": "investigate",
         "detail": "Latest settlement periods intervals are materially incomplete for GB and need investigation.",
         "series": [
-          6,
-          6,
           5,
           1,
           26,
+          29,
+          28,
           29,
           28
         ]
