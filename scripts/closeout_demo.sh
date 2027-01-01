@@ -23,7 +23,11 @@ LAMBDA_INVOKE_READ_TIMEOUT_SECONDS="${LAMBDA_INVOKE_READ_TIMEOUT_SECONDS:-0}"
 
 ENTSOE_BASE_URL="${ENTSOE_BASE_URL:-https://web-api.tp.entsoe.eu/api}"
 ENTSOE_TOKEN="${ENTSOE_TOKEN:-}"
-ENTSOE_ZONES="${ENTSOE_ZONES:-GB,FR,DE,NL}"
+ENTSOE_ZONES="${ENTSOE_ZONES-GB,FR,DE,NL}"
+if [[ -n "${ENTSOE_ZONES//[[:space:],]/}" && -z "${ENTSOE_TOKEN//[[:space:]]/}" ]]; then
+  echo "Set ENTSOE_TOKEN securely or explicitly set ENTSOE_ZONES='' to disable ENTSO-E." >&2
+  exit 1
+fi
 
 ENTSOG_BASE_URL="${ENTSOG_BASE_URL:-https://transparency.entsog.eu/api/v1}"
 ENTSOG_POINT_DIRECTIONS="${ENTSOG_POINT_DIRECTIONS:-}"
@@ -35,8 +39,8 @@ ENTSOG_LIMIT="${ENTSOG_LIMIT:-1000}"
 ENTSOG_INCLUDE_EXEMPTIONS="${ENTSOG_INCLUDE_EXEMPTIONS:-0}"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-TMP_DIR="/tmp/${PROJECT_PREFIX}-closeout"
-mkdir -p "${TMP_DIR}"
+TMP_DIR="$(mktemp -d "/tmp/${PROJECT_PREFIX}-closeout.XXXXXXXX")"
+trap 'rm -f "${TMP_DIR}/lambda-environment.json"' EXIT
 
 echo "Using bucket: ${BUCKET}"
 
@@ -416,7 +420,7 @@ EVIDENCE_FILE="${ROOT_DIR}/docs/evidence/run-$(date +%Y%m%d-%H%M%S).md"
 SCHEMA_EVIDENCE_FILE="${ROOT_DIR}/docs/evidence/athena-schema-$(date +%Y%m%d-%H%M%S).md"
 GAS_SCHEMA_EVIDENCE_FILE="${ROOT_DIR}/docs/evidence/athena-gas-schema-$(date +%Y%m%d-%H%M%S).md"
 EXPECTED_SOURCES="elexon"
-if [[ -n "${ENTSOE_TOKEN}" ]]; then
+if [[ -n "${ENTSOE_ZONES//[[:space:],]/}" ]]; then
   EXPECTED_SOURCES="${EXPECTED_SOURCES},entsoe"
 fi
 

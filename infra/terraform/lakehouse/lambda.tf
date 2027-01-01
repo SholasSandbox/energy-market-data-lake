@@ -1,3 +1,10 @@
+check "entsoe_credentials" {
+  assert {
+    condition     = length(compact([for zone in split(",", var.entsoe_zones) : trimspace(zone)])) == 0 || nonsensitive(trimspace(var.entsoe_token) != "")
+    error_message = "ENTSO-E zones are configured without a token. Supply TF_VAR_entsoe_token securely or set entsoe_zones to an empty string to disable ingestion."
+  }
+}
+
 data "archive_file" "ingest_lambda" {
   type        = "zip"
   source_file = "${path.module}/../../../lambda/ingest_elexon.py"

@@ -1,0 +1,94 @@
+{
+  "checked_on": "2026-12-25",
+  "status": "planning_research_complete",
+  "recommendation": "National Gas SAP,conditional on exact catalogue/access/rights/cost checks",
+  "sources": [
+    {
+      "id": "ng_rest",
+      "url": "https://data.nationalgas.com/apis/rest-apis",
+      "verified": "Official search-index content describes data-item catalogue,gas-day/publication queries and historic data. Direct web open is a JS shell.",
+      "supports": "Use current REST,verify exact catalogue/endpoint; no invented URL."
+    },
+    {
+      "id": "ng_auth",
+      "url": "https://www.nationalgas.com/our-businesses/operational-data/gas-data-portal/soap-rest-api-transition/soap-rest-api-transition",
+      "verified": "Official FAQ states REST APIs accessible publicly without token/authentication.",
+      "supports": "Credentialless source candidate; not by itself redistribution permission or a commercial fee quote."
+    },
+    {
+      "id": "ng_sap",
+      "url": "https://www.nationalgas.com/our-businesses/day-commodity-market",
+      "verified": "Opened official page describes weighted SAP for delivery day from OCM trades and majority title trades at NBP.",
+      "supports": "GB SAP product identity; do not label TTF/futures/retail."
+    },
+    {
+      "id": "ng_unit_2026",
+      "url": "https://www.nationalgas.com/sites/default/files/documents/National%20Gas%20Energy%20Forum%20-%2016%20Apr%202026.pdf",
+      "page": 10,
+      "verified": "Opened official April2026 deck labels daily SAP chart p/kWh.",
+      "supports": "Candidate native unit; exact selected REST item still requires catalogue verification."
+    },
+    {
+      "id": "ng_disclaimer",
+      "url": "https://data.nationalgas.com/data-disclaimer",
+      "verified": "Official-page search-index text says reproduction requires prior written consent; direct open is JS shell. Full current terms and project-specific applicability must be confirmed before public release.",
+      "supports": "Written consent/applicable licence is a public-display gate; do not rely on another party permission."
+    },
+    {
+      "id": "ng_api_portal",
+      "url": "https://apideveloper.nationalgas.com/s/",
+      "verified": "Public documentation view produced loading/CSS error. No authenticated access attempted.",
+      "supports": "Exact endpoint,payload,publication ID and timing not yet independently verified."
+    },
+    {
+      "id": "eex_spot",
+      "url": "https://www.eex.com/en/markets/natural-gas/gas-spot",
+      "verified": "Official page lists NBP/TTF and other gas spot products.",
+      "supports": "Spot alternative; different named instrument/methodology."
+    },
+    {
+      "id": "eex_indices",
+      "url": "https://www.eex.com/en/market-data/indices-benchmark/indices",
+      "verified": "Official index description distinguishes daily EGSI methodology and other indices.",
+      "supports": "Do not conflate day-ahead index,mid-price snapshot and front-month futures."
+    },
+    {
+      "id": "eex_licensing",
+      "url": "https://www.eex.com/en/market-data/licensing-policies",
+      "verified": "Opened official policy distinguishes internal/external,raw/derived and media display use.",
+      "supports": "Exact public and moving-average licence/fee must be quoted; no GBP5 fit verified."
+    },
+    {
+      "id": "eex_delivery",
+      "url": "https://www.eex.com/en/market-data/eex-group-datasource/end-of-day-prices/file-cloud-migration",
+      "verified": "Official page describes current FileCloud and REST offerings and 2026 legacy-delivery migration.",
+      "supports": "Do not design a new integration around retired sFTP."
+    },
+    {
+      "id": "ice_products",
+      "url": "https://www.ice.com/products/Futures-Options/Energy/Natural-Gas",
+      "verified": "Official product listing identifies natural-gas futures; DutchTTF product page27996665 is separately searchable.",
+      "supports": "ICE futures are a distinct contract/delivery product,not a drop-in GB SAP series."
+    },
+    {
+      "id": "ice_licensing",
+      "url": "https://status.ice.com/publicdocs/ICE_Endex_Market_Data_Policy.pdf",
+      "verified": "Opened official policy,version5/2026,describes redistribution,consumption,derived data and individualAPI licensing.",
+      "supports": "No display/API entitlement or applicable all-in fee verified for this project."
+    }
+  ],
+  "unverified": [
+    "Exact SAP REST publication ID and endpoint; PUBOB603 is only an external discovery hint",
+    "Current source metadata units,boundaries,release/finality timings,limits and sample payload",
+    "Applicable reproduction/storage/derived-average permission for this project",
+    "Provider fees and all-in budget fit",
+    "Any account-specific entitlement or provider response"
+  ],
+  "provider_contacted": false,
+  "paid_service_enabled": false,
+  "aws_resources_modified": false,
+  "implementation_changes": false,
+  "plan": "docs/planning/gas-price-integration-scoped-plan-20261225.md",
+  "permission_request_draft": "docs/planning/gas-price-source-permission-request-20261225.md",
+  "tracker_mapping": "Lakehouse source contracts,service comparison,cost/governance; P3 unchanged"
+}
